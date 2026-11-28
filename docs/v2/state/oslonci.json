@@ -1,10 +1,33 @@
 {
   "schema": "beops-v2-oslonci/v1",
-  "generated_at": "2026-11-28T20:36:31.687Z",
-  "as_of": "2026-11-28T20:33:29.278010Z",
+  "generated_at": "2026-11-28T20:46:31.220Z",
+  "as_of": "2026-11-28T20:42:06.220Z",
   "zakon": "pun tekst dokaza; ugovor misli nosi samo prozor teksta (280 znakova + …)",
   "ukupno": 19,
   "oslonci": {
+    "bridge:2026-11-28T20-41-43-868Z__antigravity_gemini-4-argon-medium": [
+      {
+        "id": "puls:pm25",
+        "naslov": "PM25",
+        "tekst": "{\"mean\":35.8,\"median\":34.4,\"min\":18.8,\"max\":67.9,\"max_station\":\"Banovo brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+        "at": "2026-11-28T19:47:40.526798Z",
+        "izvor": "state/puls.json#/current_metrics/pm25"
+      },
+      {
+        "id": "puls:pm10",
+        "naslov": "PM10",
+        "tekst": "{\"mean\":36.7,\"median\":35.5,\"min\":19.1,\"max\":68.4,\"max_station\":\"Banovo brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+        "at": "2026-11-28T19:47:40.526798Z",
+        "izvor": "state/puls.json#/current_metrics/pm10"
+      },
+      {
+        "id": "puls:no2",
+        "naslov": "NO2",
+        "tekst": "{\"mean\":26.2,\"median\":26,\"min\":17.4,\"max\":41.7,\"max_station\":\"Franše d’Epere\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+        "at": "2026-11-28T19:47:40.526798Z",
+        "izvor": "state/puls.json#/current_metrics/no2"
+      }
+    ],
     "bridge:2026-11-28T16-11-45-030Z__codex_gpt-6_1-sol": [
       {
         "id": "izvor:S10:free_spaces",
@@ -364,36 +387,6 @@
         "tekst": "{\"naslov\":\"Slobodnih parking mesta 202 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-11-26T23:17:26.321280Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
         "at": null,
         "izvor": "Parking servis - displayed free spaces per lot"
-      }
-    ],
-    "bridge:2026-11-26T23-11-40-517Z__claude_auto": [
-      {
-        "id": "puls:pm25",
-        "naslov": "PM25",
-        "tekst": "{\"mean\":35.1,\"median\":30.1,\"min\":17.9,\"max\":77.7,\"max_station\":\"Zeleno brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-        "at": "2026-11-26T22:57:33.223924Z",
-        "izvor": "state/puls.json#/current_metrics/pm25"
-      },
-      {
-        "id": "puls:pm10",
-        "naslov": "PM10",
-        "tekst": "{\"mean\":39.7,\"median\":34.1,\"min\":18.5,\"max\":97.3,\"max_station\":\"Zeleno brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-        "at": "2026-11-26T22:57:33.223924Z",
-        "izvor": "state/puls.json#/current_metrics/pm10"
-      },
-      {
-        "id": "izvor:S146:pm10",
-        "naslov": "PM10 97.32 µg/m³ — Zeleno brdo",
-        "tekst": "{\"naslov\":\"PM10 97.32 µg/m³ — Zeleno brdo\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-11-26T23:00:00Z\",\"primljeno\":\"2026-11-26T22:17:25.369682Z\",\"napomena\":null}",
-        "at": "2026-11-26T23:00:00Z",
-        "izvor": "SEPA air quality HVD API - hourly preliminary means"
-      },
-      {
-        "id": "istorija:vazduh-mesec-11",
-        "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
-        "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":11,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":40.6,\"p90\":71.3,\"dana\":385},\"pm10\":{\"p50\":31,\"p90\":74.5,\"dana\":270},\"pm25\":{\"p50\":25,\"p90\":47.2,\"dana\":180}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{\"p50\":28.9,\"p90\":52.3,\"dana\":355},\"pm10\":{\"p50\":30.1,\"p90\":59,\"dana\":277},\"pm25\":{\"p50\":22.7,\"p90\":46,\"dana\":179}},\"obrenovac-centar\":{\"s146_id\":\"16\",\"no2\":{\"p50\":31.2,\"p90\":46.4,\"dana\":270},\"pm10\":{\"p50\":30.1,\"p90\":100.8,\"dana\":239},\"pm25\":{\"p50\":26.4,\"p90\":67.9,\"dana\":150}},\"obrenovac-deponija-pepela\":{\"s146_id\":null,\"no2\":{\"p50\":17,\"p90\":32.3,\"dana\":60}},\"pancevo-sodara\":{\"s146_id\":\"6\",\"no2\":{\"p50\":20.2,\"p90\":33,\"dana\":180}},\"stari-grad\":{\"s146_id\":\"7\",\"no2\":{\"p50\":30.4,\"p90\":65.3,\"dana\":348},\"pm10\":{\"p50\":31.3,\"p90\":75.9,\"dana\":329},\"pm25\":{\"p50\":25.5,\"p90\":52.5,\"dana\":210}},\"vracar\":{\"s146_id\":\"11\",\"no2\":{\"p50\":30,\"p90\":59.7,\"dana\":390},\"pm10\":{\"p50\":35.2,\"p90\":81.2,\"dana\":299},\"pm25\":{\"p50\":29.6,\"p90\":50.1,\"dana\":150}},\"zeleno-brdo\":{\"s146_id\":\"12\",\"no2\":{\"p50\":21.6,\"p90\":42.1,\"dana\":349},\"pm10\":{\"p50\":34,\"p90\":91.4,\"dana\":210},\"pm25\":{\"p50\":26.9,\"p90\":49.7,\"dana\":90}}}}",
-        "at": "2024-12-31",
-        "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
       }
     ],
     "bridge:2026-11-28T10-41-58-375Z__urednik__claude_auto": [
