@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-11-29T19:56:26.281869+00:00",
-  "as_of": "2026-11-29T19:42:28.480101Z",
+  "generated_at": "2026-11-29T20:06:28.078048+00:00",
+  "as_of": "2026-11-29T19:57:26.533476Z",
   "city_status": {
     "aqi_us": 63,
     "aqi_us_category": "umeren",
@@ -68,20 +68,20 @@
     },
     "meteo": {
       "temperature": 0.2,
-      "humidity": 75.1,
-      "pressure": 1021.4,
-      "wind_speed": 7.5,
+      "humidity": 74.8,
+      "pressure": 1021.5,
+      "wind_speed": 6.8,
       "wind_direction": "100.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
       "pm25_mean": 8.0,
-      "pm25_median": 6.4,
-      "pm10_mean": 13.8,
+      "pm25_median": 6.3,
+      "pm10_mean": 13.9,
       "sensors_count": 28,
-      "high_humidity_flag": true,
-      "humidity_pct": 75.1,
-      "note_sr": "Vlažnost vazduha ≥ 75 %: niskobudžetni optički senzori bez sušača (SDS011/PMS) u magli i visokoj vlazi sistematski precenjuju čestice."
+      "high_humidity_flag": false,
+      "humidity_pct": 74.8,
+      "note_sr": "Građanski optički senzori (5 min) prikazani su odvojeno od referentne državne mreže SEPA (1 h)."
     }
   },
   "danas_saveti": [
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-11-29T19:42:28.480101Z"
+        "as_of": "2026-11-29T19:57:26.533476Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-11-29T19:42:28.480101Z"
+        "as_of": "2026-11-29T19:57:26.533476Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-11-29T19:42:28.480101Z"
+        "as_of": "2026-11-29T19:57:26.533476Z"
       }
     },
     {
@@ -122,35 +122,37 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-11-29T19:42:28.480101Z"
+        "as_of": "2026-11-29T19:57:26.533476Z"
       }
     },
     {
       "aktivnost": "ves_na_terasi",
       "odluka": "OPREZ",
-      "razlog_sr": "Vlaga je 75 % — veš se teško suši napolju.",
+      "razlog_sr": "Usled hladnoće (0 °C) veš ne presušuje napolju.",
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2026-11-29T19:42:28.480101Z"
+        "as_of": "2026-11-29T19:57:26.533476Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261129192939-0",
-    "at": "2026-11-29T19:29:39.795144Z",
-    "speaker": "Povezivač",
-    "speaker_role": "connector",
-    "text_sr": "Nalazim drugačije razilaženje: dok su se maksimumi čestica pomerili naviše, maksimum NO2 pomerio se sa 29 na 26 µg/m³ tokom istih sati označenih u izvoru. Proverio bih da li se ovaj kontrast održava na pojedinačnim stanicama, umesto da promene mrežnih maksimuma tumačim kao zajedničko kretanje u celom gradu. [F5][F9][F7][F4][F6][F8]",
-    "text_en": "I find a different divergence: while the particulate maxima moved upward, the NO2 maximum moved from 29 to 26 µg/m³ across the same source-labelled hours [F5][F9][F7]. I would test whether this contrast persists at individual stations, rather than treating changing network maxima as a shared citywide trajectory [F4][F6][F8].",
+    "id": "mind-20261129200529-0",
+    "at": "2026-11-29T20:05:29.610914Z",
+    "speaker": "Posmatrač",
+    "speaker_role": "observer",
+    "text_sr": "Sva tri maksimuma su pala u najnovijem označenom satu: PM10 sa 30 na 24, PM2.5 sa 29 na 23, a NO2 samo sa 26 na 25. Tako se Konektorov kontrast suzio, jer se NO2 jedva pomerio dok su čestice pale. Ali Skeptikova primedba i dalje važi: svaki maksimum je i dalje u Borči, a zapis ima 0 dana za poređenje. [F5][F9][F7][F4][F6][F8][F48]",
+    "text_en": "All three maxima fell in the newest labelled hour: PM10 from 30 to 24 [F5], PM2.5 from 29 to 23 [F9], NO2 only from 26 to 25 [F7]. So Connector's contrast has narrowed, since NO2 barely moved while the particulates dropped. Skeptic's point still holds, though: every maximum still sits at Borča [F4][F6][F8], and the record has 0 days to compare against [F48].",
     "hypotheses_sr": [
-      "Suprotna kretanja maksimuma čestica i NO2 možda odražavaju različite lokalne obrasce, a ne zajedničko kretanje u celom gradu [F5][F9][F7]."
+      "Sva tri maksimuma su u Borči [F4][F6][F8], gde u krugu od 1 km živi oko 5 hiljada ljudi [F46]. To bi moglo ukazivati na lokalni izvor blizu te stanice, a ne na obrazac u celom gradu.",
+      "Maksimumi obe vrste čestica pali su za slične iznose, PM10 sa 30 na 24 [F5] i PM2.5 sa 29 na 23 [F9]. To bi moglo značiti da oba potiču od iste mase sitnih čestica u Borči."
     ],
     "questions_sr": [
-      "Da li uparena očitavanja na pojedinačnim stanicama zadržavaju kontrast između promena čestica i NO2 [F5][F9][F7]?"
+      "Da li Borča ostaje na vrhu u sledećem satu, ili maksimum prelazi na neku drugu od 26 stanica [F4]?"
     ],
     "cites": [
       "F4",
+      "F48",
       "F5",
       "F6",
       "F7",
@@ -160,9 +162,9 @@
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-11-29T19:29:39.795144Z",
+    "last_mind_step": "2026-11-29T20:05:29.610914Z",
     "active_sources_count": 40,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-11-29T19:42:28.480101Z"
+    "sensors_as_of": "2026-11-29T19:57:26.533476Z"
   }
 }
