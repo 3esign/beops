@@ -1,9 +1,9 @@
 {
   "schema": "beops-v2-oslonci/v1",
-  "generated_at": "2026-11-29T09:36:32.526Z",
-  "as_of": "2026-11-29T09:21:25.309507Z",
+  "generated_at": "2026-11-29T09:46:29.575Z",
+  "as_of": "2026-11-29T09:42:54.372Z",
   "zakon": "pun tekst dokaza; ugovor misli nosi samo prozor teksta (280 znakova + …)",
-  "ukupno": 16,
+  "ukupno": 15,
   "oslonci": {
     "bridge:2026-11-29T07-11-53-897Z__claude_auto": [
       {
@@ -402,13 +402,139 @@
         "izvor": "Parking servis - displayed free spaces per lot"
       }
     ],
-    "bridge:2026-11-27T14-41-40-005Z__codex_gpt-6_1-sol": [
+    "bridge:2026-11-29T09-42-20-565Z__urednik__claude_auto": [
       {
-        "id": "izvor:S10:free_spaces",
-        "naslov": "Slobodnih parking mesta 103 — Garaža \"Baba Višnjina\"",
-        "tekst": "{\"naslov\":\"Slobodnih parking mesta 103 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-11-27T14:22:26.764662Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
-        "at": null,
-        "izvor": "Parking servis - displayed free spaces per lot"
+        "id": "puls:pm25",
+        "naslov": "PM25",
+        "tekst": "{\"mean\":8.9,\"median\":8.7,\"min\":5.3,\"max\":14.6,\"max_station\":\"Stojčino brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+        "at": "2026-11-29T09:27:47.743474Z",
+        "izvor": "state/puls.json#/current_metrics/pm25"
+      },
+      {
+        "id": "puls:pm10",
+        "naslov": "PM10",
+        "tekst": "{\"mean\":9.6,\"median\":9.1,\"min\":5.5,\"max\":14.9,\"max_station\":\"Stojčino brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+        "at": "2026-11-29T09:27:47.743474Z",
+        "izvor": "state/puls.json#/current_metrics/pm10"
+      },
+      {
+        "id": "puls:no2",
+        "naslov": "NO2",
+        "tekst": "{\"mean\":10.1,\"median\":8.8,\"min\":3.1,\"max\":23,\"max_station\":\"Borča\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+        "at": "2026-11-29T09:27:47.743474Z",
+        "izvor": "state/puls.json#/current_metrics/no2"
+      },
+      {
+        "id": "puls:o3",
+        "naslov": "O3",
+        "tekst": "{\"mean\":48,\"median\":50.2,\"min\":5.2,\"max\":58.4,\"max_station\":\"Krnjača\",\"unit\":\"µg/m³\",\"sensors_count\":27,\"network\":\"reference\"}",
+        "at": "2026-11-29T09:27:47.743474Z",
+        "izvor": "state/puls.json#/current_metrics/o3"
+      },
+      {
+        "id": "puls:meteo",
+        "naslov": "Vremenski uslovi",
+        "tekst": "{\"temperature\":-3.8,\"humidity\":72.3,\"pressure\":996.6,\"wind_speed\":5.6,\"wind_direction\":\"120.0\"}",
+        "at": "2026-11-29T09:27:47.743474Z",
+        "izvor": "state/puls.json#/current_metrics/meteo"
+      },
+      {
+        "id": "izvor:S04:temperature",
+        "naslov": "Temperatura -143.51 °C — 21153",
+        "tekst": "{\"naslov\":\"Temperatura -143.51 °C — 21153\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-11-29T09:20:51Z\",\"primljeno\":\"2026-11-29T09:22:26.915835Z\",\"napomena\":null}",
+        "at": "2026-11-29T09:20:51Z",
+        "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+      },
+      {
+        "id": "izvor:S04:pm10",
+        "naslov": "PM10 8 µg/m³ — 97343",
+        "tekst": "{\"naslov\":\"PM10 8 µg/m³ — 97343\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-11-29T09:21:30Z\",\"primljeno\":\"2026-11-29T09:22:26.915835Z\",\"napomena\":null}",
+        "at": "2026-11-29T09:21:30Z",
+        "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+      },
+      {
+        "id": "izvor:S04:pm25",
+        "naslov": "PM2.5 5.93 µg/m³ — 97343",
+        "tekst": "{\"naslov\":\"PM2.5 5.93 µg/m³ — 97343\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-11-29T09:21:30Z\",\"primljeno\":\"2026-11-29T09:22:26.915835Z\",\"napomena\":null}",
+        "at": "2026-11-29T09:21:30Z",
+        "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+      },
+      {
+        "id": "izvor:S04:humidity",
+        "naslov": "Vlažnost 100 % — 21153",
+        "tekst": "{\"naslov\":\"Vlažnost 100 % — 21153\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-11-29T09:20:51Z\",\"primljeno\":\"2026-11-29T09:22:26.915835Z\",\"napomena\":null}",
+        "at": "2026-11-29T09:20:51Z",
+        "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+      },
+      {
+        "id": "izvor:S146:pm25",
+        "naslov": "PM2.5 10.4 µg/m³ — Vračar",
+        "tekst": "{\"naslov\":\"PM2.5 10.4 µg/m³ — Vračar\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-11-29T10:00:00Z\",\"primljeno\":\"2026-11-29T09:12:25.832594Z\",\"napomena\":null}",
+        "at": "2026-11-29T10:00:00Z",
+        "izvor": "SEPA air quality HVD API - hourly preliminary means"
+      },
+      {
+        "id": "izvor:089a1f27d8fc9d53",
+        "naslov": "Планирано искључење струје 2026-11-30 · Младеновац · 11:00 - 14:00 · Насеље АРАНЂЕЛОВАЦ: СТОЈНИК: ББ,162-180,184-194,198-208,280-288,292-320,332-334,354,394-442,446,450,163-189,193-205,281-287,291-303",
+        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-30 · Младеновац · 11:00 - 14:00 · Насеље АРАНЂЕЛОВАЦ: СТОЈНИК: ББ,162-180,184-194,198-208,280-288,292-320,332-334,354,394-442,446,450,163-189,193-205,281-287,291-303\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-30\",\"primljeno\":null,\"napomena\":null}",
+        "at": "2026-11-30",
+        "izvor": "news-sorter"
+      },
+      {
+        "id": "izvor:14092c388e6aa156",
+        "naslov": "Планирано искључење струје 2026-11-30 · Обреновац · 09:00 - 11:00 · Насеље ОБРЕНОВАЦ: МИЛОША ОБРЕНОВИЋА: 124",
+        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-30 · Обреновац · 09:00 - 11:00 · Насеље ОБРЕНОВАЦ: МИЛОША ОБРЕНОВИЋА: 124\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-30\",\"primljeno\":null,\"napomena\":null}",
+        "at": "2026-11-30",
+        "izvor": "news-sorter"
+      },
+      {
+        "id": "izvor:167cbfa34bd44e08",
+        "naslov": "Планирано искључење струје 2026-11-30 · Палилула · 11:00 - 13:00 · СЛАНАЧКИ ПУТ: 95,101Д-101Р, Насеље ВИШЊИЦА: КАНАДСКА: 2-12,1-11",
+        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-30 · Палилула · 11:00 - 13:00 · СЛАНАЧКИ ПУТ: 95,101Д-101Р, Насеље ВИШЊИЦА: КАНАДСКА: 2-12,1-11\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[\"95\",\"101\"],\"vreme_merenja_ili_objave\":\"2026-11-30\",\"primljeno\":null,\"napomena\":null}",
+        "at": "2026-11-30",
+        "izvor": "news-sorter"
+      },
+      {
+        "id": "izvor:16ac5a051a2fc37c",
+        "naslov": "Планирано искључење струје 2026-11-30 · Лазаревац · 09:00 - 14:00 · Насеље Стубица засеок Чесма.",
+        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-30 · Лазаревац · 09:00 - 14:00 · Насеље Стубица засеок Чесма.\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-30\",\"primljeno\":null,\"napomena\":null}",
+        "at": "2026-11-30",
+        "izvor": "news-sorter"
+      },
+      {
+        "id": "izvor:2d02cebe58b520b4",
+        "naslov": "Планирано искључење струје 2026-11-30 · Лазаревац · 09:00 - 12:00 · Насеље Степојевац засеок Цигани.",
+        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-30 · Лазаревац · 09:00 - 12:00 · Насеље Степојевац засеок Цигани.\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-30\",\"primljeno\":null,\"napomena\":null}",
+        "at": "2026-11-30",
+        "izvor": "news-sorter"
+      },
+      {
+        "id": "izvor:3184e54ae54fa107",
+        "naslov": "Планирано искључење струје 2026-11-30 · Лазаревац · 10:00 - 13:00 · Насеље Чибутковица засеок Дом.",
+        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-30 · Лазаревац · 10:00 - 13:00 · Насеље Чибутковица засеок Дом.\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-30\",\"primljeno\":null,\"napomena\":null}",
+        "at": "2026-11-30",
+        "izvor": "news-sorter"
+      },
+      {
+        "id": "izvor:3cbefc41015092d7",
+        "naslov": "Планирано искључење струје 2026-11-30 · Чукарица · 08:30 - 14:00 · ЦВЕЋАРСКА: 12,13-15, Насеље ЖАРКОВО: БРАЋЕ ВУЧКОВИЋ: 46-48А, ОДАБАШИЋЕВА: 18А,22,9-15, ПРОТЕ МИЛОРАДА ПАВЛОВИЋА: 42-44,54,62-74,25-27",
+        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-30 · Чукарица · 08:30 - 14:00 · ЦВЕЋАРСКА: 12,13-15, Насеље ЖАРКОВО: БРАЋЕ ВУЧКОВИЋ: 46-48А, ОДАБАШИЋЕВА: 18А,22,9-15, ПРОТЕ МИЛОРАДА ПАВЛОВИЋА: 42-44,54,62-74,25-27\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[\"12\",\"13\"],\"vreme_merenja_ili_objave\":\"2026-11-30\",\"primljeno\":null,\"napomena\":null}",
+        "at": "2026-11-30",
+        "izvor": "news-sorter"
+      },
+      {
+        "id": "izvor:4cd5faae8ab44f09",
+        "naslov": "Планирано искључење струје 2026-11-30 · Чукарица · 09:00 - 13:00 · Насеље МАКИШ: БОРЕ СТАНКОВИЋА: ББ,4-6Б",
+        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-30 · Чукарица · 09:00 - 13:00 · Насеље МАКИШ: БОРЕ СТАНКОВИЋА: ББ,4-6Б\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-30\",\"primljeno\":null,\"napomena\":null}",
+        "at": "2026-11-30",
+        "izvor": "news-sorter"
+      },
+      {
+        "id": "istorija:vazduh-mesec-11",
+        "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
+        "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":11,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":40.6,\"p90\":71.3,\"dana\":385},\"pm10\":{\"p50\":31,\"p90\":74.5,\"dana\":270},\"pm25\":{\"p50\":25,\"p90\":47.2,\"dana\":180}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{\"p50\":28.9,\"p90\":52.3,\"dana\":355},\"pm10\":{\"p50\":30.1,\"p90\":59,\"dana\":277},\"pm25\":{\"p50\":22.7,\"p90\":46,\"dana\":179}},\"obrenovac-centar\":{\"s146_id\":\"16\",\"no2\":{\"p50\":31.2,\"p90\":46.4,\"dana\":270},\"pm10\":{\"p50\":30.1,\"p90\":100.8,\"dana\":239},\"pm25\":{\"p50\":26.4,\"p90\":67.9,\"dana\":150}},\"obrenovac-deponija-pepela\":{\"s146_id\":null,\"no2\":{\"p50\":17,\"p90\":32.3,\"dana\":60}},\"pancevo-sodara\":{\"s146_id\":\"6\",\"no2\":{\"p50\":20.2,\"p90\":33,\"dana\":180}},\"stari-grad\":{\"s146_id\":\"7\",\"no2\":{\"p50\":30.4,\"p90\":65.3,\"dana\":348},\"pm10\":{\"p50\":31.3,\"p90\":75.9,\"dana\":329},\"pm25\":{\"p50\":25.5,\"p90\":52.5,\"dana\":210}},\"vracar\":{\"s146_id\":\"11\",\"no2\":{\"p50\":30,\"p90\":59.7,\"dana\":390},\"pm10\":{\"p50\":35.2,\"p90\":81.2,\"dana\":299},\"pm25\":{\"p50\":29.6,\"p90\":50.1,\"dana\":150}},\"zeleno-brdo\":{\"s146_id\":\"12\",\"no2\":{\"p50\":21.6,\"p90\":42.1,\"dana\":349},\"pm10\":{\"p50\":34,\"p90\":91.4,\"dana\":210},\"pm25\":{\"p50\":26.9,\"p90\":49.7,\"dana\":90}}}}",
+        "at": "2024-12-31",
+        "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
       }
     ],
     "bridge:2026-11-28T10-41-58-375Z__urednik__claude_auto": [
@@ -544,127 +670,6 @@
         "tekst": "[{\"id\":\"mind\",\"status\":\"ok\",\"last_run\":\"2026-11-28T10:13:25.515223Z\"},{\"id\":\"collect\",\"status\":\"ok\",\"last_run\":\"2026-11-28T10:22:37.412880Z\"},{\"id\":\"um\",\"status\":\"late\",\"last_run\":\"2026-11-28T07:11:55.043Z\"},{\"id\":\"hronika\",\"status\":\"ok\",\"last_run\":\"2026-11-28T09:51:30Z\"},{\"id\":\"l5\",\"status\":\"ok\",\"last_run\":\"2026-11-28T01:07:39.618952+00:00\"},{\"id\":\"guard\",\"status\":\"ok\",\"last_run\":\"2026-11-28T10:28:39Z\"},{\"id\":\"publish\",\"status\":\"ok\",\"last_run\":\"2026-11-28T10:27:10Z\"}]",
         "at": "2026-11-28T10:36:25.870140+00:00",
         "izvor": "state/organizam.json"
-      },
-      {
-        "id": "istorija:vazduh-mesec-11",
-        "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
-        "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":11,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":40.6,\"p90\":71.3,\"dana\":385},\"pm10\":{\"p50\":31,\"p90\":74.5,\"dana\":270},\"pm25\":{\"p50\":25,\"p90\":47.2,\"dana\":180}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{\"p50\":28.9,\"p90\":52.3,\"dana\":355},\"pm10\":{\"p50\":30.1,\"p90\":59,\"dana\":277},\"pm25\":{\"p50\":22.7,\"p90\":46,\"dana\":179}},\"obrenovac-centar\":{\"s146_id\":\"16\",\"no2\":{\"p50\":31.2,\"p90\":46.4,\"dana\":270},\"pm10\":{\"p50\":30.1,\"p90\":100.8,\"dana\":239},\"pm25\":{\"p50\":26.4,\"p90\":67.9,\"dana\":150}},\"obrenovac-deponija-pepela\":{\"s146_id\":null,\"no2\":{\"p50\":17,\"p90\":32.3,\"dana\":60}},\"pancevo-sodara\":{\"s146_id\":\"6\",\"no2\":{\"p50\":20.2,\"p90\":33,\"dana\":180}},\"stari-grad\":{\"s146_id\":\"7\",\"no2\":{\"p50\":30.4,\"p90\":65.3,\"dana\":348},\"pm10\":{\"p50\":31.3,\"p90\":75.9,\"dana\":329},\"pm25\":{\"p50\":25.5,\"p90\":52.5,\"dana\":210}},\"vracar\":{\"s146_id\":\"11\",\"no2\":{\"p50\":30,\"p90\":59.7,\"dana\":390},\"pm10\":{\"p50\":35.2,\"p90\":81.2,\"dana\":299},\"pm25\":{\"p50\":29.6,\"p90\":50.1,\"dana\":150}},\"zeleno-brdo\":{\"s146_id\":\"12\",\"no2\":{\"p50\":21.6,\"p90\":42.1,\"dana\":349},\"pm10\":{\"p50\":34,\"p90\":91.4,\"dana\":210},\"pm25\":{\"p50\":26.9,\"p90\":49.7,\"dana\":90}}}}",
-        "at": "2024-12-31",
-        "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
-      }
-    ],
-    "bridge:2026-11-27T21-42-04-261Z__urednik__claude_auto": [
-      {
-        "id": "puls:pm25",
-        "naslov": "PM25",
-        "tekst": "{\"mean\":24.4,\"median\":24,\"min\":14.3,\"max\":40.2,\"max_station\":\"Banovo brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-        "at": "2026-11-27T21:27:34.533689Z",
-        "izvor": "state/puls.json#/current_metrics/pm25"
-      },
-      {
-        "id": "puls:pm10",
-        "naslov": "PM10",
-        "tekst": "{\"mean\":25.5,\"median\":25.1,\"min\":14.8,\"max\":41,\"max_station\":\"Banovo brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-        "at": "2026-11-27T21:27:34.533689Z",
-        "izvor": "state/puls.json#/current_metrics/pm10"
-      },
-      {
-        "id": "puls:no2",
-        "naslov": "NO2",
-        "tekst": "{\"mean\":21.2,\"median\":20.8,\"min\":10.6,\"max\":31.3,\"max_station\":\"Jajinci\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
-        "at": "2026-11-27T21:27:34.533689Z",
-        "izvor": "state/puls.json#/current_metrics/no2"
-      },
-      {
-        "id": "puls:o3",
-        "naslov": "O3",
-        "tekst": "{\"mean\":8.6,\"median\":7.5,\"min\":3.2,\"max\":17.3,\"max_station\":\"Borča\",\"unit\":\"µg/m³\",\"sensors_count\":27,\"network\":\"reference\"}",
-        "at": "2026-11-27T21:27:34.533689Z",
-        "izvor": "state/puls.json#/current_metrics/o3"
-      },
-      {
-        "id": "puls:meteo",
-        "naslov": "Vremenski uslovi",
-        "tekst": "{\"temperature\":5.9,\"humidity\":91.4,\"pressure\":1007.5,\"wind_speed\":3.3,\"wind_direction\":\"340.0\"}",
-        "at": "2026-11-27T21:27:34.533689Z",
-        "izvor": "state/puls.json#/current_metrics/meteo"
-      },
-      {
-        "id": "izvor:S04:pm10",
-        "naslov": "PM10 206.8 µg/m³ — 90579",
-        "tekst": "{\"naslov\":\"PM10 206.8 µg/m³ — 90579\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-11-27T21:09:49Z\",\"primljeno\":\"2026-11-27T21:12:25.295493Z\",\"napomena\":null}",
-        "at": "2026-11-27T21:09:49Z",
-        "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-      },
-      {
-        "id": "izvor:S10:free_spaces",
-        "naslov": "Slobodnih parking mesta 177 — Garaža \"Baba Višnjina\"",
-        "tekst": "{\"naslov\":\"Slobodnih parking mesta 177 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-11-27T21:27:25.214301Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
-        "at": null,
-        "izvor": "Parking servis - displayed free spaces per lot"
-      },
-      {
-        "id": "izvor:S04:temperature",
-        "naslov": "Temperatura 19.81 °C — 101711",
-        "tekst": "{\"naslov\":\"Temperatura 19.81 °C — 101711\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-11-27T21:20:05Z\",\"primljeno\":\"2026-11-27T21:22:26.354944Z\",\"napomena\":null}",
-        "at": "2026-11-27T21:20:05Z",
-        "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-      },
-      {
-        "id": "izvor:S01:humidity",
-        "naslov": "Vlažnost 100 % — Beograd",
-        "tekst": "{\"naslov\":\"Vlažnost 100 % — Beograd\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-11-27T21:20:00Z\",\"primljeno\":\"2026-11-27T21:27:33.654569Z\",\"napomena\":null}",
-        "at": "2026-11-27T21:20:00Z",
-        "izvor": "RHMZ automatic stations - Belgrade (Beograd, Košutnjak)"
-      },
-      {
-        "id": "izvor:S146:pm25",
-        "naslov": "PM2.5 22.47 µg/m³ — Vračar",
-        "tekst": "{\"naslov\":\"PM2.5 22.47 µg/m³ — Vračar\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-11-27T22:00:00Z\",\"primljeno\":\"2026-11-27T21:17:25.138895Z\",\"napomena\":null}",
-        "at": "2026-11-27T22:00:00Z",
-        "izvor": "SEPA air quality HVD API - hourly preliminary means"
-      },
-      {
-        "id": "izvor:1f02167c14108694",
-        "naslov": "Планирано искључење струје 2026-11-28 · Палилула · 08:30 - 17:00 · Насеље ПАДИНСКА СКЕЛА: ПАДИНСКА СКЕЛА: ББ",
-        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-28 · Палилула · 08:30 - 17:00 · Насеље ПАДИНСКА СКЕЛА: ПАДИНСКА СКЕЛА: ББ\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-28\",\"primljeno\":null,\"napomena\":null}",
-        "at": "2026-11-28",
-        "izvor": "news-sorter"
-      },
-      {
-        "id": "izvor:83dd080e8dcf119e",
-        "naslov": "Планирано искључење струје 2026-11-28 · Нови Београд · 08:30 - 12:30 · БЛАГОЈА МАРЈАНОВИЋА-МОШЕ: 2-24,7-37, БОЦЕ И ЈАКШЕ: 2-40,3-5, ДИМИТРИЈА ГЕОРГИЈЕВИЋА-СТАРИКА: 2-108, ДРАГИШЕ БРАШОВАНА: 26-60, ПАР",
-        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-28 · Нови Београд · 08:30 - 12:30 · БЛАГОЈА МАРЈАНОВИЋА-МОШЕ: 2-24,7-37, БОЦЕ И ЈАКШЕ: 2-40,3-5, ДИМИТРИЈА ГЕОРГИЈЕВИЋА-СТАРИКА: 2-108, ДРАГИШЕ БРАШОВАНА: 26-60, ПАР\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-28\",\"primljeno\":null,\"napomena\":null}",
-        "at": "2026-11-28",
-        "izvor": "news-sorter"
-      },
-      {
-        "id": "izvor:94f781b169598853",
-        "naslov": "Планирано искључење струје 2026-11-28 · Нови Београд · 13:00 - 16:00 · ПРЕКОНОШКА УЛИЦА: 28Б-28В",
-        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-28 · Нови Београд · 13:00 - 16:00 · ПРЕКОНОШКА УЛИЦА: 28Б-28В\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-28\",\"primljeno\":null,\"napomena\":null}",
-        "at": "2026-11-28",
-        "izvor": "news-sorter"
-      },
-      {
-        "id": "izvor:2864964f3f22187b",
-        "naslov": "Планирано искључење струје 2026-11-29 · Гроцка · 09:00 - 16:00 · Насеље БОЛЕЧ: МАРШАЛА ТИТА: 122-124,130,142, СМЕДЕРЕВСКИ ПУТ: ББ,,2-2Д,6,120-122В,128, Насеље ГРОЦКА: СМЕДЕРЕВСКИ ПУТ: 6Ц,1Р, Насеље ЛЕ",
-        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-29 · Гроцка · 09:00 - 16:00 · Насеље БОЛЕЧ: МАРШАЛА ТИТА: 122-124,130,142, СМЕДЕРЕВСКИ ПУТ: ББ,,2-2Д,6,120-122В,128, Насеље ГРОЦКА: СМЕДЕРЕВСКИ ПУТ: 6Ц,1Р, Насеље ЛЕ\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-29\",\"primljeno\":null,\"napomena\":null}",
-        "at": "2026-11-29",
-        "izvor": "news-sorter"
-      },
-      {
-        "id": "izvor:af58b1f1061ca1bd",
-        "naslov": "Планирано искључење струје 2026-11-29 · Палилула · 11:30 - 17:00 · Насеље ВРБОВСКИ: ВРБОВСКИ: бб",
-        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-29 · Палилула · 11:30 - 17:00 · Насеље ВРБОВСКИ: ВРБОВСКИ: бб\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-29\",\"primljeno\":null,\"napomena\":null}",
-        "at": "2026-11-29",
-        "izvor": "news-sorter"
-      },
-      {
-        "id": "izvor:ce518d65bb6dffd2",
-        "naslov": "Планирано искључење струје 2026-11-29 · Палилула · 08:30 - 11:00 · Насеље ПАДИНСКА СКЕЛА: ПАДИНСКА СКЕЛА: ББ",
-        "tekst": "{\"naslov\":\"Планирано искључење струје 2026-11-29 · Палилула · 08:30 - 11:00 · Насеље ПАДИНСКА СКЕЛА: ПАДИНСКА СКЕЛА: ББ\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-11-29\",\"primljeno\":null,\"napomena\":null}",
-        "at": "2026-11-29",
-        "izvor": "news-sorter"
       },
       {
         "id": "istorija:vazduh-mesec-11",
