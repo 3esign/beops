@@ -95,7 +95,13 @@
       sec.appendChild(el('p', 'kg-sm', 'Još nijedna projekcija nije presuđena — prve presude stižu kad im istekne rok. Otvoreno: ' + ((pr.otvorene || []).length) + '.'));
       return;
     }
-    sec.appendChild(el('p', 'kg-sm', s.n + ' presuđeno, ' + s.tacno + ' tačno · Brier ' + s.brier + ' (0 je savršeno, 0,25 je bacanje novčića) · otvoreno ' + ((pr.otvorene || []).length)));
+    sec.appendChild(el('p', 'kg-sm', s.n + ' presuđeno, ' + s.tacno + ' tačno · Brier ' + s.brier + ' (0 je savršeno) · otvoreno ' + ((pr.otvorene || []).length)));
+    if (s.brier_klima != null) {
+      /* Merilo nije novčić (0,25) nego stalna procena jednaka baznoj stopi pogodaka. */
+      const bss = s.bss_klima;
+      sec.appendChild(el('p', 'kg-sm', 'Poređenje: stalna procena od ' + Math.round(100 * s.bazna_stopa) + '% za svaku projekciju dala bi Brier ' + s.brier_klima
+        + (bss == null ? '.' : (bss > 0 ? ' — najavljene verovatnoće su bolje od nje.' : ' — najavljene verovatnoće zasad nisu bolje od nje.'))));
+    }
     const ul = el('ul');
     (pr.presudjene || []).slice(0, 6).forEach(p => {
       const li = el('li');

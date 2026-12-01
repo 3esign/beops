@@ -1,6 +1,4 @@
-/* BEOPS v2 — Prognoza vazduha „sutra“ (CAMS ENSEMBLE preko Open-Meteo, D-006 A2+A3). Čita samo
- * state/prognoza_vazduh.json. Brojevi se prikazuju samo uz status „active“, kad je datum_sutra zaista
- * sutrašnji beogradski datum i ugovor nije stariji od 6 h; inače tok merenja i tabela greške. */
+/* Beops v2 — prognoza vazduha (D-006); brojevi samo uz active i isCurrent. */
 (function () {
   'use strict';
   const CONTRACT = 'state/prognoza_vazduh.json';
@@ -48,7 +46,6 @@
     try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Belgrade' }).format(new Date(ms)); }
     catch { return ''; }
   }
-  /* Rok važenja: stara „sutra“ ne sme da ostane na sajtu ako objava stane. */
   function isCurrent(data, nowMs) {
     const ps = data && data.prognoza_sutra;
     const gen = Date.parse(data && data.generated_at);
@@ -192,18 +189,10 @@
     const live = data.status === 'active' && isCurrent(data, Date.now());
     const sec = mk('section', 'beops-prognoza-card');
     sec.id = 'beops-prognoza-vazduh';
-    sec.style.margin = '1.25rem 0';
-    sec.style.padding = '1rem 1.1rem';
-    sec.style.border = '1px solid var(--rule, #d8d4cc)';
-    sec.style.borderRadius = '6px';
-    sec.style.background = 'var(--paper-2, var(--bg-soft, transparent))';
+    Object.assign(sec.style, { margin: '1.25rem 0', padding: '1rem 1.1rem', border: '1px solid var(--rule, #d8d4cc)', borderRadius: '6px', background: 'var(--paper-2, var(--bg-soft, transparent))' });
 
     const head = mk('div');
-    head.style.display = 'flex';
-    head.style.flexWrap = 'wrap';
-    head.style.justifyContent = 'space-between';
-    head.style.alignItems = 'baseline';
-    head.style.gap = '0.5rem';
+    Object.assign(head.style, { display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem' });
 
     const title = mk('h3', null, en ? 'Tomorrow air-quality forecast (CAMS ENSEMBLE)' : 'Prognoza vazduha „sutra“ (CAMS ENSEMBLE)');
     title.style.margin = '0';
@@ -218,12 +207,7 @@
       : measured ? (en ? 'FORECAST EXPIRED · WAITING FOR UPDATE' : 'PROGNOZA ISTEKLA · ČEKA SE OSVEŽENJE')
       : (en ? `CALIBRATION ${kal.days_measured || 0}/${kal.days_required || 14} DAYS` : `KALIBRACIJA ${kal.days_measured || 0}/${kal.days_required || 14} DANA`);
     const badge = mk('span', null, badgeTxt);
-    badge.style.fontSize = '0.74rem';
-    badge.style.fontWeight = '600';
-    badge.style.letterSpacing = '0.04em';
-    badge.style.padding = '0.15rem 0.45rem';
-    badge.style.border = '1px solid var(--rule, #d8d4cc)';
-    badge.style.borderRadius = '3px';
+    Object.assign(badge.style, { fontSize: '0.74rem', fontWeight: '600', letterSpacing: '0.04em', padding: '0.15rem 0.45rem', border: '1px solid var(--rule, #d8d4cc)', borderRadius: '3px' });
     head.appendChild(badge);
     sec.appendChild(head);
 
@@ -241,9 +225,11 @@
       tabs.style.marginBottom = '0.6rem';
       const bodyWrap = mk('div');
 
+      const shown = METRICS.filter(m => ps.summary && ps.summary[m[0]]);
+      if (shown.length && !shown.some(m => m[0] === _sel)) _sel = shown[0][0];
       function drawMetric() {
         bodyWrap.textContent = '';
-        const meta = METRICS.find(m => m[0] === _sel) || METRICS[0];
+        const meta = shown.find(m => m[0] === _sel) || METRICS[0];
         const sum = ps.summary && ps.summary[_sel];
         const dec = _sel === 'co' ? 2 : 1;
         if (sum) {
@@ -255,7 +241,7 @@
         bodyWrap.appendChild(buildSvg(ps.hours_local || [], (ps.hourly && ps.hourly[_sel]) || [], meta[2]));
       }
 
-      for (const [k, lb] of METRICS) {
+      for (const [k, lb] of shown) {
         const b = mk('button', null, lb);
         b.type = 'button';
         b.style.padding = '0.2rem 0.55rem';
@@ -277,6 +263,9 @@
         tabs.appendChild(b);
       }
       sec.appendChild(tabs);
+      const held = METRICS.filter(m => (ps.zadrzano || []).includes(m[0])).map(m => m[1]);
+      if (held.length) sec.appendChild(para((en ? 'Not shown (failed skill or bias check): '
+        : 'Bez prikaza (nisu prošli proveru veštine ili pristrasnosti): ') + held.join(', '), '0 0 0.5rem', '0.82rem', true));
       drawMetric();
       sec.appendChild(bodyWrap);
       sec.appendChild(renderVerifTable(data.verifikacija));
