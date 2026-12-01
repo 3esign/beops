@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-istaknuto/v1",
-  "generated_at": "2026-12-01T02:41:29.372Z",
-  "as_of": "2026-12-01T02:32:26.467Z",
+  "generated_at": "2026-12-01T06:11:39.835Z",
+  "as_of": "2026-12-01T03:02:26.352Z",
   "formula": {
     "oblik": "0.15·gate + 0.25·svezina + 0.25·magnituda + 0.20·korak + 0.15·masa (nedostajuće komponente se izbacuju, težine se normališu)",
     "gate": {
@@ -40,11 +40,12 @@
     "vreme": {
       "trakе": "sada ≤30 min / skoro ≤3 h / danas ≤12 h / starije / bez vremena",
       "brojaci": {
-        "sada": 371,
-        "skoro": 20,
-        "danas": 15,
-        "starije": 10,
-        "bez_vremena": 27
+        "sada": 373,
+        "skoro": 12,
+        "danas": 22,
+        "starije": 11,
+        "bez_vremena": 27,
+        "najava": null
       }
     },
     "prostor": {
@@ -62,28 +63,28 @@
         "n": 76,
         "najjaca": {
           "id": "S04:temperature",
-          "score": 0.8057
+          "score": 0.8025
         }
       },
       "ostalo": {
         "ime": "Ostalo",
-        "n": 49,
+        "n": 55,
         "najjaca": {
           "id": "S04:pressure_at_sealevel",
-          "score": 0.6238
+          "score": 0.6206
         }
       },
       "vazduh": {
         "ime": "Vazduh",
-        "n": 267,
+        "n": 271,
         "najjaca": {
           "id": "S04:pm10",
-          "score": 0.7235
+          "score": 0.8598
         }
       },
       "mobilnost": {
         "ime": "Mobilnost i parking",
-        "n": 29,
+        "n": 35,
         "najjaca": {
           "id": "S10:free_spaces",
           "score": 0.7925
@@ -94,7 +95,7 @@
         "n": 9,
         "najjaca": {
           "id": "S223:water_level",
-          "score": 0.4124
+          "score": 0.3968
         }
       },
       "ekonomija": {
@@ -102,7 +103,7 @@
         "n": 1,
         "najjaca": {
           "id": "590712572450ad25",
-          "score": 0.4616
+          "score": 0.4514
         }
       },
       "gradnja": {
@@ -110,7 +111,7 @@
         "n": 1,
         "najjaca": {
           "id": "371fce40f69c3b50",
-          "score": 0.4074
+          "score": 0.4015
         }
       },
       "bezbednost": {
@@ -118,57 +119,65 @@
         "n": 1,
         "najjaca": {
           "id": "1218a3619f2e836e",
-          "score": 0.4677
+          "score": 0.4634
+        }
+      },
+      "uprava": {
+        "ime": "Uprava i odluke",
+        "n": 1,
+        "najjaca": {
+          "id": "2aadcfd5fc726bb1",
+          "score": 0.5518
         }
       },
       "misli": {
         "ime": "Misli",
-        "n": 10,
+        "n": 11,
         "najjaca": {
-          "id": "mind-20261201023324-0",
-          "score": 0.74
+          "id": "bridge:2026-12-01T02-41-39-178Z__claude_auto",
+          "score": 0.7365
         }
       }
     },
     "svezi_izvori_max": [
       {
         "id": "S224",
-        "starost_min": 1105,
+        "starost_min": 1135,
         "status": "active"
       },
       {
         "id": "S220",
-        "starost_min": 315,
+        "starost_min": 345,
         "status": "active"
       },
       {
         "id": "S222",
-        "starost_min": 315,
+        "starost_min": 345,
         "status": "active"
       },
       {
         "id": "S221",
-        "starost_min": 135,
+        "starost_min": 165,
         "status": "active"
       },
       {
         "id": "S146",
-        "starost_min": 5,
+        "starost_min": 35,
         "status": "active"
       },
       {
-        "id": "S10",
-        "starost_min": 5,
+        "id": "S11",
+        "starost_min": 35,
         "status": "active"
       },
       {
-        "id": "S68",
-        "starost_min": 5,
+        "id": "S199",
+        "starost_min": 35,
         "status": "active"
       },
       {
-        "id": "S69",
-        "starost_min": 5,
+        "id": "S200",
+        "starost_min": 35,
         "status": "active"
       }
     ]
@@ -176,21 +185,45 @@
   "top": [
     {
       "vrsta": "merenje",
-      "id": "S04:temperature",
-      "naslov": "Temperatura -143.51 °C — 21153",
-      "t": "2026-12-01T02:31:11Z",
-      "rx": "2026-12-01T02:32:25.760378Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "id": "S04:pm10",
+      "naslov": "PM10 78.4 µg/m³ — 90579",
+      "t": "2026-12-01T03:00:55Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "observed",
-      "score": 0.8057,
+      "score": 0.8598,
       "komponente": {
         "gate": 1,
-        "svezina": 0.99,
+        "svezina": 0.987,
+        "magnituda": 0.971,
+        "korak": 0.9,
+        "masa": 0.268
+      },
+      "zasto": "gate 1 (observed) · svezina 0.99 (Δ 2 min, τ=120 min) · magnituda 0.97 (78.4 protiv sat-opsega 1.7–82.1 u 3h) · korak 0.9 · masa 0.27 (hex 3810 stanovnika)",
+      "traka_vreme": "sada",
+      "traka_prostor": "centar",
+      "tema": "vazduh",
+      "tema_ime": "Vazduh",
+      "link": "mesto:S04",
+      "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+    },
+    {
+      "vrsta": "merenje",
+      "id": "S04:temperature",
+      "naslov": "Temperatura -143.51 °C — 21153",
+      "t": "2026-12-01T02:59:37Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "observed",
+      "score": 0.8025,
+      "komponente": {
+        "gate": 1,
+        "svezina": 0.977,
         "magnituda": 0.928,
         "korak": 0.4,
         "masa": 0.643
       },
-      "zasto": "gate 1 (observed) · svezina 0.99 (Δ 1 min, τ=120 min) · magnituda 0.93 (-143.51 protiv sat-opsega -143.5–10.7 u 2h) · korak 0.4 · masa 0.64 (hex 9155 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 0.98 (Δ 3 min, τ=120 min) · magnituda 0.93 (-143.51 protiv sat-opsega -143.5–10.7 u 2h) · korak 0.4 · masa 0.64 (hex 9155 stanovnika)",
       "traka_vreme": "sada",
       "traka_prostor": "centar",
       "tema": "meteo",
@@ -202,8 +235,8 @@
       "vrsta": "merenje",
       "id": "S10:free_spaces",
       "naslov": "Slobodnih parking mesta 207 — Garaža \"Baba Višnjina\"",
-      "rx": "2026-12-01T02:27:26.834190Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "rx": "2026-12-01T02:57:25.132227Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "untimed",
       "score": 0.7925,
       "komponente": {
@@ -225,8 +258,8 @@
       "vrsta": "merenje",
       "id": "S10:free_spaces",
       "naslov": "Slobodnih parking mesta 39 — Parkiralište \"Viška\"",
-      "rx": "2026-12-01T02:27:26.834190Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "rx": "2026-12-01T02:57:25.132227Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "untimed",
       "score": 0.7925,
       "komponente": {
@@ -246,20 +279,50 @@
     },
     {
       "vrsta": "misao",
-      "id": "mind-20261201023324-0",
-      "naslov": "Leštane sada drži maksimum za sva tri zagađivača: PM10 40, NO2 24 i PM2.5 39, a ipak su se maksimumi čestica smanjili sa 47 na 40 i sa 46 na 39, dok je maksimum NO2 porastao sa 21 na 24. Skeptik je u pravu da zajednička stanica nije zajednički uzrok, a suprotni smerovi maksimuma čestica i NO2 govore protiv jednog izvora; Posmatračeva slika o Borči se ne vidi u trenutnim činjenicama. Bez uobičajene osnove za ovaj sat ništa od ovoga ne tretiram kao visoko ili nisko, samo kao promenu između dva označena sata. [F4][F6][F8][F5][F9][F7][F48]",
-      "t": "2026-12-01T02:33:24.506149Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "id": "bridge:2026-12-01T02-41-39-178Z__claude_auto",
+      "naslov": "Noćas je vazduh u referentnoj mreži miran. Medijana PM2.5 na 31 senzoru je 15.1 µg/m³, ali Leštane štrči sa 39.1 µg/m³. Mesečni p50 za decembar je dnevni prosek, a ovo je preliminarni satni presek, pa poređenje ostaje samo grubi orijentir, ne dokaz da je danas čistije nego obično. Izvori se ovde ne slažu. Građanski senzor 21153 prijavljuje temperaturu od -143.51 °C i pritisak od 61386.8 Pa, a referentna merenja daju temperaturu -7.6 i pritisak 999.4. Pretpostavljam da je senzor 21153 neispravan, a ne da u gradu vlada takva hladnoća. Ovaj slučaj pokazuje da jedno građansko očitavanje nije isto što i stanje grada.",
+      "t": "2026-12-01T02:41:53.669Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "accepted",
-      "score": 0.74,
+      "score": 0.7365,
       "komponente": {
         "gate": 0.9,
-        "svezina": 1,
+        "svezina": 0.986,
         "magnituda": 0.8,
         "korak": 0.4,
         "masa": 0.5
       },
-      "zasto": "gate 0.9 (prihvaćena) · svezina 1.00 (Δ -1 min, τ=1440 min) · magnituda 0.80 (7 citata) · korak 0.4 (Povezivač) · masa 0.5",
+      "zasto": "gate 0.9 (prihvaćena) · svezina 0.99 (Δ 21 min, τ=1440 min) · magnituda 0.80 (5 citata) · korak 0.4 (claude/auto) · masa 0.5",
+      "traka_vreme": "sada",
+      "traka_prostor": "grad",
+      "tema": "misli",
+      "tema_ime": "Misli",
+      "link": "misao:bridge:2026-12-01T02-41-39-178Z__claude_auto",
+      "izvor": "claude/auto",
+      "cites": [
+        "puls:pm25",
+        "puls:meteo",
+        "izvor:S04:temperature",
+        "izvor:S04:pressure_at_sealevel",
+        "istorija:vazduh-mesec-12"
+      ]
+    },
+    {
+      "vrsta": "misao",
+      "id": "mind-20261201023324-0",
+      "naslov": "Leštane sada drži maksimum za sva tri zagađivača: PM10 40, NO2 24 i PM2.5 39, a ipak su se maksimumi čestica smanjili sa 47 na 40 i sa 46 na 39, dok je maksimum NO2 porastao sa 21 na 24. Skeptik je u pravu da zajednička stanica nije zajednički uzrok, a suprotni smerovi maksimuma čestica i NO2 govore protiv jednog izvora; Posmatračeva slika o Borči se ne vidi u trenutnim činjenicama. Bez uobičajene osnove za ovaj sat ništa od ovoga ne tretiram kao visoko ili nisko, samo kao promenu između dva označena sata. [F4][F6][F8][F5][F9][F7][F48]",
+      "t": "2026-12-01T02:33:24.506149Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "accepted",
+      "score": 0.735,
+      "komponente": {
+        "gate": 0.9,
+        "svezina": 0.98,
+        "magnituda": 0.8,
+        "korak": 0.4,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.9 (prihvaćena) · svezina 0.98 (Δ 29 min, τ=1440 min) · magnituda 0.80 (7 citata) · korak 0.4 (Povezivač) · masa 0.5",
       "traka_vreme": "sada",
       "traka_prostor": "grad",
       "tema": "misli",
@@ -277,78 +340,22 @@
       ]
     },
     {
-      "vrsta": "misao",
-      "id": "mind-20261201013726-2",
-      "naslov": "Trenutni obrazac stanica razdvaja maksimume čestica u Leštanima od maksimuma NO2 u Borči, umesto da ih smešta zajedno. Između sati označenih u izvoru, oba maksimuma čestica su porasla, dok se maksimum NO2 smanjio; zapis nema uobičajenu osnovu po satu za tumačenje te promene. [F4][F6][F8][F5][F7][F9][F49]",
-      "t": "2026-12-01T01:37:26.738054Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
-      "state": "accepted",
-      "score": 0.7306,
-      "komponente": {
-        "gate": 0.9,
-        "svezina": 0.963,
-        "magnituda": 0.8,
-        "korak": 0.4,
-        "masa": 0.5
-      },
-      "zasto": "gate 0.9 (prihvaćena) · svezina 0.96 (Δ 55 min, τ=1440 min) · magnituda 0.80 (7 citata) · korak 0.4 (Posmatrač) · masa 0.5",
-      "traka_vreme": "skoro",
-      "traka_prostor": "grad",
-      "tema": "misli",
-      "tema_ime": "Misli",
-      "link": "misao:mind-20261201013726-2",
-      "izvor": "Posmatrač",
-      "cites": [
-        "F4",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ]
-    },
-    {
       "vrsta": "merenje",
       "id": "S04:pm10",
-      "naslov": "PM10 10 µg/m³ — 97343",
-      "t": "2026-12-01T02:31:35Z",
-      "rx": "2026-12-01T02:32:25.760378Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "naslov": "PM10 12 µg/m³ — 97343",
+      "t": "2026-12-01T03:01:35Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "observed",
-      "score": 0.7235,
+      "score": 0.7338,
       "komponente": {
         "gate": 1,
         "svezina": 0.993,
-        "magnituda": 0.068,
+        "magnituda": 0.11,
         "korak": 0.9,
         "masa": 0.854
       },
-      "zasto": "gate 1 (observed) · svezina 0.99 (Δ 1 min, τ=120 min) · magnituda 0.07 (10 ispod sat-proseka (1.7–757.9 u 2h)) · korak 0.9 · masa 0.85 (hex 12168 stanovnika)",
-      "traka_vreme": "sada",
-      "traka_prostor": "centar",
-      "tema": "vazduh",
-      "tema_ime": "Vazduh",
-      "link": "mesto:S04",
-      "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-    },
-    {
-      "vrsta": "merenje",
-      "id": "S04:pm25",
-      "naslov": "PM2.5 6.9 µg/m³ — 97343",
-      "t": "2026-12-01T02:31:35Z",
-      "rx": "2026-12-01T02:32:25.760378Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
-      "state": "observed",
-      "score": 0.7218,
-      "komponente": {
-        "gate": 1,
-        "svezina": 0.993,
-        "magnituda": 0.062,
-        "korak": 0.9,
-        "masa": 0.854
-      },
-      "zasto": "gate 1 (observed) · svezina 0.99 (Δ 1 min, τ=120 min) · magnituda 0.06 (6.9 ispod sat-proseka (1.6–76.6 u 2h)) · korak 0.9 · masa 0.85 (hex 12168 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 0.99 (Δ 1 min, τ=120 min) · magnituda 0.11 (12 ispod sat-proseka (1.7–82.1 u 3h)) · korak 0.9 · masa 0.85 (hex 12168 stanovnika)",
       "traka_vreme": "sada",
       "traka_prostor": "centar",
       "tema": "vazduh",
@@ -359,22 +366,22 @@
     {
       "vrsta": "merenje",
       "id": "S04:humidity",
-      "naslov": "Vlažnost 49.17 % — 98611",
-      "t": "2026-12-01T02:30:10Z",
-      "rx": "2026-12-01T02:32:25.760378Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "naslov": "Vlažnost 51.46 % — 84994",
+      "t": "2026-12-01T03:02:01Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "observed",
-      "score": 0.6822,
+      "score": 0.6804,
       "komponente": {
         "gate": 1,
-        "svezina": 0.981,
-        "magnituda": 0.562,
+        "svezina": 0.996,
+        "magnituda": 0.503,
         "korak": 0.4,
-        "masa": 0.443
+        "masa": 0.504
       },
-      "zasto": "gate 1 (observed) · svezina 0.98 (Δ 2 min, τ=120 min) · magnituda 0.56 (49.17 protiv sat-opsega 46.7–100 u 2h) · korak 0.4 · masa 0.44 (hex 6313 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 1.00 (Δ 0 min, τ=120 min) · magnituda 0.50 (51.46 protiv sat-opsega 47–100 u 3h) · korak 0.4 · masa 0.50 (hex 7174 stanovnika)",
       "traka_vreme": "sada",
-      "traka_prostor": "unutrasnja",
+      "traka_prostor": "centar",
       "tema": "meteo",
       "tema_ime": "Meteo",
       "link": "mesto:S04",
@@ -384,19 +391,19 @@
       "vrsta": "merenje",
       "id": "S04:pressure_at_sealevel",
       "naslov": "Pritisak (nivo mora) 61386.8 Pa — 21153",
-      "t": "2026-12-01T02:31:11Z",
-      "rx": "2026-12-01T02:32:25.760378Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "t": "2026-12-01T02:59:37Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "observed",
-      "score": 0.6238,
+      "score": 0.6206,
       "komponente": {
         "gate": 1,
-        "svezina": 0.99,
+        "svezina": 0.977,
         "magnituda": 0.2,
         "korak": 0.4,
         "masa": 0.643
       },
-      "zasto": "gate 1 (observed) · svezina 0.99 (Δ 1 min, τ=120 min) · magnituda 0.20 (bez baze i bez pragova) · korak 0.4 · masa 0.64 (hex 9155 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 0.98 (Δ 3 min, τ=120 min) · magnituda 0.20 (bez baze i bez pragova) · korak 0.4 · masa 0.64 (hex 9155 stanovnika)",
       "traka_vreme": "sada",
       "traka_prostor": "centar",
       "tema": "ostalo",
@@ -407,20 +414,20 @@
     {
       "vrsta": "merenje",
       "id": "S04:pressure_at_sealevel",
-      "naslov": "Pritisak (nivo mora) 104050.4 Pa — 98319",
-      "t": "2026-12-01T02:30:57Z",
-      "rx": "2026-12-01T02:32:25.760378Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "naslov": "Pritisak (nivo mora) 104030.5 Pa — 98319",
+      "t": "2026-12-01T03:00:16Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "observed",
-      "score": 0.6074,
+      "score": 0.606,
       "komponente": {
         "gate": 1,
-        "svezina": 0.988,
+        "svezina": 0.982,
         "magnituda": 0.2,
         "korak": 0.4,
         "masa": 0.537
       },
-      "zasto": "gate 1 (observed) · svezina 0.99 (Δ 1 min, τ=120 min) · magnituda 0.20 (bez baze i bez pragova) · korak 0.4 · masa 0.54 (hex 7646 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 0.98 (Δ 2 min, τ=120 min) · magnituda 0.20 (bez baze i bez pragova) · korak 0.4 · masa 0.54 (hex 7646 stanovnika)",
       "traka_vreme": "sada",
       "traka_prostor": "unutrasnja",
       "tema": "ostalo",
@@ -433,17 +440,17 @@
       "id": "1218a3619f2e836e",
       "naslov": "Postavljene nove kamere na Pančevačkom mostu! Policija će kažnjavati svakog ko prekrši ova pravila",
       "t": "2026-11-30T15:39:46Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "estimated",
-      "score": 0.4677,
+      "score": 0.4634,
       "komponente": {
         "gate": 0.5,
-        "svezina": 0.163,
+        "svezina": 0.15,
         "magnituda": null,
         "korak": 0.8,
         "masa": 0.5
       },
-      "zasto": "gate 0.5 (estimated, čas nepotvrđen) · svezina 0.16 (pre 653 min, τ=360 min) · korak 0.8 (bezbednost_incident) · masa 0.5",
+      "zasto": "gate 0.5 (estimated, čas nepotvrđen) · svezina 0.15 (pre 683 min, τ=360 min) · korak 0.8 (bezbednost_incident) · masa 0.5",
       "traka_vreme": "danas",
       "traka_prostor": "grad",
       "tema": "bezbednost",
@@ -457,17 +464,17 @@
       "id": "590712572450ad25",
       "naslov": "Ove tri bolnice preuzeće trudnice i porodilje! Oglasio se Klinički centar Srbije nakon haosa u Višegradskoj: Pokrenute hitne mere",
       "t": "2026-11-30T20:48:44Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
       "state": "estimated",
-      "score": 0.4616,
+      "score": 0.4514,
       "komponente": {
         "gate": 0.5,
-        "svezina": 0.385,
+        "svezina": 0.354,
         "magnituda": null,
         "korak": 0.5,
         "masa": 0.5
       },
-      "zasto": "gate 0.5 (estimated, čas nepotvrđen) · svezina 0.38 (pre 344 min, τ=360 min) · korak 0.5 (ekonomija_cene) · masa 0.5",
+      "zasto": "gate 0.5 (estimated, čas nepotvrđen) · svezina 0.35 (pre 374 min, τ=360 min) · korak 0.5 (ekonomija_cene) · masa 0.5",
       "traka_vreme": "danas",
       "traka_prostor": "grad",
       "tema": "ekonomija",
@@ -480,126 +487,319 @@
   "korak_za_gradjanina": [
     {
       "vrsta": "merenje",
-      "id": "S146:pm25",
-      "naslov": "PM2.5 13.67 µg/m³ — Vračar",
-      "t": "2026-12-01T03:00:00Z",
-      "rx": "2026-12-01T02:27:25.731179Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
-      "state": "estimated",
-      "score": 0.689,
+      "id": "S04:pm10",
+      "naslov": "PM10 6.8 µg/m³ — 84993",
+      "t": "2026-12-01T03:01:59Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "observed",
+      "score": 0.6702,
       "komponente": {
-        "gate": 0.5,
-        "svezina": 1,
-        "magnituda": 0.136,
+        "gate": 1,
+        "svezina": 0.996,
+        "magnituda": 0.062,
         "korak": 0.9,
-        "masa": 1
+        "masa": 0.504
       },
-      "zasto": "gate 0.5 (estimated) · svezina 1.00 (Δ -28 min, τ=120 min) · magnituda 0.14 (13.67 ispod sat-proseka (1.6–71.4 u 3h)) · korak 0.9 · masa 1.00 (hex 14242 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 1.00 (Δ 0 min, τ=120 min) · magnituda 0.06 (6.8 ispod sat-proseka (1.7–82.1 u 3h)) · korak 0.9 · masa 0.50 (hex 7174 stanovnika)",
       "traka_vreme": "sada",
       "traka_prostor": "centar",
       "tema": "vazduh",
       "tema_ime": "Vazduh",
-      "link": "mesto:S146",
-      "izvor": "SEPA air quality HVD API - hourly preliminary means"
+      "link": "mesto:S04",
+      "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
     },
     {
       "vrsta": "merenje",
-      "id": "S146:pm10",
-      "naslov": "PM10 13.85 µg/m³ — Vračar",
-      "t": "2026-12-01T03:00:00Z",
-      "rx": "2026-12-01T02:27:25.731179Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
-      "state": "estimated",
-      "score": 0.6867,
+      "id": "S04:pm25",
+      "naslov": "PM2.5 2.2 µg/m³ — 84993",
+      "t": "2026-12-01T03:01:59Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "observed",
+      "score": 0.6601,
       "komponente": {
-        "gate": 0.5,
-        "svezina": 1,
-        "magnituda": 0.127,
+        "gate": 1,
+        "svezina": 0.996,
+        "magnituda": 0.022,
         "korak": 0.9,
-        "masa": 1
+        "masa": 0.504
       },
-      "zasto": "gate 0.5 (estimated) · svezina 1.00 (Δ -28 min, τ=120 min) · magnituda 0.13 (13.85 ispod sat-proseka (1.7–82.1 u 3h)) · korak 0.9 · masa 1.00 (hex 14242 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 1.00 (Δ 0 min, τ=120 min) · magnituda 0.02 (2.2 ispod sat-proseka (1.6–71.4 u 3h)) · korak 0.9 · masa 0.50 (hex 7174 stanovnika)",
       "traka_vreme": "sada",
       "traka_prostor": "centar",
       "tema": "vazduh",
       "tema_ime": "Vazduh",
-      "link": "mesto:S146",
-      "izvor": "SEPA air quality HVD API - hourly preliminary means"
+      "link": "mesto:S04",
+      "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
     },
     {
       "vrsta": "merenje",
-      "id": "S146:pm25",
-      "naslov": "PM2.5 39.1 µg/m³ — Leštane",
-      "t": "2026-12-01T03:00:00Z",
-      "rx": "2026-12-01T02:27:25.731179Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
-      "state": "estimated",
-      "score": 0.6494,
+      "id": "S04:pm10",
+      "naslov": "PM10 4.5 µg/m³ — 98610",
+      "t": "2026-12-01T03:01:57Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "observed",
+      "score": 0.6558,
       "komponente": {
-        "gate": 0.5,
-        "svezina": 1,
-        "magnituda": 0.544,
+        "gate": 1,
+        "svezina": 0.996,
+        "magnituda": 0.041,
         "korak": 0.9,
-        "masa": 0.055
+        "masa": 0.443
       },
-      "zasto": "gate 0.5 (estimated) · svezina 1.00 (Δ -28 min, τ=120 min) · magnituda 0.54 (39.1 protiv sat-opsega 1.6–71.4 u 3h) · korak 0.9 · masa 0.06 (hex 786 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 1.00 (Δ 0 min, τ=120 min) · magnituda 0.04 (4.5 ispod sat-proseka (1.7–82.1 u 3h)) · korak 0.9 · masa 0.44 (hex 6313 stanovnika)",
       "traka_vreme": "sada",
-      "traka_prostor": "spoljasnja",
+      "traka_prostor": "unutrasnja",
       "tema": "vazduh",
       "tema_ime": "Vazduh",
-      "link": "mesto:S146",
-      "izvor": "SEPA air quality HVD API - hourly preliminary means"
+      "link": "mesto:S04",
+      "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
     },
     {
       "vrsta": "merenje",
-      "id": "S146:pm25",
-      "naslov": "PM2.5 14.96 µg/m³ — Stari grad",
-      "t": "2026-12-01T03:00:00Z",
-      "rx": "2026-12-01T02:27:25.731179Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
-      "state": "estimated",
-      "score": 0.6385,
+      "id": "S04:pm25",
+      "naslov": "PM2.5 4 µg/m³ — 98610",
+      "t": "2026-12-01T03:01:57Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "observed",
+      "score": 0.6554,
       "komponente": {
-        "gate": 0.5,
-        "svezina": 1,
-        "magnituda": 0.149,
+        "gate": 1,
+        "svezina": 0.996,
+        "magnituda": 0.04,
         "korak": 0.9,
-        "masa": 0.642
+        "masa": 0.443
       },
-      "zasto": "gate 0.5 (estimated) · svezina 1.00 (Δ -28 min, τ=120 min) · magnituda 0.15 (14.96 ispod sat-proseka (1.6–71.4 u 3h)) · korak 0.9 · masa 0.64 (hex 9137 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 1.00 (Δ 0 min, τ=120 min) · magnituda 0.04 (4 ispod sat-proseka (1.6–71.4 u 3h)) · korak 0.9 · masa 0.44 (hex 6313 stanovnika)",
       "traka_vreme": "sada",
-      "traka_prostor": "centar",
+      "traka_prostor": "unutrasnja",
       "tema": "vazduh",
       "tema_ime": "Vazduh",
-      "link": "mesto:S146",
-      "izvor": "SEPA air quality HVD API - hourly preliminary means"
+      "link": "mesto:S04",
+      "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
     },
     {
       "vrsta": "merenje",
-      "id": "S146:pm10",
-      "naslov": "PM10 40.23 µg/m³ — Leštane",
-      "t": "2026-12-01T03:00:00Z",
-      "rx": "2026-12-01T02:27:25.731179Z",
-      "as_of": "2026-12-01T02:32:26.467Z",
-      "state": "estimated",
-      "score": 0.6374,
+      "id": "S04:pm10",
+      "naslov": "PM10 10.32 µg/m³ — 66175",
+      "t": "2026-12-01T03:02:00Z",
+      "rx": "2026-12-01T03:02:25.637606Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "observed",
+      "score": 0.639,
       "komponente": {
-        "gate": 0.5,
-        "svezina": 1,
-        "magnituda": 0.496,
+        "gate": 1,
+        "svezina": 0.996,
+        "magnituda": 0.094,
         "korak": 0.9,
-        "masa": 0.055
+        "masa": 0.242
       },
-      "zasto": "gate 0.5 (estimated) · svezina 1.00 (Δ -28 min, τ=120 min) · magnituda 0.50 (40.23 protiv sat-opsega 1.7–82.1 u 3h) · korak 0.9 · masa 0.06 (hex 786 stanovnika)",
+      "zasto": "gate 1 (observed) · svezina 1.00 (Δ 0 min, τ=120 min) · magnituda 0.09 (10.32 ispod sat-proseka (1.7–82.1 u 3h)) · korak 0.9 · masa 0.24 (hex 3451 stanovnika)",
       "traka_vreme": "sada",
-      "traka_prostor": "spoljasnja",
+      "traka_prostor": "unutrasnja",
       "tema": "vazduh",
       "tema_ime": "Vazduh",
-      "link": "mesto:S146",
-      "izvor": "SEPA air quality HVD API - hourly preliminary means"
+      "link": "mesto:S04",
+      "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
     }
   ],
-  "najave": [],
+  "najave": [
+    {
+      "vrsta": "vest",
+      "id": "e78f3b29c694cdc4",
+      "naslov": "Isključenje struje u Beogradu 1. decembra: Deo Zemuna bez električne energije",
+      "t": "2026-12-01T05:00:00Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "najava",
+      "score": 0.6938,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.721,
+        "magnituda": null,
+        "korak": 0.95,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.72 (za 118 min, τ=360 min) · korak 0.95 (iskljucenja) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "mobilnost",
+      "tema_ime": "Isključenja",
+      "link": "vest:S197",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
+    {
+      "vrsta": "vest",
+      "id": "75e7c05d26a50324",
+      "naslov": "Radovi na vodovodnoj mreži: Ove ulice u Beogradu ostaju bez vode 1. decembra",
+      "t": "2026-12-01T05:20:00Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "najava",
+      "score": 0.6808,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.682,
+        "magnituda": null,
+        "korak": 0.95,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.68 (za 138 min, τ=360 min) · korak 0.95 (iskljucenja) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "mobilnost",
+      "tema_ime": "Isključenja",
+      "link": "vest:S197",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
+    {
+      "vrsta": "vest",
+      "id": "f6dd3ff432883a09",
+      "naslov": "Dve saobraćajne nesreće tokom noći u Beogradu: Povređeni devojka (23) i pešak (30), intervenisali i vatrogasci",
+      "t": "2026-12-01T05:43:09Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "najava",
+      "score": 0.6533,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.64,
+        "magnituda": null,
+        "korak": 0.9,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.64 (za 161 min, τ=360 min) · korak 0.9 (saobracaj) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "mobilnost",
+      "tema_ime": "Saobraćaj",
+      "link": "vest:S207",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
+    {
+      "vrsta": "vest",
+      "id": "95c63649d9bd5a0e",
+      "naslov": "Izmene u saobraćaju i na linijama JGP – decembar 2026.",
+      "t": "2026-12-01T05:54:55Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "najava",
+      "score": 0.6331,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.619,
+        "magnituda": null,
+        "korak": 0.85,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.62 (za 172 min, τ=360 min) · korak 0.85 (javni_prevoz) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "mobilnost",
+      "tema_ime": "Javni prevoz",
+      "link": "vest:S78",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
+    {
+      "vrsta": "vest",
+      "id": "f8c8d23acb04e5e5",
+      "naslov": "Аутомобил ударио у трамвајско сталалиште - повређена жена, интервенисали и ватрогасци",
+      "t": "2026-12-01T05:56:44Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "najava",
+      "score": 0.6321,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.616,
+        "magnituda": null,
+        "korak": 0.85,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.62 (za 174 min, τ=360 min) · korak 0.85 (javni_prevoz) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "mobilnost",
+      "tema_ime": "Javni prevoz",
+      "link": "vest:S195",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
+    {
+      "vrsta": "vest",
+      "id": "697c35946d306e55",
+      "naslov": "Ледени дан у Србији, температура до минус 13 степени – упозорење на мраз и поледицу",
+      "t": "2026-12-01T04:56:51Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "najava",
+      "score": 0.6292,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.728,
+        "magnituda": null,
+        "korak": 0.7,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.73 (za 114 min, τ=360 min) · korak 0.7 (vreme_i_vazduh) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "vazduh",
+      "tema_ime": "Vreme i vazduh",
+      "link": "vest:S195",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
+    {
+      "vrsta": "vest",
+      "id": "040aae8dc5135f2c",
+      "naslov": "Aerodromska prognoza (TAF) LYBE · 2026-12-01T06:00:00Z – 2026-12-02T06:00:00Z · TAF COR LYBE 010457Z 0106/0206 11012KT CAVOK TXM00/0112Z TNM09/0206Z BECMG 0113/0115 17005KT",
+      "t": "2026-12-01T04:57:00.000Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "najava",
+      "score": 0.6291,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.727,
+        "magnituda": null,
+        "korak": 0.7,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.73 (za 115 min, τ=360 min) · korak 0.7 (vreme_i_vazduh) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "vazduh",
+      "tema_ime": "Vreme i vazduh",
+      "link": "vest:S230",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
+    {
+      "vrsta": "vest",
+      "id": "181477a4612d810e",
+      "naslov": "Kiša, sneg i minus odmah otkrivaju gde EPS krvari: Koliko je elektroenergetski sistem spremno ušao u zimu?",
+      "t": "2026-12-01T05:53:28Z",
+      "as_of": "2026-12-01T03:02:26.352Z",
+      "state": "najava",
+      "score": 0.5939,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.622,
+        "magnituda": null,
+        "korak": 0.7,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.62 (za 171 min, τ=360 min) · korak 0.7 (vreme_i_vazduh) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "vazduh",
+      "tema_ime": "Vreme i vazduh",
+      "link": "vest:S69",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    }
+  ],
   "prognoza": [],
   "odbijene_misli": [
     {
@@ -646,5 +846,5 @@
   "dedup_najave_uklonjeno": 0,
   "vesti_van_grada_po_sadrzaju": 0,
   "najave_prepravljene_po_naslovu": 0,
-  "ukupno": 443
+  "ukupno": 461
 }
