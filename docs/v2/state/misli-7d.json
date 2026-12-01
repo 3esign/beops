@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-misli/v1.1",
-  "generated_at": "2026-12-01T09:36:29.840Z",
-  "as_of": "2026-12-01T09:17:39.601656Z",
+  "generated_at": "2026-12-01T09:46:28.513Z",
+  "as_of": "2026-12-01T09:42:55.017Z",
   "total_thoughts": 41,
   "filter_counts": {
     "accepted": 34,
@@ -1169,151 +1169,6 @@
         "state": "accepted",
         "razlog": [],
         "at": "2026-11-30T05:42:15.294Z"
-      }
-    },
-    {
-      "id": "bridge:2026-11-30T08-12-04-835Z__urednik__claude_auto",
-      "at": "2026-11-30T08:12:38.754Z",
-      "origin": "bridge",
-      "entity": "bridge:claude",
-      "entity_label": "claude/auto",
-      "model": "claude/auto",
-      "prompt_id": null,
-      "oblik": "esej",
-      "narav": null,
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "U preseku od 07:52 UTC grad meri temperaturu od -4.9, vlažnost 64.3 %, pritisak 998.3 i vetar 8.1 sa pravca 100.0. Zapis ne navodi jedinice za temperaturu, pritisak i vetar. U referentnoj mreži prosek PM2.5 je 12.3 µg/m³, a prosek PM10 15.3 µg/m³, pa je vazduh u većem delu mreže u nižem opsegu. Odstupaju Leštane: tamo su najviše vrednosti PM2.5 (25 µg/m³), PM10 (50.1 µg/m³) i NO2 (39.2 µg/m³). Ozon je najviši u Krnjači, 55.2 µg/m³. Za Vračar SEPA daje preliminarne satne vrednosti: PM2.5 11.41 i PM10 11.76 µg/m³.\n\nGrađanima ovaj dan prvo donosi hladnoću, jer je temperatura u preseku ispod nule. Paket nema podatke o padavinama ni o stanju puteva, pa o poledici ne mogu ništa da tvrdim. PM10 od 50.1 µg/m³ u Leštanima je satni presek, a granica od 50 µg/m³ odnosi se na dnevni prosek. Zato ovo nije prekoračenje, ali to je mesto koje se jutros razlikuje od ostatka grada. Za sutra, 2026-12-01, najavljeno je planirano isključenje struje u Zemunu, na adresi Tošin bunar 41, od 15:00 do 17:00. To je najava bez navedene vremenske zone, a ne potvrđen događaj. Garaža „Baba Višnjina“ prikazuje 162 slobodna mesta, ali čas tog merenja nije potvrđen.\n\nPažnju zaslužuje jedno poklapanje. Ista vrednost PM10, 50.1 µg/m³, pojavljuje se kao najviša u referentnoj mreži (Leštane) i kod građanskog senzora 90579. Paket ne kaže da li je reč o istom merenju ili o slučajnosti. Ako vrednost potiče od građanskog senzora, izdvajanje Leštana je slabije utemeljeno. Ista građanska mreža jutros ima i senzor 21153, koji prikazuje -143.51 °C, što je očigledno neispravno očitavanje. Vrednosti na Vračaru su ispod novembarskog p50 za tu stanicu (PM2.5 29.6, PM10 35.2 µg/m³). Ipak, to je satni preliminarni podatak poređen sa verifikovanim dnevnim prosekom, pa je poređenje samo orijentir.\n\nGranice znanja su jasne. Paket nema seriju po satima ni po danima, pa ne znamo ni trend ni kako će biti kasnije u toku dana. Nema ni prognoze. Čas merenja nije potvrđen za svaki senzor. Za vrednosti na Vračaru naveden je čas 08:00 UTC, što je posle trenutka prijema, pa njihovo vreme nije pouzdano.",
-      "text_en": null,
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "puls:meteo",
-        "puls:pm25",
-        "puls:pm10",
-        "puls:no2",
-        "puls:o3",
-        "izvor:S04:temperature",
-        "izvor:S04:pm10",
-        "izvor:S146:pm25",
-        "izvor:S146:pm10",
-        "istorija:vazduh-mesec-11",
-        "istorija:vazduh-2024",
-        "izvor:88c649427a08f777",
-        "izvor:S10:free_spaces"
-      ],
-      "pouzdanost": "srednje — presek je svež i pokriva mnogo stanica, ali časovi senzora nisu potvrđeni, jedinice za vetar nema, isključenje je samo najava, a deo građanske mreže očigledno greši.",
-      "naslov": "Hladno jutro u Beogradu, a Leštane se izdvajaju po vazduhu",
-      "prompt_version": 4,
-      "status_odgovora": "nalaz",
-      "odgovor_na_pitanje": null,
-      "ekspertize": null,
-      "prozor": null,
-      "kontekst_sha256": "ea11b02cc4a181ee688c91fba8b3e4975fa9bfc17937d48d14bb955d7a1c7713",
-      "oslonci": [
-        {
-          "id": "puls:pm25",
-          "naslov": "PM25",
-          "tekst": "{\"mean\":12.3,\"median\":11.4,\"min\":7.4,\"max\":25,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-          "at": "2026-11-30T07:52:29.648750Z",
-          "izvor": "state/puls.json#/current_metrics/pm25"
-        },
-        {
-          "id": "puls:pm10",
-          "naslov": "PM10",
-          "tekst": "{\"mean\":15.3,\"median\":13.6,\"min\":7.8,\"max\":50.1,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-          "at": "2026-11-30T07:52:29.648750Z",
-          "izvor": "state/puls.json#/current_metrics/pm10"
-        },
-        {
-          "id": "puls:no2",
-          "naslov": "NO2",
-          "tekst": "{\"mean\":19.9,\"median\":18.1,\"min\":5.2,\"max\":39.2,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
-          "at": "2026-11-30T07:52:29.648750Z",
-          "izvor": "state/puls.json#/current_metrics/no2"
-        },
-        {
-          "id": "puls:o3",
-          "naslov": "O3",
-          "tekst": "{\"mean\":41.8,\"median\":42.4,\"min\":30,\"max\":55.2,\"max_station\":\"Krnjača\",\"unit\":\"µg/m³\",\"sensors_count\":27,\"network\":\"reference\"}",
-          "at": "2026-11-30T07:52:29.648750Z",
-          "izvor": "state/puls.json#/current_metrics/o3"
-        },
-        {
-          "id": "puls:meteo",
-          "naslov": "Vremenski uslovi",
-          "tekst": "{\"temperature\":-4.9,\"humidity\":64.3,\"pressure\":998.3,\"wind_speed\":8.1,\"wind_direction\":\"100.0\"}",
-          "at": "2026-11-30T07:52:29.648750Z",
-          "izvor": "state/puls.json#/current_metrics/meteo"
-        },
-        {
-          "id": "izvor:S04:temperature",
-          "naslov": "Temperatura -143.51 °C — 21153",
-          "tekst": "{\"naslov\":\"Temperatura -143.51 °C — 21153\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-11-30T07:45:41Z\",\"primljeno\":\"2026-11-30T07:47:25.599107Z\",\"napomena\":null}",
-          "at": "2026-11-30T07:45:41Z",
-          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-        },
-        {
-          "id": "izvor:S10:free_spaces",
-          "naslov": "Slobodnih parking mesta 162 — Garaža \"Baba Višnjina\"",
-          "tekst": "{\"naslov\":\"Slobodnih parking mesta 162 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-11-30T07:52:25.392196Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
-          "at": null,
-          "izvor": "Parking servis - displayed free spaces per lot"
-        },
-        {
-          "id": "izvor:S04:pm10",
-          "naslov": "PM10 50.1 µg/m³ — 90579",
-          "tekst": "{\"naslov\":\"PM10 50.1 µg/m³ — 90579\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-11-30T07:45:20Z\",\"primljeno\":\"2026-11-30T07:47:25.599107Z\",\"napomena\":null}",
-          "at": "2026-11-30T07:45:20Z",
-          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-        },
-        {
-          "id": "izvor:S146:pm25",
-          "naslov": "PM2.5 11.41 µg/m³ — Vračar",
-          "tekst": "{\"naslov\":\"PM2.5 11.41 µg/m³ — Vračar\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-11-30T08:00:00Z\",\"primljeno\":\"2026-11-30T07:22:25.321869Z\",\"napomena\":null}",
-          "at": "2026-11-30T08:00:00Z",
-          "izvor": "SEPA air quality HVD API - hourly preliminary means"
-        },
-        {
-          "id": "izvor:S146:pm10",
-          "naslov": "PM10 11.76 µg/m³ — Vračar",
-          "tekst": "{\"naslov\":\"PM10 11.76 µg/m³ — Vračar\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-11-30T08:00:00Z\",\"primljeno\":\"2026-11-30T07:22:25.321869Z\",\"napomena\":null}",
-          "at": "2026-11-30T08:00:00Z",
-          "izvor": "SEPA air quality HVD API - hourly preliminary means"
-        },
-        {
-          "id": "izvor:88c649427a08f777",
-          "naslov": "Планирано искључење струје 2026-12-01 · Земун · 15:00 - 17:00 · ТОШИН БУНАР: 41",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-01 · Земун · 15:00 - 17:00 · ТОШИН БУНАР: 41\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-01\",\"primljeno\":null,\"napomena\":null}",
-          "at": "2026-12-01",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "istorija:vazduh-mesec-11",
-          "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
-          "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":11,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":40.6,\"p90\":71.3,\"dana\":385},\"pm10\":{\"p50\":31,\"p90\":74.5,\"dana\":270},\"pm25\":{\"p50\":25,\"p90\":47.2,\"dana\":180}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{\"p…",
-          "at": "2024-12-31",
-          "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
-        },
-        {
-          "id": "istorija:vazduh-2024",
-          "naslov": "Godina 2024 po stanicama (SEPA verifikovano)",
-          "tekst": "{\"godina\":2024,\"granica_pm10_dnevno\":50,\"stanice\":[{\"stanica\":\"mostar\",\"zagadjivac\":\"pm10\",\"prosek\":32.3,\"dana_preko_granice\":69},{\"stanica\":\"mostar\",\"zagadjivac\":\"pm25\",\"prosek\":21,\"dana_preko_granice\":null},{\"stanica\":\"novi-beograd\",\"zagadjivac\":\"pm10\",\"prosek\":32.1,\"dana_preko…",
-          "at": "2024-12-31",
-          "izvor": "state/kontekst-vazduh-dnevno.json#/annual"
-        }
-      ],
-      "level": null,
-      "za_gradjanina": {
-        "akcija": "Ko jutros izlazi neka računa na temperaturu ispod nule (-4.9 u preseku od 07:52 UTC). U Leštanima je vazduh u ovom preseku primetno lošiji nego u ostatku mreže. Ko živi ili radi na adresi Tošin bunar 41 u Zemunu neka pre 15:00 sutra, 2026-12-01, proveri da li najavljeno isključenje struje do 17:00 važi. Za garažu „Baba Višnjina“ dostupnost treba proveriti neposredno pre dolaska.",
-        "vazi_do": "2026-12-01T16:00:00.000Z",
-        "lokacija": "ТОШИН БУНАР",
-        "dokaz": "puls:meteo · puls:pm25 · puls:pm10 · puls:no2 · puls:o3 · izvor:S04:temperature · izvor:S04:pm10 · izvor:S146:pm25 · izvor:S146:pm10 · istorija:vazduh-mesec-11 · istorija:vazduh-2024 · izvor:88c649427a08f777 · izvor:S10:free_spaces"
-      },
-      "validacija": {
-        "state": "accepted",
-        "razlog": [],
-        "at": "2026-11-30T08:12:38.757Z"
       }
     },
     {
@@ -2493,6 +2348,135 @@
         "F8"
       ],
       "level": "veza"
+    },
+    {
+      "id": "bridge:2026-12-01T09-42-25-260Z__urednik__claude_auto",
+      "at": "2026-12-01T09:42:55.017Z",
+      "origin": "bridge",
+      "entity": "bridge:claude",
+      "entity_label": "claude/auto",
+      "model": "claude/auto",
+      "prompt_id": null,
+      "oblik": "esej",
+      "narav": null,
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Presek referentne mreže sa vremenom 2026-12-01T09:28 UTC pokazuje prosečnu koncentraciju PM2.5 od 18.6 µg/m³ na 31 senzoru. Za PM10 prosek je 24.8 µg/m³, a za NO2 18.3 µg/m³. Najviše vrednosti sva tri zagađivača ima Obrenovac Centar: PM2.5 30.3 µg/m³, PM10 70.7 µg/m³ i NO2 32.5 µg/m³. Odstupanje je najvidljivije kod PM10. U Obrenovcu Centru, u višegodišnjem decembarskom zapisu, polovina dana ima dnevni prosek do 43 µg/m³. Ipak, današnja vrednost je preliminarni presek, a ne dnevni prosek, pa je to orijentir, a ne prekoračenje. Na Vračaru je za PM2.5 zabeleženo 17.62 µg/m³, što je ispod decembarske medijane te stanice od 30.6 µg/m³, uz isto ograničenje poređenja.\n\nZa svakodnevicu su najkonkretnije dve stavke. Garaža „Baba Višnjina“ prikazuje 103 slobodna mesta, ali čas merenja nije potvrđen, pa to ne obećava mesto pri dolasku. Za 2026-12-02 od 09:00 do 15:00 najavljeno je isključenje struje za navedene adrese u Boleču i Dražnju, u opštini Grocka. Pretpostavljam da bi se na tim adresama poslovi koji zavise od struje morali pomeriti van tog prozora, ako se isključenje ostvari. Naslov vesti javlja i da počinje iseljenje GAK u Višegradskoj, uz premeštanje beba u Institut za neonatologiju i porodilja u tri bolnice. To je naslov, a ne potvrda tačne satnice ni obima.\n\nVredna pažnje je protivrečnost između mreža. Građanski senzor 21153 prijavljuje temperaturu od -143.51 °C, dok referentni presek pokazuje temperaturu -4.8. Pretpostavljam da je reč o neispravnom senzoru, a ne o stanju vazduha. Zato vrednosti tog uređaja ne bi trebalo prenositi dalje. Građanski senzor 97343 beleži PM2.5 od 13.57 µg/m³. Taj podatak nije u sukobu sa referentnom mrežom jer je unutar njenog raspona, ali potiče iz drugog sastava mreže i ne potvrđuje gradski prosek.\n\nNe znamo kako će se vazduh menjati tokom dana jer paket nema prognozu ni sedmodnevnu seriju, pa nema osnove za trend. Najava isključenja ne navodi vremensku zonu, za parking nije poznat čas očitavanja, a vesti su samo naslovi.",
+      "text_en": null,
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "puls:pm25",
+        "puls:pm10",
+        "puls:no2",
+        "puls:meteo",
+        "istorija:vazduh-mesec-12",
+        "izvor:S146:pm25",
+        "izvor:S04:temperature",
+        "izvor:S04:pm25",
+        "izvor:S10:free_spaces",
+        "izvor:888048245c90df29",
+        "izvor:e4d67ad048e287a1"
+      ],
+      "pouzdanost": "srednje — vazduh je pokriven referentnom mrežom sa jasnim presekom, ali parking nema čas merenja, isključenje je najava bez vremenske zone, a jedan građanski senzor daje očigledno neispravnu vrednost.",
+      "naslov": "Obrenovac Centar beleži najviše vrednosti, Grocku sutra čeka najavljeno isključenje struje",
+      "prompt_version": 4,
+      "status_odgovora": "nalaz",
+      "odgovor_na_pitanje": null,
+      "ekspertize": null,
+      "prozor": null,
+      "kontekst_sha256": "f4798d85bbf7eb017c2fc2b0d2f082d34cff9940459380cc135905b4daef2943",
+      "oslonci": [
+        {
+          "id": "puls:pm25",
+          "naslov": "PM25",
+          "tekst": "{\"mean\":18.6,\"median\":17.8,\"min\":11.4,\"max\":30.3,\"max_station\":\"Obrenovac Centar\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-01T09:28:04.147184Z",
+          "izvor": "state/puls.json#/current_metrics/pm25"
+        },
+        {
+          "id": "puls:pm10",
+          "naslov": "PM10",
+          "tekst": "{\"mean\":24.8,\"median\":22.5,\"min\":13.3,\"max\":70.7,\"max_station\":\"Obrenovac Centar\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-01T09:28:04.147184Z",
+          "izvor": "state/puls.json#/current_metrics/pm10"
+        },
+        {
+          "id": "puls:no2",
+          "naslov": "NO2",
+          "tekst": "{\"mean\":18.3,\"median\":16.6,\"min\":4,\"max\":32.5,\"max_station\":\"Obrenovac Centar\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+          "at": "2026-12-01T09:28:04.147184Z",
+          "izvor": "state/puls.json#/current_metrics/no2"
+        },
+        {
+          "id": "puls:meteo",
+          "naslov": "Vremenski uslovi",
+          "tekst": "{\"temperature\":-4.8,\"humidity\":60.8,\"pressure\":1000,\"wind_speed\":5.5,\"wind_direction\":\"110.0\"}",
+          "at": "2026-12-01T09:28:04.147184Z",
+          "izvor": "state/puls.json#/current_metrics/meteo"
+        },
+        {
+          "id": "izvor:S10:free_spaces",
+          "naslov": "Slobodnih parking mesta 103 — Garaža \"Baba Višnjina\"",
+          "tekst": "{\"naslov\":\"Slobodnih parking mesta 103 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-12-01T09:27:27.795346Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
+          "at": null,
+          "izvor": "Parking servis - displayed free spaces per lot"
+        },
+        {
+          "id": "izvor:S04:temperature",
+          "naslov": "Temperatura -143.51 °C — 21153",
+          "tekst": "{\"naslov\":\"Temperatura -143.51 °C — 21153\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-01T09:20:56Z\",\"primljeno\":\"2026-12-01T09:22:26.122343Z\",\"napomena\":null}",
+          "at": "2026-12-01T09:20:56Z",
+          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+        },
+        {
+          "id": "izvor:S04:pm25",
+          "naslov": "PM2.5 13.57 µg/m³ — 97343",
+          "tekst": "{\"naslov\":\"PM2.5 13.57 µg/m³ — 97343\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-01T09:21:35Z\",\"primljeno\":\"2026-12-01T09:22:26.122343Z\",\"napomena\":null}",
+          "at": "2026-12-01T09:21:35Z",
+          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+        },
+        {
+          "id": "izvor:e4d67ad048e287a1",
+          "naslov": "(Foto) Počinje iseljenje iz GAK u Višegradskoj: Bebe sanitetom prevoze u Institut za neonatologiju, trudnice i porodilje sele se u tri bolnice",
+          "tekst": "{\"naslov\":\"(Foto) Počinje iseljenje iz GAK u Višegradskoj: Bebe sanitetom prevoze u Institut za neonatologiju, trudnice i porodilje sele se u tri bolnice\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-01T08:23:29Z\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-01T08:23:29Z",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:S146:pm25",
+          "naslov": "PM2.5 17.62 µg/m³ — Vračar",
+          "tekst": "{\"naslov\":\"PM2.5 17.62 µg/m³ — Vračar\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-01T10:00:00Z\",\"primljeno\":\"2026-12-01T09:27:26.867202Z\",\"napomena\":null}",
+          "at": "2026-12-01T10:00:00Z",
+          "izvor": "SEPA air quality HVD API - hourly preliminary means"
+        },
+        {
+          "id": "izvor:888048245c90df29",
+          "naslov": "Планирано искључење струје 2026-12-02 · Гроцка · 09:00 - 15:00 · Насеље БОЛЕЧ: СМЕДЕРЕВСКИ ПУТ: 10А, Насеље ДРАЖАЊ: БЕОГРАДСКА: 6-6А,10-12,1-7, ГРОБЉАНСКА: 2-6,1-3Б,7, НАРОДНОГ ФРОНТА: 10,28-38А,42-46",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-02 · Гроцка · 09:00 - 15:00 · Насеље БОЛЕЧ: СМЕДЕРЕВСКИ ПУТ: 10А, Насеље ДРАЖАЊ: БЕОГРАДСКА: 6-6А,10-12,1-7, ГРОБЉАНСКА: 2-6,1-3Б,7, НАРОДНОГ ФРОНТА:…",
+          "at": "2026-12-02",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "istorija:vazduh-mesec-12",
+          "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
+          "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":12,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":42.9,\"p90\":68.6,\"dana\":366},\"pm10\":{\"p50\":39.5,\"p90\":96.5,\"dana\":336},\"pm25\":{\"p50\":27.3,\"p90\":67,\"dana\":186}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{…",
+          "at": "2024-12-31",
+          "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
+        }
+      ],
+      "level": null,
+      "za_gradjanina": {
+        "akcija": "Ako ste u Boleču ili Dražnju, pre najavljenog početka 2026-12-02 u 09:00 proverite da li je vaša tačna adresa na spisku i potvrdite lokalnu satnicu. Podatak o 103 slobodna mesta u garaži „Baba Višnjina“ shvatite kao nepotvrđen i imajte rezervnu opciju. Ako vas se tiče iseljenje GAK u Višegradskoj, raspored premeštanja potvrdite kod same ustanove, jer naslov vesti nije potvrda.",
+        "vazi_do": "2026-12-02T14:00:00.000Z",
+        "lokacija": "БОЛЕЧ",
+        "dokaz": "puls:pm25 · puls:pm10 · puls:no2 · puls:meteo · istorija:vazduh-mesec-12 · izvor:S146:pm25 · izvor:S04:temperature · izvor:S04:pm25 · izvor:S10:free_spaces · izvor:888048245c90df29 · izvor:e4d67ad048e287a1"
+      },
+      "validacija": {
+        "state": "accepted",
+        "razlog": [],
+        "at": "2026-12-01T09:42:55.019Z"
+      }
     }
   ]
 }
