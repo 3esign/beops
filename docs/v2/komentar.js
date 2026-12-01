@@ -45,7 +45,8 @@
       '.kg details{margin-top:12px;font-size:.85rem}.kg summary{cursor:pointer;color:var(--blue,#326d98)}',
       '.kg .ok{color:var(--green,#13644d)}.kg .ne{color:var(--red,#b74732)}',
       '.kg .kg-isp{margin:10px 0;padding:8px 12px;border-left:4px solid var(--amber,#b7791f);background:#fff8e6;font-size:.9rem}',
-      '.kg .kg-ai{font-size:.7rem;color:var(--muted,#68766e);margin-top:12px}'
+      '.kg .kg-ai{font-size:.7rem;color:var(--muted,#68766e);margin-top:12px}',
+      '.kg .kg-aiz{display:inline-block;font-weight:700;letter-spacing:.04em;color:var(--ink,#1f2925);border:1px solid currentColor;border-radius:4px;padding:0 5px}'
     ].join('');
     document.head.appendChild(s);
   }
@@ -116,8 +117,12 @@
     if (!data || !data.poslednji || view.querySelector('section.kg')) return;
     const k = data.poslednji;
     const sec = el('section', 'kg');
-    sec.setAttribute('aria-label', 'Komentar grada');
-    sec.appendChild(el('div', 'kg-nad', 'Komentar grada · Beops um'));
+    sec.setAttribute('aria-label', 'Komentar grada, tekst generiše veštačka inteligencija');
+    // AI Act čl. 50(5): oznaka se vidi pre prvog čitanja teksta, ne tek na kraju sekcije; 50(2): i mašinski
+    sec.setAttribute('data-ai-generated', 'true');
+    const nad = el('div', 'kg-nad', 'Komentar grada · Beops um · ');
+    nad.appendChild(el('span', 'kg-aiz', 'AI tekst'));
+    sec.appendChild(nad);
     sec.appendChild(el('h2', null, k.naslov));
     const meta = el('div', 'kg-meta');
     meta.appendChild(document.createTextNode(kad(k.at) + ' (' + staro(k.at) + ') · napisao '));
