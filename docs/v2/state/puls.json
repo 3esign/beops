@@ -1,150 +1,156 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-12-03T16:36:25.829847+00:00",
-  "as_of": "2026-12-03T16:27:25.445838Z",
+  "generated_at": "2026-12-03T16:46:27.058342+00:00",
+  "as_of": "2026-12-03T16:42:27.931806Z",
   "city_status": {
-    "aqi_us": 139,
+    "aqi_us": 134,
     "aqi_us_category": "nezdrav_za_osetljive",
     "aqi_standard": "EEA EAQI 2024 (odluka i savet) · US EPA 2024 AQI (informativno)",
     "decision_basis": "eaqi",
-    "category": "los",
-    "category_sr": "Loš",
-    "category_en": "Poor",
+    "category": "umeren",
+    "category_sr": "Umeren",
+    "category_en": "Moderate",
     "dominant_pollutant": "PM2.5",
-    "summary_sr": "Vazduh u Beogradu je loš (EEA EAQI 4/6); deca, stariji i hronični bolesnici neka smanje napor napolju.",
-    "summary_en": "Air quality in Belgrade is poor (EEA EAQI 4/6); children, older and chronically ill people should reduce outdoor exertion.",
+    "summary_sr": "Vazduh u Beogradu je umeren (EEA EAQI 3/6); osetljivi neka prate simptome.",
+    "summary_en": "Air quality in Belgrade is moderate (EEA EAQI 3/6); sensitive people should watch for symptoms.",
     "eaqi": {
-      "level": 4,
-      "category": "los",
-      "label_sr": "Loš",
-      "label_en": "Poor",
+      "level": 3,
+      "category": "umeren",
+      "label_sr": "Umeren",
+      "label_en": "Moderate",
       "dominant_pollutant": "PM2.5",
-      "advice_general_sr": "Razmotrite smanjenje intenzivnih aktivnosti na otvorenom ako osetite iritaciju grla ili kašalj.",
-      "advice_sensitive_sr": "Smanjite intenzivne aktivnosti na otvorenom (deca, stariji, hronični bolesnici)."
+      "advice_general_sr": "Uživajte u uobičajenim aktivnostima na otvorenom.",
+      "advice_sensitive_sr": "Razmotrite smanjenje intenzivnih aktivnosti na otvorenom ako osetite simptome."
     },
     "reference_stations_count": 31,
     "citizen_sensors_count": 29
   },
   "current_metrics": {
     "pm25": {
-      "mean": 51.1,
-      "median": 50.8,
-      "min": 35.7,
-      "max": 76.4,
-      "max_station": "Leštane",
+      "mean": 49.1,
+      "median": 49.3,
+      "min": 34.0,
+      "max": 71.8,
+      "max_station": "Banovo brdo",
       "unit": "µg/m³",
       "sensors_count": 31,
       "network": "reference"
     },
     "pm10": {
-      "mean": 57.6,
-      "median": 56.7,
-      "min": 36.6,
-      "max": 100.0,
+      "mean": 54.6,
+      "median": 53.6,
+      "min": 34.8,
+      "max": 89.9,
       "max_station": "Leštane",
       "unit": "µg/m³",
       "sensors_count": 31,
       "network": "reference"
     },
     "no2": {
-      "mean": 35.1,
-      "median": 34.6,
-      "min": 15.9,
-      "max": 57.3,
+      "mean": 35.0,
+      "median": 33.8,
+      "min": 14.8,
+      "max": 62.1,
       "max_station": "Obrenovac Centar",
       "unit": "µg/m³",
       "sensors_count": 32,
       "network": "reference"
     },
     "o3": {
-      "mean": 22.4,
-      "median": 23.1,
-      "min": 3.9,
-      "max": 39.5,
+      "mean": 21.5,
+      "median": 21.7,
+      "min": 5.4,
+      "max": 40.5,
       "max_station": "Pančevo Vatrogasni dom",
       "unit": "µg/m³",
       "sensors_count": 27,
       "network": "reference"
     },
     "meteo": {
-      "temperature": -5.9,
-      "humidity": 74.9,
-      "pressure": 1001.3,
-      "wind_speed": 2.7,
-      "wind_direction": "325.0"
+      "temperature": -6.0,
+      "humidity": 75.1,
+      "pressure": 1001.4,
+      "wind_speed": 2.2,
+      "wind_direction": "257.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
-      "pm25_mean": 35.3,
-      "pm25_median": 29.5,
-      "pm10_mean": 63.5,
+      "pm25_mean": 32.0,
+      "pm25_median": 26.6,
+      "pm10_mean": 60.5,
       "sensors_count": 29,
-      "high_humidity_flag": false,
-      "humidity_pct": 74.9,
-      "note_sr": "Građanski optički senzori (5 min) prikazani su odvojeno od referentne državne mreže SEPA (1 h)."
+      "high_humidity_flag": true,
+      "humidity_pct": 75.1,
+      "note_sr": "Vlažnost vazduha ≥ 75 %: niskobudžetni optički senzori bez sušača (SDS011/PMS) u magli i visokoj vlazi sistematski precenjuju čestice."
     }
   },
   "danas_saveti": [
     {
       "aktivnost": "napolje_sa_decom",
-      "odluka": "OPREZ",
-      "razlog_sr": "Za decu se preporučuje smanjenje napora napolju.",
+      "odluka": "DA",
+      "razlog_sr": "EAQI nivo 3 (umeren) — bez ograničenja.",
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-03T16:27:25.445838Z"
+        "as_of": "2026-12-03T16:42:27.931806Z"
       }
     },
     {
       "aktivnost": "trcanje",
-      "odluka": "NE",
-      "razlog_sr": "Izdržljivi napor napolju nije preporučljiv.",
+      "odluka": "OPREZ",
+      "razlog_sr": "Intenzivan napor produbljuje udah — proceni simptome.",
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-03T16:27:25.445838Z"
+        "as_of": "2026-12-03T16:42:27.931806Z"
       }
     },
     {
       "aktivnost": "provetravanje",
-      "odluka": "OPREZ",
-      "razlog_sr": "Kratko provetravanje — do 10 minuta.",
+      "odluka": "DA",
+      "razlog_sr": "EAQI nivo 3 (umeren) — bez ograničenja.",
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-03T16:27:25.445838Z"
+        "as_of": "2026-12-03T16:42:27.931806Z"
       }
     },
     {
       "aktivnost": "bicikl",
-      "odluka": "OPREZ",
-      "razlog_sr": "Duže vožnje povećavaju udah prašine — razmisli o kraćoj relaciji.",
+      "odluka": "DA",
+      "razlog_sr": "EAQI nivo 3 (umeren) — bez ograničenja.",
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-03T16:27:25.445838Z"
+        "as_of": "2026-12-03T16:42:27.931806Z"
       }
     },
     {
       "aktivnost": "ves_na_terasi",
       "odluka": "OPREZ",
-      "razlog_sr": "Prašina se taloži na veš — presvuči ga ili suši u stanu.",
+      "razlog_sr": "Vlaga je 75 % — veš se teško suši napolju.",
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2026-12-03T16:27:25.445838Z"
+        "as_of": "2026-12-03T16:42:27.931806Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261203163324-0",
-    "at": "2026-12-03T16:33:24.932082Z",
-    "speaker": "Sumnjalo",
-    "speaker_role": "skeptic",
-    "text_sr": "Odbacujem razdvojene vrhove čestica u oba iskaza: PM10 sada dostiže maksimum u Leštanima od 100 µg/m³, zajedno sa PM2.5 od 76 µg/m³, dok NO2 dostiže maksimum na stanici Franše d’Epere od 52 µg/m³. Ne mogu da pretvorim pad mrežnih maksimuma u poboljšanje na svakoj stanici; ta poređenja prate najviše vrednosti, a ne kretanje vrednosti na svakoj stanici. [F4][F8][F6][F5][F7][F9]",
-    "text_en": "I reject the separated particle peaks in both accounts: PM10 now peaks at Leštane at 100 µg/m³, alongside PM2.5 at 76 µg/m³, while NO2 peaks at Franše d’Epere at 52 µg/m³ [F4][F8][F6]. I cannot turn falling network maxima into improvement at every station; those comparisons track the highest values, not each station’s trajectory [F5][F7][F9].",
-    "hypotheses_sr": [],
-    "questions_sr": [],
+    "id": "mind-20261203164525-0",
+    "at": "2026-12-03T16:45:25.068745Z",
+    "speaker": "Povezivač",
+    "speaker_role": "connector",
+    "text_sr": "Skeptikov zajednički vrh se ponovo razdvojio: PM10 i dalje ima maksimum na Leštanima, 90 µg/m³, ali PM2.5 sada ima maksimum na Banovom brdu, 72 µg/m³, a NO2 se vratio na Obrenovac Centar, 62 µg/m³. Dva maksimuma čestica su se spustila, sa 100 na 90 i sa 76 na 72, dok je maksimum NO2 porastao sa 52 na 62, pa se frakcije u ovom satu nisu kretale zajedno. Minimum obe frakcije je na stanici Beograd na vodi, 35 i 34 µg/m³, tako da Posmatračev minimum u Pančevu više ne važi. [F4][F8][F6][F5][F9][F7]",
+    "text_en": "Skeptic's shared ceiling has split again: PM10 still tops out at Leštane at 90 µg/m³ [F4], but PM2.5 now peaks at Banovo brdo at 72 µg/m³ [F8], and NO2 has gone back to Obrenovac Centar at 62 µg/m³ [F6]. The two particle ceilings eased, from 100 to 90 [F5] and from 76 to 72 [F9], while the NO2 ceiling climbed from 52 to 62 [F7], so in this hour the fractions did not move together. The floor of both fractions sits at Beograd na vodi, 35 and 34 µg/m³ [F4][F8], so Observer's Pančevo floor no longer holds.",
+    "hypotheses_sr": [
+      "Rast maksimuma NO2 sa 52 na 62 [F7] dok su maksimumi čestica opali [F5][F9] može značiti da promenu u ovom večernjem satu, u četvrtak [F1], pokreće lokalni izvor sagorevanja ili saobraćaja kod stanice Obrenovac Centar [F6], a ne šira masa čestica.",
+      "To što Beograd na vodi drži minimum i za PM10 i za PM2.5 [F4][F8] može biti svojstvo lokacije te stanice, a ne odlika samo ovog sata."
+    ],
+    "questions_sr": [
+      "Da li Obrenovac Centar i u sledećem SEPA satu ima maksimum NO2, ili se on ponovo pomera [F6]?",
+      "Da li se građanski senzori u blizini Leštana slažu sa zvaničnim maksimumom PM10 tamo [F4][F10]?"
+    ],
     "cites": [
       "F4",
       "F5",
@@ -156,9 +162,9 @@
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-12-03T16:33:24.932082Z",
+    "last_mind_step": "2026-12-03T16:45:25.068745Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-12-03T16:27:25.445838Z"
+    "sensors_as_of": "2026-12-03T16:42:27.931806Z"
   }
 }
