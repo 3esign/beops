@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-misli/v1.1",
-  "generated_at": "2026-12-06T17:36:28.396Z",
-  "as_of": "2026-12-06T17:33:24.490840Z",
+  "generated_at": "2026-12-06T17:46:28.826Z",
+  "as_of": "2026-12-06T17:42:56.598Z",
   "total_thoughts": 56,
   "filter_counts": {
     "accepted": 50,
@@ -2169,189 +2169,6 @@
       "level": "povrsinsko"
     },
     {
-      "id": "bridge:2026-12-06T16-12-03-994Z__urednik__claude_auto",
-      "at": "2026-12-06T16:12:35.388Z",
-      "origin": "bridge",
-      "entity": "bridge:claude",
-      "entity_label": "claude/auto",
-      "model": "claude/auto",
-      "prompt_id": null,
-      "oblik": "esej",
-      "narav": null,
-      "state": "rejected",
-      "rejection_reason": "brojevi izvan citiranih zapisa: 193, 199",
-      "text_sr": "Presek referentne mreže je iz 16:03 UTC. Prosek finih čestica PM2.5 je 28.3 µg/m³ na 31 senzoru, a vrednosti idu od 17.2 do 48.5. Prosek krupnijih čestica PM10 je 29.8 µg/m³, a najviša vrednost je 49.4. Obe vrste čestica imaju najviše očitavanje na Banovom brdu. Prosek NO2 je 22.8 µg/m³, a vrh od 37.6 je na Ada petlji. Prosek O3 je 15.9 µg/m³. Meteo presek beleži vlažnost 87.5 %, pritisak 1023.9 i vetar 1.6 iz smera 320.0. Za pritisak i vetar jedinice nisu navedene. RHMZ stanica Beograd je u 15:50 UTC izmerila vlažnost 100 %. Jedno očitavanje jako odstupa: građanski senzor 98318 u 16:00:57 UTC beleži PM10 od 105.28 µg/m³.\n\nZa građane će sutra verovatno biti važnija struja nego vazduh. Za 2026-12-07 najavljena su isključenja u više opština. Na Vračaru je Resavska 26 bez struje od 08:00 do 13:00. U Novom Beogradu su Jurija Gagarina 191-193 i 199-201 bez struje od 10:00 do 12:00, a delovi Dušana Vukasovića, Surčinske i Vinogradske od 09:30 do 17:00. Najave postoje i za Beli Potok na Voždovcu od 08:30 do 14:00, Brović u Obrenovcu od 08:30 do 12:00, Rade Končara u Zemunu od 08:30 do 10:30 i Slanački put na Paliluli od 09:00 do 11:00. Za 2026-12-08 najavljeno je isključenje u Jajincima, u ulici Vukosave Oljača, od 08:30 do 14:00. Najave ne navode vremensku zonu i nisu potvrda da će se isključenje zaista desiti. Garaža „Baba Višnjina” prikazuje 191 slobodno mesto, ali vreme tog podatka nije potvrđeno. Zato ne treba očekivati da će mesto biti slobodno kada stignete.\n\nVredi primetiti jednu protivrečnost. Građanski senzor pokazuje PM10 više nego dvostruko veći od najviše vrednosti u celoj referentnoj mreži. To je jedan nereferentni uređaj i ne opisuje stanje grada. Presek ne govori ni da li je uređaj u pravu, ni da li meri neki lokalni izvor. Najviša referentna vrednost od 49.4 je ispod dnevne granice od 50 µg/m³. To je samo orijentir: satni preliminarni podatak se ne može proglasiti prekoračenjem ili neprekoračenjem dnevnog proseka.\n\nNe znamo šta donosi noć. Paket nema prognozu, padavine ni sedmodnevnu seriju, pa ne mogu reći da li se vazduh popravlja ili pogoršava. Čas merenja nije potvrđen za svaki senzor, a jedinice za temperaturu, pritisak i vetar nedostaju.",
-      "text_en": null,
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "puls:pm25",
-        "puls:pm10",
-        "puls:no2",
-        "puls:o3",
-        "puls:meteo",
-        "izvor:S01:humidity",
-        "izvor:S04:pm10",
-        "istorija:vazduh-2024",
-        "izvor:S10:free_spaces",
-        "izvor:eb75b8433c3f46bc",
-        "izvor:f7611d753a519480",
-        "izvor:385d70b3bd1ae78d",
-        "izvor:6f9389178097114f",
-        "izvor:8e0af52c6de16ed8",
-        "izvor:b5a7c1faf349d260",
-        "izvor:9db8b8eba291bd35",
-        "izvor:120934a80d9f340e"
-      ],
-      "pouzdanost": "srednje — merenja su sveža i dolaze iz 27–32 referentna senzora, ali čas svakog senzora nije potvrđen, najave nemaju vremensku zonu, a prognoze i serije nema.",
-      "naslov": "Vlažno veče, umerene čestice i sutrašnja isključenja struje",
-      "prompt_version": 4,
-      "status_odgovora": "nalaz",
-      "odgovor_na_pitanje": null,
-      "ekspertize": null,
-      "prozor": null,
-      "kontekst_sha256": "6a1f38a01f28180a64568aa0b7eef6d94af6aade0dbb8c57856e643d91744383",
-      "oslonci": [
-        {
-          "id": "puls:pm25",
-          "naslov": "PM25",
-          "tekst": "{\"mean\":28.3,\"median\":27.6,\"min\":17.2,\"max\":48.5,\"max_station\":\"Banovo brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/pm25"
-        },
-        {
-          "id": "puls:pm10",
-          "naslov": "PM10",
-          "tekst": "{\"mean\":29.8,\"median\":28.4,\"min\":17.2,\"max\":49.4,\"max_station\":\"Banovo brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/pm10"
-        },
-        {
-          "id": "puls:no2",
-          "naslov": "NO2",
-          "tekst": "{\"mean\":22.8,\"median\":22.4,\"min\":10.3,\"max\":37.6,\"max_station\":\"Ada petlja\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/no2"
-        },
-        {
-          "id": "puls:o3",
-          "naslov": "O3",
-          "tekst": "{\"mean\":15.9,\"median\":16,\"min\":5.2,\"max\":28.9,\"max_station\":\"Vinča\",\"unit\":\"µg/m³\",\"sensors_count\":27,\"network\":\"reference\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/o3"
-        },
-        {
-          "id": "puls:meteo",
-          "naslov": "Vremenski uslovi",
-          "tekst": "{\"temperature\":2,\"humidity\":87.5,\"pressure\":1023.9,\"wind_speed\":1.6,\"wind_direction\":\"320.0\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/meteo"
-        },
-        {
-          "id": "izvor:S04:pm10",
-          "naslov": "PM10 105.28 µg/m³ — 98318",
-          "tekst": "{\"naslov\":\"PM10 105.28 µg/m³ — 98318\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-06T16:00:57Z\",\"primljeno\":\"2026-12-06T16:02:26.267493Z\",\"napomena\":null}",
-          "at": "2026-12-06T16:00:57Z",
-          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-        },
-        {
-          "id": "izvor:S10:free_spaces",
-          "naslov": "Slobodnih parking mesta 191 — Garaža \"Baba Višnjina\"",
-          "tekst": "{\"naslov\":\"Slobodnih parking mesta 191 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-12-06T16:02:27.167657Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
-          "at": null,
-          "izvor": "Parking servis - displayed free spaces per lot"
-        },
-        {
-          "id": "izvor:S01:humidity",
-          "naslov": "Vlažnost 100 % — Beograd",
-          "tekst": "{\"naslov\":\"Vlažnost 100 % — Beograd\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-06T15:50:00Z\",\"primljeno\":\"2026-12-06T16:02:40.107032Z\",\"napomena\":null}",
-          "at": "2026-12-06T15:50:00Z",
-          "izvor": "RHMZ automatic stations - Belgrade (Beograd, Košutnjak)"
-        },
-        {
-          "id": "izvor:385d70b3bd1ae78d",
-          "naslov": "Планирано искључење струје 2026-12-07 · Нови Београд · 09:30 - 17:00 · ДУШАНА ВУКАСОВИЋА: 16-36А,5Б-19,35Б-35Б, СУРЧИНСКА: 1А-7Б, СУРЧИНСКИ ПУТ: 3-3, ВИНОГРАДСКА: 2,36-44А,48-98,102-116А,126-130,9г,31",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Нови Београд · 09:30 - 17:00 · ДУШАНА ВУКАСОВИЋА: 16-36А,5Б-19,35Б-35Б, СУРЧИНСКА: 1А-7Б, СУРЧИНСКИ ПУТ: 3-3, ВИНОГРАДСКА:…",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:6f9389178097114f",
-          "naslov": "Планирано искључење струје 2026-12-07 · Вождовац · 08:30 - 14:00 · Насеље БЕЛИ ПОТОК: БУЛЕВАР ПАТРИЈАРХА ГЕРМАНА: 22,98,13А-17,69,73-77, ЗМАЈА ОД АВАЛЕ: 13А, Насеље СЕЛО РАКОВИЦА: ЖАРКА САВИЋА: 3-3Б",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Вождовац · 08:30 - 14:00 · Насеље БЕЛИ ПОТОК: БУЛЕВАР ПАТРИЈАРХА ГЕРМАНА: 22,98,13А-17,69,73-77, ЗМАЈА ОД АВАЛЕ: 13А, Насеље СЕЛО РАКОВИЦА: ЖАРКА САВИЋА:…",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:8e0af52c6de16ed8",
-          "naslov": "Планирано искључење струје 2026-12-07 · Обреновац · 08:30 - 12:00 · Насеље Бровић: 12.ОКТОБРА: 16,36,60,7,13,21,27-27А,31,39А,51-51А,59-61,65-67А, БРОВИЋ СЕЛО: 10,156,163,187,191, ДОЊИ КРАЈ: 14, ДРАГО",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Обреновац · 08:30 - 12:00 · Насеље Бровић: 12.ОКТОБРА: 16,36,60,7,13,21,27-27А,31,39А,51-51А,59-61,65-67А, БРОВИЋ СЕЛО: 10,156,163,187,191, ДОЊИ КРАЈ: 14,…",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:9db8b8eba291bd35",
-          "naslov": "Планирано искључење струје 2026-12-07 · Палилула · 09:00 - 11:00 · СЛАНАЧКИ ПУТ: 30В,35В,51-57, ВИШЊИЧКИ ВЕНАЦ: 1Ф-1Т, Насеље ВИШ.БАЊА: РОМЕНА РОЛАНА: 1А",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Палилула · 09:00 - 11:00 · СЛАНАЧКИ ПУТ: 30В,35В,51-57, ВИШЊИЧКИ ВЕНАЦ: 1Ф-1Т, Насеље ВИШ.БАЊА: РОМЕНА РОЛАНА: 1А\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomen…",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:b5a7c1faf349d260",
-          "naslov": "Планирано искључење струје 2026-12-07 · Земун · 08:30 - 10:30 · РАДЕ КОНЧАРА: 18-34А,46-50,62-64,19-35,49-49,61, ЗАГОРСКА: 9-13В",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Земун · 08:30 - 10:30 · РАДЕ КОНЧАРА: 18-34А,46-50,62-64,19-35,49-49,61, ЗАГОРСКА: 9-13В\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:eb75b8433c3f46bc",
-          "naslov": "Планирано искључење струје 2026-12-07 · Врачар · 08:00 - 13:00 · РЕСАВСКА: 26-26",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Врачар · 08:00 - 13:00 · РЕСАВСКА: 26-26\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:f7611d753a519480",
-          "naslov": "Планирано искључење струје 2026-12-07 · Нови Београд · 10:00 - 12:00 · ЈУРИЈА ГАГАРИНА: 191-193,199-201",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Нови Београд · 10:00 - 12:00 · ЈУРИЈА ГАГАРИНА: 191-193,199-201\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:120934a80d9f340e",
-          "naslov": "Планирано искључење струје 2026-12-08 · Вождовац · 08:30 - 14:00 · Насеље ЈАЈИНЦИ: ВУКОСАВЕ ОЉАЧА: 24О-34,38,44А,27-33Г,65",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-08 · Вождовац · 08:30 - 14:00 · Насеље ЈАЈИНЦИ: ВУКОСАВЕ ОЉАЧА: 24О-34,38,44А,27-33Г,65\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-08\",\"primljeno\":null,\"napomena\":null}",
-          "at": "2026-12-08",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "istorija:vazduh-2024",
-          "naslov": "Godina 2024 po stanicama (SEPA verifikovano)",
-          "tekst": "{\"godina\":2024,\"granica_pm10_dnevno\":50,\"stanice\":[{\"stanica\":\"mostar\",\"zagadjivac\":\"pm10\",\"prosek\":32.3,\"dana_preko_granice\":69},{\"stanica\":\"mostar\",\"zagadjivac\":\"pm25\",\"prosek\":21,\"dana_preko_granice\":null},{\"stanica\":\"novi-beograd\",\"zagadjivac\":\"pm10\",\"prosek\":32.1,\"dana_preko…",
-          "at": "2024-12-31",
-          "izvor": "state/kontekst-vazduh-dnevno.json#/annual"
-        }
-      ],
-      "level": null,
-      "za_gradjanina": {
-        "akcija": "Ako ste u Resavskoj 26, proverite da li najava za 2026-12-07 i dalje važi i napunite telefon pre 08:00. Na Jurija Gagarina 191-193 i 199-201 isto uradite pre 10:00. Ako idete kolima do garaže „Baba Višnjina”, ne računajte na prikazanih 191 mesto kao trenutno stanje.",
-        "vazi_do": null,
-        "lokacija": "САВСКА, ЈУРИЈА ГАГАРИНА, РЕСАВСКА",
-        "dokaz": "puls:pm25 · puls:pm10 · puls:no2 · puls:o3 · puls:meteo · izvor:S01:humidity · izvor:S04:pm10 · istorija:vazduh-2024 · izvor:S10:free_spaces · izvor:eb75b8433c3f46bc · izvor:f7611d753a519480 · izvor:385d70b3bd1ae78d · izvor:6f9389178097114f · izvor:8e0af52c6de16ed8 · izvor:b5a7c1faf349d260 · izvor:9db8b8eba291bd35 · izvor:120934a80d9f340e"
-      },
-      "validacija": {
-        "state": "rejected",
-        "razlog": [
-          {
-            "pravilo": "brojevi_iz_dokaza",
-            "stanje": "rejected",
-            "razlog": "brojevi izvan citiranih zapisa: 193, 199"
-          }
-        ],
-        "at": "2026-12-06T16:12:35.392Z"
-      }
-    },
-    {
       "model": "gpt-5.6-terra",
       "prompt_id": null,
       "oblik": "misao",
@@ -2576,6 +2393,205 @@
         "F9"
       ],
       "level": "veza"
+    },
+    {
+      "id": "bridge:2026-12-06T17-42-25-674Z__urednik__claude_auto",
+      "at": "2026-12-06T17:42:56.598Z",
+      "origin": "bridge",
+      "entity": "bridge:claude",
+      "entity_label": "claude/auto",
+      "model": "claude/auto",
+      "prompt_id": null,
+      "oblik": "esej",
+      "narav": null,
+      "state": "rejected",
+      "rejection_reason": "brojevi izvan citiranih zapisa: 199",
+      "text_sr": "U poslednjem preseku referentna mreža od 31 senzora meri prosečnu koncentraciju PM2.5 od 38 µg/m³, a medijana je 33.1 µg/m³. Najviša vrednost, 71.4 µg/m³, izmerena je u Leštanu. I za PM10 najviša vrednost je u Leštanu, 75.3 µg/m³, dok je prosek 39.4 µg/m³. SEPA za Banovo brdo daje preliminarni satni PM2.5 od 68.59 µg/m³ i PM10 od 70.06 µg/m³. NO2 je najviši u Mirijevu, 37.6 µg/m³. Vazduh je miran i vlažan: temperatura 2, relativna vlažnost 87.5, brzina vetra 1.9, a jedinice nisu navedene u zapisu. RHMZ za Beograd beleži vlažnost od 100 %. Medijana za PM2.5 je blizu verifikovanih decembarskih dnevnih medijana za Stari grad (32 µg/m³) i Novi Beograd (31 µg/m³). To poređenje je samo orijentir, jer se satni presek poredi sa dnevnim prosekom.\n\nZa sutra, 2026-12-07, najavljena su planirana isključenja struje u više opština. Najduži prozor je u Novom Beogradu, od 09:30 do 17:00, u delovima Dušana Vukasovića, Surčinske i Vinogradske. U istoj opštini isključenje je najavljeno i za Jurija Gagarina 191-193 i 199-201, od 10:00 do 12:00. Na Vračaru je najavljeno za Resavsku 26, od 08:00 do 13:00. Na Voždovcu, u Belom Potoku, prozor je od 08:30 do 14:00. U Zemunu, u Rade Končara i Zagorskoj, od 08:30 do 10:30. Na Paliluli, u Slanačkom putu i Višnjičkom vencu, od 09:00 do 11:00. U Obrenovcu, u Broviću, od 08:30 do 12:00. Za 2026-12-08 najavljeno je isključenje u Jajincima. Garaža „Baba Višnjina“ prikazuje 193 slobodna mesta, ali čas merenja nije potvrđen.\n\nDve stvari traže oprez. Prvo, građanski senzor 98318 pokazuje PM10 od 106.9 µg/m³, što je više od maksimuma referentne mreže. To su različite mreže i različiti instrumenti, pa ta razlika ne dokazuje da je vazduh negde gori nego što referentna mreža meri. Drugo, zapis za Banovo brdo nosi vreme kasnije od samog preseka i označen je kao procena. Zato tu vrednost čitam kao preliminarnu, a ne kao potvrđen čas. Vest o poledici i obustavi nastave u Smederevskoj Palanci odnosi se na drugi grad. Iz beogradske vlažnosti i temperature ne izvodim da se poledica očekuje i ovde.\n\nNe znamo kako će se vazduh menjati večeras i sutra, jer paket nema prognozu ni nedeljnu seriju. Ne znamo ni da li će se najavljena isključenja zaista dogoditi, jer su to naslovi najava, bez navedene vremenske zone.",
+      "text_en": null,
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "puls:pm25",
+        "puls:pm10",
+        "puls:no2",
+        "puls:meteo",
+        "izvor:S01:humidity",
+        "izvor:S146:pm25",
+        "izvor:S146:pm10",
+        "izvor:S04:pm10",
+        "istorija:vazduh-mesec-12",
+        "izvor:385d70b3bd1ae78d",
+        "izvor:f7611d753a519480",
+        "izvor:eb75b8433c3f46bc",
+        "izvor:6f9389178097114f",
+        "izvor:b5a7c1faf349d260",
+        "izvor:9db8b8eba291bd35",
+        "izvor:8e0af52c6de16ed8",
+        "izvor:120934a80d9f340e",
+        "izvor:S10:free_spaces",
+        "izvor:f510ea80d7d27d95"
+      ],
+      "pouzdanost": "srednje — vazduh potiče iz referentne mreže sa 31 senzorom, ali su isključenja samo najave, a parking i Banovo brdo nemaju potvrđen čas.",
+      "naslov": "Leštane i Banovo brdo iznad gradskog proseka, sutra isključenja struje",
+      "prompt_version": 4,
+      "status_odgovora": "nalaz",
+      "odgovor_na_pitanje": null,
+      "ekspertize": null,
+      "prozor": null,
+      "kontekst_sha256": "889d2b9c39da2c55e5549b62945156e16929e106e3e0bcb626aa181bed9d1872",
+      "oslonci": [
+        {
+          "id": "puls:pm25",
+          "naslov": "PM25",
+          "tekst": "{\"mean\":38,\"median\":33.1,\"min\":19,\"max\":71.4,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-06T17:32:44.595029Z",
+          "izvor": "state/puls.json#/current_metrics/pm25"
+        },
+        {
+          "id": "puls:pm10",
+          "naslov": "PM10",
+          "tekst": "{\"mean\":39.4,\"median\":34.3,\"min\":19.1,\"max\":75.3,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-06T17:32:44.595029Z",
+          "izvor": "state/puls.json#/current_metrics/pm10"
+        },
+        {
+          "id": "puls:no2",
+          "naslov": "NO2",
+          "tekst": "{\"mean\":25.1,\"median\":25,\"min\":10.2,\"max\":37.6,\"max_station\":\"Mirijevo\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+          "at": "2026-12-06T17:32:44.595029Z",
+          "izvor": "state/puls.json#/current_metrics/no2"
+        },
+        {
+          "id": "puls:meteo",
+          "naslov": "Vremenski uslovi",
+          "tekst": "{\"temperature\":2,\"humidity\":87.5,\"pressure\":1024.1,\"wind_speed\":1.9,\"wind_direction\":\"320.0\"}",
+          "at": "2026-12-06T17:32:44.595029Z",
+          "izvor": "state/puls.json#/current_metrics/meteo"
+        },
+        {
+          "id": "izvor:S04:pm10",
+          "naslov": "PM10 106.9 µg/m³ — 98318",
+          "tekst": "{\"naslov\":\"PM10 106.9 µg/m³ — 98318\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-06T17:31:19Z\",\"primljeno\":\"2026-12-06T17:32:34.312496Z\",\"napomena\":null}",
+          "at": "2026-12-06T17:31:19Z",
+          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+        },
+        {
+          "id": "izvor:S10:free_spaces",
+          "naslov": "Slobodnih parking mesta 193 — Garaža \"Baba Višnjina\"",
+          "tekst": "{\"naslov\":\"Slobodnih parking mesta 193 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-12-06T17:32:35.231363Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
+          "at": null,
+          "izvor": "Parking servis - displayed free spaces per lot"
+        },
+        {
+          "id": "izvor:S01:humidity",
+          "naslov": "Vlažnost 100 % — Beograd",
+          "tekst": "{\"naslov\":\"Vlažnost 100 % — Beograd\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-06T17:20:00Z\",\"primljeno\":\"2026-12-06T17:32:43.780008Z\",\"napomena\":null}",
+          "at": "2026-12-06T17:20:00Z",
+          "izvor": "RHMZ automatic stations - Belgrade (Beograd, Košutnjak)"
+        },
+        {
+          "id": "izvor:f510ea80d7d27d95",
+          "naslov": "Zbog poledice u ponedeljak bez nastave u školama u Smederevskoj Palanci, odlukom Štaba za vanredne situacije",
+          "tekst": "{\"naslov\":\"Zbog poledice u ponedeljak bez nastave u školama u Smederevskoj Palanci, odlukom Štaba za vanredne situacije\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-06T16:34:41Z\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-06T16:34:41Z",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:S146:pm25",
+          "naslov": "PM2.5 68.59 µg/m³ — Banovo brdo",
+          "tekst": "{\"naslov\":\"PM2.5 68.59 µg/m³ — Banovo brdo\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-06T18:00:00Z\",\"primljeno\":\"2026-12-06T17:27:25.201208Z\",\"napomena\":null}",
+          "at": "2026-12-06T18:00:00Z",
+          "izvor": "SEPA air quality HVD API - hourly preliminary means"
+        },
+        {
+          "id": "izvor:S146:pm10",
+          "naslov": "PM10 70.06 µg/m³ — Banovo brdo",
+          "tekst": "{\"naslov\":\"PM10 70.06 µg/m³ — Banovo brdo\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-06T18:00:00Z\",\"primljeno\":\"2026-12-06T17:27:25.201208Z\",\"napomena\":null}",
+          "at": "2026-12-06T18:00:00Z",
+          "izvor": "SEPA air quality HVD API - hourly preliminary means"
+        },
+        {
+          "id": "izvor:385d70b3bd1ae78d",
+          "naslov": "Планирано искључење струје 2026-12-07 · Нови Београд · 09:30 - 17:00 · ДУШАНА ВУКАСОВИЋА: 16-36А,5Б-19,35Б-35Б, СУРЧИНСКА: 1А-7Б, СУРЧИНСКИ ПУТ: 3-3, ВИНОГРАДСКА: 2,36-44А,48-98,102-116А,126-130,9г,31",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Нови Београд · 09:30 - 17:00 · ДУШАНА ВУКАСОВИЋА: 16-36А,5Б-19,35Б-35Б, СУРЧИНСКА: 1А-7Б, СУРЧИНСКИ ПУТ: 3-3, ВИНОГРАДСКА:…",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:6f9389178097114f",
+          "naslov": "Планирано искључење струје 2026-12-07 · Вождовац · 08:30 - 14:00 · Насеље БЕЛИ ПОТОК: БУЛЕВАР ПАТРИЈАРХА ГЕРМАНА: 22,98,13А-17,69,73-77, ЗМАЈА ОД АВАЛЕ: 13А, Насеље СЕЛО РАКОВИЦА: ЖАРКА САВИЋА: 3-3Б",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Вождовац · 08:30 - 14:00 · Насеље БЕЛИ ПОТОК: БУЛЕВАР ПАТРИЈАРХА ГЕРМАНА: 22,98,13А-17,69,73-77, ЗМАЈА ОД АВАЛЕ: 13А, Насеље СЕЛО РАКОВИЦА: ЖАРКА САВИЋА:…",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:8e0af52c6de16ed8",
+          "naslov": "Планирано искључење струје 2026-12-07 · Обреновац · 08:30 - 12:00 · Насеље Бровић: 12.ОКТОБРА: 16,36,60,7,13,21,27-27А,31,39А,51-51А,59-61,65-67А, БРОВИЋ СЕЛО: 10,156,163,187,191, ДОЊИ КРАЈ: 14, ДРАГО",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Обреновац · 08:30 - 12:00 · Насеље Бровић: 12.ОКТОБРА: 16,36,60,7,13,21,27-27А,31,39А,51-51А,59-61,65-67А, БРОВИЋ СЕЛО: 10,156,163,187,191, ДОЊИ КРАЈ: 14,…",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:9db8b8eba291bd35",
+          "naslov": "Планирано искључење струје 2026-12-07 · Палилула · 09:00 - 11:00 · СЛАНАЧКИ ПУТ: 30В,35В,51-57, ВИШЊИЧКИ ВЕНАЦ: 1Ф-1Т, Насеље ВИШ.БАЊА: РОМЕНА РОЛАНА: 1А",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Палилула · 09:00 - 11:00 · СЛАНАЧКИ ПУТ: 30В,35В,51-57, ВИШЊИЧКИ ВЕНАЦ: 1Ф-1Т, Насеље ВИШ.БАЊА: РОМЕНА РОЛАНА: 1А\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomen…",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:b5a7c1faf349d260",
+          "naslov": "Планирано искључење струје 2026-12-07 · Земун · 08:30 - 10:30 · РАДЕ КОНЧАРА: 18-34А,46-50,62-64,19-35,49-49,61, ЗАГОРСКА: 9-13В",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Земун · 08:30 - 10:30 · РАДЕ КОНЧАРА: 18-34А,46-50,62-64,19-35,49-49,61, ЗАГОРСКА: 9-13В\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:eb75b8433c3f46bc",
+          "naslov": "Планирано искључење струје 2026-12-07 · Врачар · 08:00 - 13:00 · РЕСАВСКА: 26-26",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Врачар · 08:00 - 13:00 · РЕСАВСКА: 26-26\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:f7611d753a519480",
+          "naslov": "Планирано искључење струје 2026-12-07 · Нови Београд · 10:00 - 12:00 · ЈУРИЈА ГАГАРИНА: 191-193,199-201",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Нови Београд · 10:00 - 12:00 · ЈУРИЈА ГАГАРИНА: 191-193,199-201\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:120934a80d9f340e",
+          "naslov": "Планирано искључење струје 2026-12-08 · Вождовац · 08:30 - 14:00 · Насеље ЈАЈИНЦИ: ВУКОСАВЕ ОЉАЧА: 24О-34,38,44А,27-33Г,65",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-08 · Вождовац · 08:30 - 14:00 · Насеље ЈАЈИНЦИ: ВУКОСАВЕ ОЉАЧА: 24О-34,38,44А,27-33Г,65\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-08\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-08",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "istorija:vazduh-mesec-12",
+          "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
+          "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":12,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":42.9,\"p90\":68.6,\"dana\":366},\"pm10\":{\"p50\":39.5,\"p90\":96.5,\"dana\":336},\"pm25\":{\"p50\":27.3,\"p90\":67,\"dana\":186}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{…",
+          "at": "2024-12-31",
+          "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
+        }
+      ],
+      "level": null,
+      "za_gradjanina": {
+        "akcija": "Ako živiš ili radiš na nekoj od navedenih adresa u Novom Beogradu, na Vračaru, Voždovcu, u Zemunu, na Paliluli ili u Obrenovcu, proveri najavu kod distributera i napuni telefon pre jutarnjeg prozora 2026-12-07. Slobodna mesta u garaži „Baba Višnjina“ proveri neposredno pre polaska.",
+        "vazi_do": null,
+        "lokacija": "ОБРЕНОВАЦ",
+        "dokaz": "puls:pm25 · puls:pm10 · puls:no2 · puls:meteo · izvor:S01:humidity · izvor:S146:pm25 · izvor:S146:pm10 · izvor:S04:pm10 · istorija:vazduh-mesec-12 · izvor:385d70b3bd1ae78d · izvor:f7611d753a519480 · izvor:eb75b8433c3f46bc · izvor:6f9389178097114f · izvor:b5a7c1faf349d260 · izvor:9db8b8eba291bd35 · izvor:8e0af52c6de16ed8 · izvor:120934a80d9f340e · izvor:S10:free_spaces · izvor:f510ea80d7d27d95"
+      },
+      "validacija": {
+        "state": "rejected",
+        "razlog": [
+          {
+            "pravilo": "brojevi_iz_dokaza",
+            "stanje": "rejected",
+            "razlog": "brojevi izvan citiranih zapisa: 199"
+          }
+        ],
+        "at": "2026-12-06T17:42:56.601Z"
+      }
     }
   ]
 }
