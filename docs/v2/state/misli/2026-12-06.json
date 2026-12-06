@@ -1,9 +1,229 @@
 {
   "schema": "beops-v2-misli-dan/v1",
   "date": "2026-12-06",
-  "generated_at": "2026-12-06T19:06:26.448139+00:00",
-  "total_thoughts": 80,
+  "generated_at": "2026-12-06T19:16:26.262754+00:00",
+  "total_thoughts": 75,
   "thoughts": [
+    {
+      "id": "bridge:2026-12-06T19-12-01-515Z__urednik__claude_auto",
+      "at": "2026-12-06T19:12:40.879Z",
+      "origin": "bridge",
+      "entity": "bridge:claude",
+      "entity_label": "claude/auto",
+      "model": "claude/auto",
+      "prompt_id": null,
+      "oblik": "esej",
+      "narav": null,
+      "state": "rejected",
+      "rejection_reason": "brojevi izvan citiranih zapisa: 193, 199",
+      "text_sr": "U preseku podataka od 2026-12-06 u 19:03 UTC referentna mreža od 31 senzora za PM2.5 daje srednju vrednost od 39.7 µg/m³ i medijanu od 36.9 µg/m³. Najviša vrednost je u Leštanu, 72.4 µg/m³. PM10 je u proseku 41.3 µg/m³, a najviše je opet u Leštanu, 75.6 µg/m³. Prosek NO2 je 26.1 µg/m³, sa najvišom vrednošću od 39.8 µg/m³ na Adi petlji. Ozon je nizak, u proseku 11.6 µg/m³. RHMZ za Beograd u 18:50 UTC beleži vlažnost od 100 %. Za Vračar preliminarni satni podatak SEPA daje PM2.5 od 31.73 µg/m³ i PM10 od 32.11 µg/m³. Kao orijentir, decembarska medijana dnevnih proseka za Vračar u periodu 2011–2024 bila je 30.6 µg/m³ za PM2.5 i 45.2 µg/m³ za PM10. Satni presek i dnevni prosek nisu ista veličina, pa ovo poređenje ne znači prekoračenje.\n\nSutra, 2026-12-07, najavljena su planirana isključenja struje na više adresa. Najduži prozor je u Novom Beogradu, od 09:30 do 17:00, u delovima Dušana Vukasovića, Surčinske i Vinogradske. Na Vračaru je za Resavsku 26 najavljeno isključenje od 08:00 do 13:00, a u Belom Potoku na Voždovcu od 08:30 do 14:00. Kraći prozori su najavljeni u Broviću kod Obrenovca, na Slanačkom putu na Paliluli, u Rade Končara u Zemunu i na Jurija Gagarina 191–193 i 199–201. Za 2026-12-08 je najavljeno isključenje u Jajincima, od 08:30 do 14:00. Pretpostavljam da će, ako se najave sprovedu, kućni poslovi i rad od kuće na tim adresama morati da se prilagode tim prozorima.\n\nPažnju zaslužuje jedan nesklad. Građanski senzor 98318 u 18:50 UTC beleži PM10 od 97.2 µg/m³, što je više od najviše vrednosti referentne mreže. Te dve mreže nisu iste, a za građanski senzor znamo samo da je u krugu od 25 km od centra. Drugi građanski senzor u istom trenutku beleži vlažnost od 100 %. Pretpostavljam da zasićena vlaga može uticati na očitavanja takvih senzora, ali paket to ne pokazuje, pa ovaj broj ostaje signal za proveru, a ne potvrđena vrednost.\n\nNe znamo kako će se vazduh menjati večeras i sutra, jer paket nema prognozu ni sedmodnevni niz. Ne znamo ni da li je svaki senzor zaista izmeren u času preseka. Najave isključenja ne navode vremensku zonu. Podatak o garaži „Baba Višnjina“ nema potvrđen čas merenja, pa ne govori koliko je mesta slobodno u trenutku dolaska.",
+      "text_en": null,
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "puls:pm25",
+        "puls:pm10",
+        "puls:no2",
+        "puls:o3",
+        "izvor:S01:humidity",
+        "izvor:S04:humidity",
+        "izvor:S04:pm10",
+        "izvor:S146:pm25",
+        "izvor:S146:pm10",
+        "istorija:vazduh-mesec-12",
+        "izvor:385d70b3bd1ae78d",
+        "izvor:6f9389178097114f",
+        "izvor:8e0af52c6de16ed8",
+        "izvor:9db8b8eba291bd35",
+        "izvor:b5a7c1faf349d260",
+        "izvor:eb75b8433c3f46bc",
+        "izvor:f7611d753a519480",
+        "izvor:120934a80d9f340e",
+        "izvor:S10:free_spaces"
+      ],
+      "pouzdanost": "srednje — referentna merenja imaju vreme preseka, ali najave nemaju vremensku zonu, parking nema čas merenja, a građanski senzor nema tačnu lokaciju.",
+      "naslov": "Vazduh je najgori u Leštanu, a sutra se struja isključuje u sedam opština",
+      "prompt_version": 4,
+      "status_odgovora": "nalaz",
+      "odgovor_na_pitanje": null,
+      "ekspertize": null,
+      "prozor": null,
+      "kontekst_sha256": "83362ecc2d63e554fca59f44e33dad15a9a8c981c22fe7320bbda25ba74f537f",
+      "oslonci": [
+        {
+          "id": "puls:pm25",
+          "naslov": "PM25",
+          "tekst": "{\"mean\":39.7,\"median\":36.9,\"min\":20,\"max\":72.4,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-06T19:03:21.380563Z",
+          "izvor": "state/puls.json#/current_metrics/pm25"
+        },
+        {
+          "id": "puls:pm10",
+          "naslov": "PM10",
+          "tekst": "{\"mean\":41.3,\"median\":38.3,\"min\":20.1,\"max\":75.6,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-06T19:03:21.380563Z",
+          "izvor": "state/puls.json#/current_metrics/pm10"
+        },
+        {
+          "id": "puls:no2",
+          "naslov": "NO2",
+          "tekst": "{\"mean\":26.1,\"median\":25.9,\"min\":10,\"max\":39.8,\"max_station\":\"Ada petlja\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+          "at": "2026-12-06T19:03:21.380563Z",
+          "izvor": "state/puls.json#/current_metrics/no2"
+        },
+        {
+          "id": "puls:o3",
+          "naslov": "O3",
+          "tekst": "{\"mean\":11.6,\"median\":10.1,\"min\":3.3,\"max\":20.6,\"max_station\":\"Vinča\",\"unit\":\"µg/m³\",\"sensors_count\":27,\"network\":\"reference\"}",
+          "at": "2026-12-06T19:03:21.380563Z",
+          "izvor": "state/puls.json#/current_metrics/o3"
+        },
+        {
+          "id": "izvor:S04:pm10",
+          "naslov": "PM10 97.2 µg/m³ — 98318",
+          "tekst": "{\"naslov\":\"PM10 97.2 µg/m³ — 98318\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-06T18:50:27Z\",\"primljeno\":\"2026-12-06T18:52:31.316984Z\",\"napomena\":null}",
+          "at": "2026-12-06T18:50:27Z",
+          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+        },
+        {
+          "id": "izvor:S10:free_spaces",
+          "naslov": "Slobodnih parking mesta 195 — Garaža \"Baba Višnjina\"",
+          "tekst": "{\"naslov\":\"Slobodnih parking mesta 195 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-12-06T19:02:36.032721Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
+          "at": null,
+          "izvor": "Parking servis - displayed free spaces per lot"
+        },
+        {
+          "id": "izvor:S01:humidity",
+          "naslov": "Vlažnost 100 % — Beograd",
+          "tekst": "{\"naslov\":\"Vlažnost 100 % — Beograd\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-06T18:50:00Z\",\"primljeno\":\"2026-12-06T19:02:59.095839Z\",\"napomena\":null}",
+          "at": "2026-12-06T18:50:00Z",
+          "izvor": "RHMZ automatic stations - Belgrade (Beograd, Košutnjak)"
+        },
+        {
+          "id": "izvor:S04:humidity",
+          "naslov": "Vlažnost 100 % — 21153",
+          "tekst": "{\"naslov\":\"Vlažnost 100 % — 21153\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-06T18:51:12Z\",\"primljeno\":\"2026-12-06T18:52:31.316984Z\",\"napomena\":null}",
+          "at": "2026-12-06T18:51:12Z",
+          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+        },
+        {
+          "id": "izvor:S146:pm25",
+          "naslov": "PM2.5 31.73 µg/m³ — Vračar",
+          "tekst": "{\"naslov\":\"PM2.5 31.73 µg/m³ — Vračar\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-06T19:00:00Z\",\"primljeno\":\"2026-12-06T18:27:25.739568Z\",\"napomena\":null}",
+          "at": "2026-12-06T19:00:00Z",
+          "izvor": "SEPA air quality HVD API - hourly preliminary means"
+        },
+        {
+          "id": "izvor:S146:pm10",
+          "naslov": "PM10 32.11 µg/m³ — Vračar",
+          "tekst": "{\"naslov\":\"PM10 32.11 µg/m³ — Vračar\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-06T19:00:00Z\",\"primljeno\":\"2026-12-06T18:27:25.739568Z\",\"napomena\":null}",
+          "at": "2026-12-06T19:00:00Z",
+          "izvor": "SEPA air quality HVD API - hourly preliminary means"
+        },
+        {
+          "id": "izvor:385d70b3bd1ae78d",
+          "naslov": "Планирано искључење струје 2026-12-07 · Нови Београд · 09:30 - 17:00 · ДУШАНА ВУКАСОВИЋА: 16-36А,5Б-19,35Б-35Б, СУРЧИНСКА: 1А-7Б, СУРЧИНСКИ ПУТ: 3-3, ВИНОГРАДСКА: 2,36-44А,48-98,102-116А,126-130,9г,31",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Нови Београд · 09:30 - 17:00 · ДУШАНА ВУКАСОВИЋА: 16-36А,5Б-19,35Б-35Б, СУРЧИНСКА: 1А-7Б, СУРЧИНСКИ ПУТ: 3-3, ВИНОГРАДСКА:…",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:6f9389178097114f",
+          "naslov": "Планирано искључење струје 2026-12-07 · Вождовац · 08:30 - 14:00 · Насеље БЕЛИ ПОТОК: БУЛЕВАР ПАТРИЈАРХА ГЕРМАНА: 22,98,13А-17,69,73-77, ЗМАЈА ОД АВАЛЕ: 13А, Насеље СЕЛО РАКОВИЦА: ЖАРКА САВИЋА: 3-3Б",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Вождовац · 08:30 - 14:00 · Насеље БЕЛИ ПОТОК: БУЛЕВАР ПАТРИЈАРХА ГЕРМАНА: 22,98,13А-17,69,73-77, ЗМАЈА ОД АВАЛЕ: 13А, Насеље СЕЛО РАКОВИЦА: ЖАРКА САВИЋА:…",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:8e0af52c6de16ed8",
+          "naslov": "Планирано искључење струје 2026-12-07 · Обреновац · 08:30 - 12:00 · Насеље Бровић: 12.ОКТОБРА: 16,36,60,7,13,21,27-27А,31,39А,51-51А,59-61,65-67А, БРОВИЋ СЕЛО: 10,156,163,187,191, ДОЊИ КРАЈ: 14, ДРАГО",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Обреновац · 08:30 - 12:00 · Насеље Бровић: 12.ОКТОБРА: 16,36,60,7,13,21,27-27А,31,39А,51-51А,59-61,65-67А, БРОВИЋ СЕЛО: 10,156,163,187,191, ДОЊИ КРАЈ: 14,…",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:9db8b8eba291bd35",
+          "naslov": "Планирано искључење струје 2026-12-07 · Палилула · 09:00 - 11:00 · СЛАНАЧКИ ПУТ: 30В,35В,51-57, ВИШЊИЧКИ ВЕНАЦ: 1Ф-1Т, Насеље ВИШ.БАЊА: РОМЕНА РОЛАНА: 1А",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Палилула · 09:00 - 11:00 · СЛАНАЧКИ ПУТ: 30В,35В,51-57, ВИШЊИЧКИ ВЕНАЦ: 1Ф-1Т, Насеље ВИШ.БАЊА: РОМЕНА РОЛАНА: 1А\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomen…",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:b5a7c1faf349d260",
+          "naslov": "Планирано искључење струје 2026-12-07 · Земун · 08:30 - 10:30 · РАДЕ КОНЧАРА: 18-34А,46-50,62-64,19-35,49-49,61, ЗАГОРСКА: 9-13В",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Земун · 08:30 - 10:30 · РАДЕ КОНЧАРА: 18-34А,46-50,62-64,19-35,49-49,61, ЗАГОРСКА: 9-13В\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:eb75b8433c3f46bc",
+          "naslov": "Планирано искључење струје 2026-12-07 · Врачар · 08:00 - 13:00 · РЕСАВСКА: 26-26",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Врачар · 08:00 - 13:00 · РЕСАВСКА: 26-26\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:f7611d753a519480",
+          "naslov": "Планирано искључење струје 2026-12-07 · Нови Београд · 10:00 - 12:00 · ЈУРИЈА ГАГАРИНА: 191-193,199-201",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Нови Београд · 10:00 - 12:00 · ЈУРИЈА ГАГАРИНА: 191-193,199-201\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-07",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:120934a80d9f340e",
+          "naslov": "Планирано искључење струје 2026-12-08 · Вождовац · 08:30 - 14:00 · Насеље ЈАЈИНЦИ: ВУКОСАВЕ ОЉАЧА: 24О-34,38,44А,27-33Г,65",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-08 · Вождовац · 08:30 - 14:00 · Насеље ЈАЈИНЦИ: ВУКОСАВЕ ОЉАЧА: 24О-34,38,44А,27-33Г,65\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-08\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-08",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "istorija:vazduh-mesec-12",
+          "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
+          "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":12,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":42.9,\"p90\":68.6,\"dana\":366},\"pm10\":{\"p50\":39.5,\"p90\":96.5,\"dana\":336},\"pm25\":{\"p50\":27.3,\"p90\":67,\"dana\":186}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{…",
+          "at": "2024-12-31",
+          "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
+        }
+      ],
+      "level": null,
+      "za_gradjanina": {
+        "akcija": "Ako ste sutra, 2026-12-07, u Resavskoj 26 (od 08:00 do 13:00), u Belom Potoku (od 08:30 do 14:00) ili u navedenim ulicama Novog Beograda (od 09:30 do 17:00), napunite telefon i uređaje pre najavljenog početka. Pošto najava nema vremensku zonu, ostavite malu rezervu. Za garažu „Baba Višnjina“ proverite dostupnost mesta neposredno pre polaska.",
+        "vazi_do": "2026-12-07T12:00:00.000Z",
+        "lokacija": "САВСКА, РЕСАВСКА",
+        "dokaz": "puls:pm25 · puls:pm10 · puls:no2 · puls:o3 · izvor:S01:humidity · izvor:S04:humidity · izvor:S04:pm10 · izvor:S146:pm25 · izvor:S146:pm10 · istorija:vazduh-mesec-12 · izvor:385d70b3bd1ae78d · izvor:6f9389178097114f · izvor:8e0af52c6de16ed8 · izvor:9db8b8eba291bd35 · izvor:b5a7c1faf349d260 · izvor:eb75b8433c3f46bc · izvor:f7611d753a519480 · izvor:120934a80d9f340e · izvor:S10:free_spaces"
+      },
+      "validacija": {
+        "state": "rejected",
+        "razlog": [
+          {
+            "pravilo": "brojevi_iz_dokaza",
+            "stanje": "rejected",
+            "razlog": "brojevi izvan citiranih zapisa: 193, 199"
+          }
+        ],
+        "at": "2026-12-06T19:12:40.882Z"
+      }
+    },
+    {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261206190924-0",
+      "at": "2026-12-06T19:09:24.618508Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "rejected",
+      "rejection_reason": "A small model rated the connections by surprise: F12 3/5, F5 1/5, F7 1/5, F9 1/5. An estimate, not a measurement.",
+      "text_sr": "Mali model je ocenio iznenađenje veza: F12 3/5, F5 1/5, F7 1/5, F9 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F12 3/5, F5 1/5, F7 1/5, F9 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
     {
       "model": "gpt-6.1-sol",
       "prompt_id": null,
@@ -12,6 +232,36 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261206185724-0",
+      "at": "2026-12-06T18:57:24.658843Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Sada vidim da se zabeleženi maksimum NO2 promenio sa 38 na 40 µg/m³, umesto da ostane nepromenjen; Ada petlja ima sadašnji maksimum, ali ne mogu da lociram prethodni. Primećujem prostornu razliku koju vredi proveriti: maksimumi čestica su u Leštanima, dok je maksimum NO2 na Ada petlji. [F6][F7][F4][F8]",
+      "text_en": "I now see the recorded NO2 maximum change from 38 to 40 µg/m³, rather than remain unchanged; Ada petlja holds the current maximum, but I cannot locate the earlier one [F6][F7]. I notice a spatial distinction worth testing: the particle maxima are at Leštane, while the NO2 maximum is at Ada petlja [F4][F8][F6].",
+      "hypotheses_sr": [
+        "Različite lokacije maksimuma čestica i NO2 mogu ukazivati na različite prostorne obrasce, umesto na zajedničko žarište zagađenja; vrednosti stanica između njih ovde nedostaju [F4][F8][F6]."
+      ],
+      "questions_sr": [
+        "Da li vrednosti stanica između njih podržavaju grupisanje čestica oko Leštana koje se razlikuje od obrasca NO2 oko Ada petlje [F4][F8][F6]?"
+      ],
+      "cites": [
+        "F4",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261206185724-1",
       "at": "2026-12-06T18:57:24.658843Z",
       "origin": "organ_mind",
       "entity": "observer",
@@ -75,6 +325,39 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261206183324-1",
+      "at": "2026-12-06T18:33:24.643594Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "rejected",
+      "rejection_reason": [
+        "number 75 belongs to PM10, not PM2.5",
+        "number 76 belongs to PM10, not PM2.5"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Leštane holds the particle maxima, PM10 at 76 µg/m³ [F4] and PM2.5 at 72 µg/m³ [F8], each one step above the previous labelled hour (75 to 76 [F5], 71 to 72 [F9]). The NO2 maximum now sits at Ada petlja with 40 µg/m³ [F6], which differs from the earlier location Observer named, and it moved from 38 [F7]. Only about 5 thousand people live within 1 km of Leštane [F46], against about 27 thousand at Stari grad [F47], so the highest particle readings and the densest surroundings do not coincide.",
+      "text_en": "Leštane holds the particle maxima, PM10 at 76 µg/m³ [F4] and PM2.5 at 72 µg/m³ [F8], each one step above the previous labelled hour (75 to 76 [F5], 71 to 72 [F9]). The NO2 maximum now sits at Ada petlja with 40 µg/m³ [F6], which differs from the earlier location Observer named, and it moved from 38 [F7]. Only about 5 thousand people live within 1 km of Leštane [F46], against about 27 thousand at Stari grad [F47], so the highest particle readings and the densest surroundings do not coincide.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F4",
+        "F46",
+        "F47",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
+      "model": "claude-sonnet-5-5-medium",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261206183324-2",
       "at": "2026-12-06T18:33:24.643594Z",
       "origin": "organ_mind",
       "entity": "connector",
@@ -185,6 +468,34 @@
       "level": "srednje"
     },
     {
+      "model": "gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261206182124-3",
+      "at": "2026-12-06T18:21:24.596714Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Ne mogu da pretvorim Connectorove zajedničke krajnje tačke čestica u obrazac za ceo grad: ekstremi sažimaju stanice, a ne raspodelu između njih. Takođe ne mogu da tumačim Observerov nepromenjeni maksimum azot-dioksida kao stabilnost širom mreže; poređenje čuva samo maksimum, a ne njegovu lokaciju ili vrednosti ostalih stanica. [F4][F8][F6][F7]",
+      "text_en": "I cannot turn Connector’s shared particle endpoints into a citywide pattern: the extrema summarize stations, not the distribution between them [F4][F8]. I also cannot read Observer’s unchanged nitrogen dioxide maximum as stability across the network; the comparison preserves only the maximum, not its location or the other station values [F6][F7].",
+      "hypotheses_sr": [],
+      "questions_sr": [
+        "Da li su se ostale stanice promenile dok je maksimum azot-dioksida ostao nepromenjen [F7]?"
+      ],
+      "cites": [
+        "F4",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "srednje"
+    },
+    {
       "model": "cli-auto",
       "prompt_id": null,
       "oblik": "misao",
@@ -255,6 +566,27 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261206180924-3",
+      "at": "2026-12-06T18:09:24.570856Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "rejected",
+      "rejection_reason": "A small model rated the connections by surprise: F12 2/5, F5 1/5, F7 1/5, F9 1/5. An estimate, not a measurement.",
+      "text_sr": "Mali model je ocenio iznenađenje veza: F12 2/5, F5 1/5, F7 1/5, F9 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F12 2/5, F5 1/5, F7 1/5, F9 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261206180924-4",
       "at": "2026-12-06T18:09:24.570856Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -396,6 +728,36 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261206175725-4",
+      "at": "2026-12-06T17:57:25.549119Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Sada nalazim Leštane na maksimumima čestica, sa PM10 od 75 µg/m³ i PM2.5 od 71 µg/m³, umesto Connectorovog Banovog brda. Takođe nalazim Mirijevo, a ne neku od ranije navedenih lokacija, na maksimumu NO2 od 38 µg/m³; nepromenjeni maksimum mi ne govori da li je njegova lokacija ostala ista. [F4][F8][F6][F7]",
+      "text_en": "I now find Leštane at the particle maxima, with PM10 at 75 µg/m³ and PM2.5 at 71 µg/m³, rather than Connector’s Banovo brdo [F4][F8]. I also find Mirijevo, not either earlier location, at the NO2 maximum of 38 µg/m³; the unchanged maximum does not tell me whether its location persisted [F6][F7].",
+      "hypotheses_sr": [
+        "Podudarni maksimumi čestica u Leštanima, odvojeni od maksimuma NO2 u Mirijevu, mogu označavati različite prostorne obrasce čestica i azot-dioksida, bez utvrđivanja njihovih uzroka [F4][F8][F6]."
+      ],
+      "questions_sr": [
+        "Da li se stanica sa maksimumom NO2 promenila dok je maksimum ostao 38 µg/m³ [F6][F7]?"
+      ],
+      "cites": [
+        "F4",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261206175725-5",
       "at": "2026-12-06T17:57:25.549119Z",
       "origin": "organ_mind",
       "entity": "observer",
@@ -804,6 +1166,37 @@
       "level": "veza"
     },
     {
+      "model": "claude-sonnet-5-5-low",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261206173324-6",
+      "at": "2026-12-06T17:33:24.490840Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "rejected",
+      "rejection_reason": [
+        "claims coverage the instruments do not have",
+        "reads a spread across stations as a change over time"
+      ],
+      "text_sr": "Odbijena formulacija (EN): The three particle maxima rose together between the labelled hours, PM10 from 49 to 65 [F5] and PM2.5 from 48 to 60 [F9], while NO2 stayed at 38 [F7]. I note that the PM10 maximum sits at Leštane and the PM2.5 maximum at Vinča [F4][F8], so Skeptic is right that they do not share a site. The record has 0 days of history, so I cannot call any of this unusual [F48].",
+      "text_en": "The three particle maxima rose together between the labelled hours, PM10 from 49 to 65 [F5] and PM2.5 from 48 to 60 [F9], while NO2 stayed at 38 [F7]. I note that the PM10 maximum sits at Leštane and the PM2.5 maximum at Vinča [F4][F8], so Skeptic is right that they do not share a site. The record has 0 days of history, so I cannot call any of this unusual [F48].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F4",
+        "F48",
+        "F5",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
       "model": "gpt-6.1-sol",
       "prompt_id": null,
       "oblik": "misao",
@@ -973,6 +1366,33 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261206172124-6",
+      "at": "2026-12-06T17:21:24.460395Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Odbacujem Connectorov zajednički maksimum čestica na Banovom brdu: prijavljeni maksimumi su u Leštanima za PM10 i u Vinči za PM2.5, dok je maksimum azot-dioksida u Leštanima, ne u Borči. Ne mogu da pretvorim promene maksimuma čestica u dokaz da je zagađenje poraslo širom grada; ova poređenja prate najviše vrednosti, ne promene na svakoj stanici. [F4][F8][F6][F5][F9]",
+      "text_en": "I reject Connector's shared particle maximum at Banovo brdo: the reported maxima are at Leštane for PM10 and Vinča for PM2.5, while the nitrogen dioxide maximum is at Leštane, not Borča [F4][F8][F6]. I cannot turn the changes in particle maxima into evidence that pollution increased across the city; these comparisons track the highest values, not changes at every station [F5][F9].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F4",
+        "F5",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "level": "srednje"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261206172124-7",
       "at": "2026-12-06T17:21:24.460395Z",
       "origin": "organ_mind",
       "entity": "skeptic",
@@ -1505,6 +1925,42 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261206165724-8",
+      "at": "2026-12-06T16:57:24.563560Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Maksimum PM10 sada je na stanici Leštane, 65 µg/m³, naspram minimuma od 18 na Beogradu na vodi, a njegov pomak sa 49 na 65 je promena vrednosti između sati, a ne dokumentovana promena stanice. NO2 na stanici Leštane pokazuje 38 u označenom satu, nepromenjeno u odnosu na 38 u prethodnom, pa promena NO2 koju sam ranije opisao nestaje, dok maksimum PM2.5 stoji u Vinči, 60, što znači da maksimumi čestica ne dele jedno mesto. Oko 5 hiljada modelovanih stanovnika živi u krugu od 1 km oko stanice Leštane, to je samo kontekst, a bez referentne osnove ne mogu nijednu od ovih vrednosti nazvati neobičnom. [F4][F5][F6][F7][F8][F46][F48]",
+      "text_en": "The PM10 maximum now sits at Leštane, 65 µg/m³, against a minimum of 18 at Beograd na vodi [F4], and its move from 49 to 65 [F5] is a change of value between the hours, not a documented change of station. NO2 reads 38 at Leštane in the labelled hour [F6], unchanged from 38 in the prior one [F7], so the NO2 change I described earlier no longer appears, while the PM2.5 maximum stands at Vinča, 60 [F8], so the particle maxima do not share one site. About 5 thousand modelled residents live within 1 km of Leštane [F46], which is context only, and with no baseline [F48] I cannot call any of these values unusual.",
+      "hypotheses_sr": [
+        "Leštane može biti zajedničko prostorno žarište za maksimume PM10 i NO2 u označenom satu [F4][F6], vredno proveriti u odnosu na modelovani broj stanovnika [F46], umesto pretpostavke o zajedničkom izvoru.",
+        "Maksimum PM2.5 u Vinči [F8] i maksimum PM10 na Leštanu [F4] sugerišu da vrhovi čestica mogu biti na različitim mestima, prostorna podela a ne jedinstveni zajednički vrh.",
+        "Beograd na vodi je minimum i za PM10 [F4] i za PM2.5 [F8] u istom označenom satu, pa je čistiji kraj karte dosledan kroz dve mere čestica."
+      ],
+      "questions_sr": [
+        "Da li maksimumi PM10 i NO2 na Leštanu traju i u sledećem označenom satu SEPA-e?",
+        "Da li maksimum PM2.5 ostaje u Vinči, odvojen od mesta maksimuma PM10, i u narednim satima?"
+      ],
+      "cites": [
+        "F4",
+        "F46",
+        "F48",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "haiku",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261206165724-9",
       "at": "2026-12-06T16:57:24.563560Z",
       "origin": "organ_mind",
       "entity": "observer",
@@ -2090,553 +2546,6 @@
         "F9"
       ],
       "level": "srednje"
-    },
-    {
-      "id": "bridge:2026-12-06T16-12-03-994Z__urednik__claude_auto",
-      "at": "2026-12-06T16:12:35.388Z",
-      "origin": "bridge",
-      "entity": "bridge:claude",
-      "entity_label": "claude/auto",
-      "model": "claude/auto",
-      "prompt_id": null,
-      "oblik": "esej",
-      "narav": null,
-      "state": "rejected",
-      "rejection_reason": "brojevi izvan citiranih zapisa: 193, 199",
-      "text_sr": "Presek referentne mreže je iz 16:03 UTC. Prosek finih čestica PM2.5 je 28.3 µg/m³ na 31 senzoru, a vrednosti idu od 17.2 do 48.5. Prosek krupnijih čestica PM10 je 29.8 µg/m³, a najviša vrednost je 49.4. Obe vrste čestica imaju najviše očitavanje na Banovom brdu. Prosek NO2 je 22.8 µg/m³, a vrh od 37.6 je na Ada petlji. Prosek O3 je 15.9 µg/m³. Meteo presek beleži vlažnost 87.5 %, pritisak 1023.9 i vetar 1.6 iz smera 320.0. Za pritisak i vetar jedinice nisu navedene. RHMZ stanica Beograd je u 15:50 UTC izmerila vlažnost 100 %. Jedno očitavanje jako odstupa: građanski senzor 98318 u 16:00:57 UTC beleži PM10 od 105.28 µg/m³.\n\nZa građane će sutra verovatno biti važnija struja nego vazduh. Za 2026-12-07 najavljena su isključenja u više opština. Na Vračaru je Resavska 26 bez struje od 08:00 do 13:00. U Novom Beogradu su Jurija Gagarina 191-193 i 199-201 bez struje od 10:00 do 12:00, a delovi Dušana Vukasovića, Surčinske i Vinogradske od 09:30 do 17:00. Najave postoje i za Beli Potok na Voždovcu od 08:30 do 14:00, Brović u Obrenovcu od 08:30 do 12:00, Rade Končara u Zemunu od 08:30 do 10:30 i Slanački put na Paliluli od 09:00 do 11:00. Za 2026-12-08 najavljeno je isključenje u Jajincima, u ulici Vukosave Oljača, od 08:30 do 14:00. Najave ne navode vremensku zonu i nisu potvrda da će se isključenje zaista desiti. Garaža „Baba Višnjina” prikazuje 191 slobodno mesto, ali vreme tog podatka nije potvrđeno. Zato ne treba očekivati da će mesto biti slobodno kada stignete.\n\nVredi primetiti jednu protivrečnost. Građanski senzor pokazuje PM10 više nego dvostruko veći od najviše vrednosti u celoj referentnoj mreži. To je jedan nereferentni uređaj i ne opisuje stanje grada. Presek ne govori ni da li je uređaj u pravu, ni da li meri neki lokalni izvor. Najviša referentna vrednost od 49.4 je ispod dnevne granice od 50 µg/m³. To je samo orijentir: satni preliminarni podatak se ne može proglasiti prekoračenjem ili neprekoračenjem dnevnog proseka.\n\nNe znamo šta donosi noć. Paket nema prognozu, padavine ni sedmodnevnu seriju, pa ne mogu reći da li se vazduh popravlja ili pogoršava. Čas merenja nije potvrđen za svaki senzor, a jedinice za temperaturu, pritisak i vetar nedostaju.",
-      "text_en": null,
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "puls:pm25",
-        "puls:pm10",
-        "puls:no2",
-        "puls:o3",
-        "puls:meteo",
-        "izvor:S01:humidity",
-        "izvor:S04:pm10",
-        "istorija:vazduh-2024",
-        "izvor:S10:free_spaces",
-        "izvor:eb75b8433c3f46bc",
-        "izvor:f7611d753a519480",
-        "izvor:385d70b3bd1ae78d",
-        "izvor:6f9389178097114f",
-        "izvor:8e0af52c6de16ed8",
-        "izvor:b5a7c1faf349d260",
-        "izvor:9db8b8eba291bd35",
-        "izvor:120934a80d9f340e"
-      ],
-      "pouzdanost": "srednje — merenja su sveža i dolaze iz 27–32 referentna senzora, ali čas svakog senzora nije potvrđen, najave nemaju vremensku zonu, a prognoze i serije nema.",
-      "naslov": "Vlažno veče, umerene čestice i sutrašnja isključenja struje",
-      "prompt_version": 4,
-      "status_odgovora": "nalaz",
-      "odgovor_na_pitanje": null,
-      "ekspertize": null,
-      "prozor": null,
-      "kontekst_sha256": "6a1f38a01f28180a64568aa0b7eef6d94af6aade0dbb8c57856e643d91744383",
-      "oslonci": [
-        {
-          "id": "puls:pm25",
-          "naslov": "PM25",
-          "tekst": "{\"mean\":28.3,\"median\":27.6,\"min\":17.2,\"max\":48.5,\"max_station\":\"Banovo brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/pm25"
-        },
-        {
-          "id": "puls:pm10",
-          "naslov": "PM10",
-          "tekst": "{\"mean\":29.8,\"median\":28.4,\"min\":17.2,\"max\":49.4,\"max_station\":\"Banovo brdo\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/pm10"
-        },
-        {
-          "id": "puls:no2",
-          "naslov": "NO2",
-          "tekst": "{\"mean\":22.8,\"median\":22.4,\"min\":10.3,\"max\":37.6,\"max_station\":\"Ada petlja\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/no2"
-        },
-        {
-          "id": "puls:o3",
-          "naslov": "O3",
-          "tekst": "{\"mean\":15.9,\"median\":16,\"min\":5.2,\"max\":28.9,\"max_station\":\"Vinča\",\"unit\":\"µg/m³\",\"sensors_count\":27,\"network\":\"reference\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/o3"
-        },
-        {
-          "id": "puls:meteo",
-          "naslov": "Vremenski uslovi",
-          "tekst": "{\"temperature\":2,\"humidity\":87.5,\"pressure\":1023.9,\"wind_speed\":1.6,\"wind_direction\":\"320.0\"}",
-          "at": "2026-12-06T16:03:04.987905Z",
-          "izvor": "state/puls.json#/current_metrics/meteo"
-        },
-        {
-          "id": "izvor:S04:pm10",
-          "naslov": "PM10 105.28 µg/m³ — 98318",
-          "tekst": "{\"naslov\":\"PM10 105.28 µg/m³ — 98318\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-06T16:00:57Z\",\"primljeno\":\"2026-12-06T16:02:26.267493Z\",\"napomena\":null}",
-          "at": "2026-12-06T16:00:57Z",
-          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-        },
-        {
-          "id": "izvor:S10:free_spaces",
-          "naslov": "Slobodnih parking mesta 191 — Garaža \"Baba Višnjina\"",
-          "tekst": "{\"naslov\":\"Slobodnih parking mesta 191 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-12-06T16:02:27.167657Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
-          "at": null,
-          "izvor": "Parking servis - displayed free spaces per lot"
-        },
-        {
-          "id": "izvor:S01:humidity",
-          "naslov": "Vlažnost 100 % — Beograd",
-          "tekst": "{\"naslov\":\"Vlažnost 100 % — Beograd\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-06T15:50:00Z\",\"primljeno\":\"2026-12-06T16:02:40.107032Z\",\"napomena\":null}",
-          "at": "2026-12-06T15:50:00Z",
-          "izvor": "RHMZ automatic stations - Belgrade (Beograd, Košutnjak)"
-        },
-        {
-          "id": "izvor:385d70b3bd1ae78d",
-          "naslov": "Планирано искључење струје 2026-12-07 · Нови Београд · 09:30 - 17:00 · ДУШАНА ВУКАСОВИЋА: 16-36А,5Б-19,35Б-35Б, СУРЧИНСКА: 1А-7Б, СУРЧИНСКИ ПУТ: 3-3, ВИНОГРАДСКА: 2,36-44А,48-98,102-116А,126-130,9г,31",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Нови Београд · 09:30 - 17:00 · ДУШАНА ВУКАСОВИЋА: 16-36А,5Б-19,35Б-35Б, СУРЧИНСКА: 1А-7Б, СУРЧИНСКИ ПУТ: 3-3, ВИНОГРАДСКА:…",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:6f9389178097114f",
-          "naslov": "Планирано искључење струје 2026-12-07 · Вождовац · 08:30 - 14:00 · Насеље БЕЛИ ПОТОК: БУЛЕВАР ПАТРИЈАРХА ГЕРМАНА: 22,98,13А-17,69,73-77, ЗМАЈА ОД АВАЛЕ: 13А, Насеље СЕЛО РАКОВИЦА: ЖАРКА САВИЋА: 3-3Б",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Вождовац · 08:30 - 14:00 · Насеље БЕЛИ ПОТОК: БУЛЕВАР ПАТРИЈАРХА ГЕРМАНА: 22,98,13А-17,69,73-77, ЗМАЈА ОД АВАЛЕ: 13А, Насеље СЕЛО РАКОВИЦА: ЖАРКА САВИЋА:…",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:8e0af52c6de16ed8",
-          "naslov": "Планирано искључење струје 2026-12-07 · Обреновац · 08:30 - 12:00 · Насеље Бровић: 12.ОКТОБРА: 16,36,60,7,13,21,27-27А,31,39А,51-51А,59-61,65-67А, БРОВИЋ СЕЛО: 10,156,163,187,191, ДОЊИ КРАЈ: 14, ДРАГО",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Обреновац · 08:30 - 12:00 · Насеље Бровић: 12.ОКТОБРА: 16,36,60,7,13,21,27-27А,31,39А,51-51А,59-61,65-67А, БРОВИЋ СЕЛО: 10,156,163,187,191, ДОЊИ КРАЈ: 14,…",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:9db8b8eba291bd35",
-          "naslov": "Планирано искључење струје 2026-12-07 · Палилула · 09:00 - 11:00 · СЛАНАЧКИ ПУТ: 30В,35В,51-57, ВИШЊИЧКИ ВЕНАЦ: 1Ф-1Т, Насеље ВИШ.БАЊА: РОМЕНА РОЛАНА: 1А",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Палилула · 09:00 - 11:00 · СЛАНАЧКИ ПУТ: 30В,35В,51-57, ВИШЊИЧКИ ВЕНАЦ: 1Ф-1Т, Насеље ВИШ.БАЊА: РОМЕНА РОЛАНА: 1А\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomen…",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:b5a7c1faf349d260",
-          "naslov": "Планирано искључење струје 2026-12-07 · Земун · 08:30 - 10:30 · РАДЕ КОНЧАРА: 18-34А,46-50,62-64,19-35,49-49,61, ЗАГОРСКА: 9-13В",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Земун · 08:30 - 10:30 · РАДЕ КОНЧАРА: 18-34А,46-50,62-64,19-35,49-49,61, ЗАГОРСКА: 9-13В\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:eb75b8433c3f46bc",
-          "naslov": "Планирано искључење струје 2026-12-07 · Врачар · 08:00 - 13:00 · РЕСАВСКА: 26-26",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Врачар · 08:00 - 13:00 · РЕСАВСКА: 26-26\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:f7611d753a519480",
-          "naslov": "Планирано искључење струје 2026-12-07 · Нови Београд · 10:00 - 12:00 · ЈУРИЈА ГАГАРИНА: 191-193,199-201",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-07 · Нови Београд · 10:00 - 12:00 · ЈУРИЈА ГАГАРИНА: 191-193,199-201\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-07\",\"primljeno\":null,\"napomena\":null}",
-          "at": "2026-12-07",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "izvor:120934a80d9f340e",
-          "naslov": "Планирано искључење струје 2026-12-08 · Вождовац · 08:30 - 14:00 · Насеље ЈАЈИНЦИ: ВУКОСАВЕ ОЉАЧА: 24О-34,38,44А,27-33Г,65",
-          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-08 · Вождовац · 08:30 - 14:00 · Насеље ЈАЈИНЦИ: ВУКОСАВЕ ОЉАЧА: 24О-34,38,44А,27-33Г,65\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-08\",\"primljeno\":null,\"napomena\":null}",
-          "at": "2026-12-08",
-          "izvor": "news-sorter"
-        },
-        {
-          "id": "istorija:vazduh-2024",
-          "naslov": "Godina 2024 po stanicama (SEPA verifikovano)",
-          "tekst": "{\"godina\":2024,\"granica_pm10_dnevno\":50,\"stanice\":[{\"stanica\":\"mostar\",\"zagadjivac\":\"pm10\",\"prosek\":32.3,\"dana_preko_granice\":69},{\"stanica\":\"mostar\",\"zagadjivac\":\"pm25\",\"prosek\":21,\"dana_preko_granice\":null},{\"stanica\":\"novi-beograd\",\"zagadjivac\":\"pm10\",\"prosek\":32.1,\"dana_preko…",
-          "at": "2024-12-31",
-          "izvor": "state/kontekst-vazduh-dnevno.json#/annual"
-        }
-      ],
-      "level": null,
-      "za_gradjanina": {
-        "akcija": "Ako ste u Resavskoj 26, proverite da li najava za 2026-12-07 i dalje važi i napunite telefon pre 08:00. Na Jurija Gagarina 191-193 i 199-201 isto uradite pre 10:00. Ako idete kolima do garaže „Baba Višnjina”, ne računajte na prikazanih 191 mesto kao trenutno stanje.",
-        "vazi_do": null,
-        "lokacija": "САВСКА, ЈУРИЈА ГАГАРИНА, РЕСАВСКА",
-        "dokaz": "puls:pm25 · puls:pm10 · puls:no2 · puls:o3 · puls:meteo · izvor:S01:humidity · izvor:S04:pm10 · istorija:vazduh-2024 · izvor:S10:free_spaces · izvor:eb75b8433c3f46bc · izvor:f7611d753a519480 · izvor:385d70b3bd1ae78d · izvor:6f9389178097114f · izvor:8e0af52c6de16ed8 · izvor:b5a7c1faf349d260 · izvor:9db8b8eba291bd35 · izvor:120934a80d9f340e"
-      },
-      "validacija": {
-        "state": "rejected",
-        "razlog": [
-          {
-            "pravilo": "brojevi_iz_dokaza",
-            "stanje": "rejected",
-            "razlog": "brojevi izvan citiranih zapisa: 193, 199"
-          }
-        ],
-        "at": "2026-12-06T16:12:35.392Z"
-      }
-    },
-    {
-      "model": "cli-auto",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206160924-0",
-      "at": "2026-12-06T16:09:24.316628Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "state": "rejected",
-      "rejection_reason": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "text_sr": "Mali model je ocenio iznenađenje veza: F12 3/5, F5 2/5, F9 2/5, F7 1/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "cli-auto",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206160924-1",
-      "at": "2026-12-06T16:09:24.316628Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "state": "rejected",
-      "rejection_reason": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "text_sr": "Mali model je ocenio iznenađenje veza: F12 3/5, F5 2/5, F9 2/5, F7 1/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "cli-auto",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206160924-2",
-      "at": "2026-12-06T16:09:24.316628Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "state": "rejected",
-      "rejection_reason": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "text_sr": "Mali model je ocenio iznenađenje veza: F12 3/5, F5 2/5, F9 2/5, F7 1/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "cli-auto",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206160924-3",
-      "at": "2026-12-06T16:09:24.316628Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "state": "rejected",
-      "rejection_reason": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "text_sr": "Mali model je ocenio iznenađenje veza: F12 3/5, F5 2/5, F9 2/5, F7 1/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "cli-auto",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206160924-4",
-      "at": "2026-12-06T16:09:24.316628Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "state": "rejected",
-      "rejection_reason": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "text_sr": "Mali model je ocenio iznenađenje veza: F12 3/5, F5 2/5, F9 2/5, F7 1/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "cli-auto",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206160924-5",
-      "at": "2026-12-06T16:09:24.316628Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "state": "rejected",
-      "rejection_reason": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "text_sr": "Mali model je ocenio iznenađenje veza: F12 3/5, F5 2/5, F9 2/5, F7 1/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "cli-auto",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206160924-6",
-      "at": "2026-12-06T16:09:24.316628Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "state": "rejected",
-      "rejection_reason": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "text_sr": "Mali model je ocenio iznenađenje veza: F12 3/5, F5 2/5, F9 2/5, F7 1/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F12 3/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206155724-0",
-      "at": "2026-12-06T15:57:24.489101Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "number 66 belongs to PM10, not PM2.5"
-      ],
-      "text_sr": "Odbijena formulacija (EN): In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "text_en": "In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F4",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206155724-1",
-      "at": "2026-12-06T15:57:24.489101Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "number 66 belongs to PM10, not PM2.5"
-      ],
-      "text_sr": "Odbijena formulacija (EN): In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "text_en": "In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F4",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206155724-2",
-      "at": "2026-12-06T15:57:24.489101Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "number 66 belongs to PM10, not PM2.5"
-      ],
-      "text_sr": "Odbijena formulacija (EN): In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "text_en": "In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F4",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206155724-3",
-      "at": "2026-12-06T15:57:24.489101Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "number 66 belongs to PM10, not PM2.5"
-      ],
-      "text_sr": "Odbijena formulacija (EN): In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "text_en": "In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F4",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206155724-4",
-      "at": "2026-12-06T15:57:24.489101Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "number 66 belongs to PM10, not PM2.5"
-      ],
-      "text_sr": "Odbijena formulacija (EN): In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "text_en": "In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F4",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206155724-5",
-      "at": "2026-12-06T15:57:24.489101Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "number 66 belongs to PM10, not PM2.5"
-      ],
-      "text_sr": "Odbijena formulacija (EN): In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "text_en": "In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F4",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261206155724-6",
-      "at": "2026-12-06T15:57:24.489101Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "number 66 belongs to PM10, not PM2.5"
-      ],
-      "text_sr": "Odbijena formulacija (EN): In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "text_en": "In the SEPA hour ending 16:00 the PM10 maximum is at Banovo brdo, 49 µg/m³, and the minimum at Beograd na vodi, 17 [F4]; PM2.5 shows the same pair, 48 and 17 [F8]. The facts do not say where the earlier PM10 and PM2.5 maxima of 66 and 65 were [F5][F9], so the fall is a change in the network maximum, not a trajectory at Banovo brdo. The NO2 maximum went from 35 to 38 at Ada petlja [F7][F6], a different place from the particle maxima, and with 0 days of record nothing here can be called usual [F49].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F4",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "povrsinsko"
     }
   ]
 }
