@@ -1,6 +1,6 @@
 {
   "schema": "beops-v2-istaknuto/v1",
-  "generated_at": "2026-12-08T07:00:50.871Z",
+  "generated_at": "2026-12-08T07:11:32.939Z",
   "as_of": "2026-12-08T06:52:24.202Z",
   "formula": {
     "oblik": "0.15·gate + 0.25·svezina + 0.25·magnituda + 0.20·korak + 0.15·masa (nedostajuće komponente se izbacuju, težine se normališu)",
@@ -40,7 +40,7 @@
     "vreme": {
       "trakе": "sada ≤30 min / skoro ≤3 h / danas ≤12 h / starije / bez vremena",
       "brojaci": {
-        "sada": 155,
+        "sada": 158,
         "skoro": 276,
         "danas": 168,
         "starije": 800,
@@ -64,12 +64,12 @@
         "n": 76,
         "najjaca": {
           "id": "S04:humidity",
-          "score": 0.7021
+          "score": 0.702
         }
       },
       "ostalo": {
         "ime": "Ostalo",
-        "n": 746,
+        "n": 749,
         "najjaca": {
           "id": "S04:pressure_at_sealevel",
           "score": 0.6129
@@ -85,7 +85,7 @@
       },
       "mobilnost": {
         "ime": "Mobilnost i parking",
-        "n": 70,
+        "n": 72,
         "najjaca": {
           "id": "S10:free_spaces",
           "score": 0.7925
@@ -280,27 +280,28 @@
       "izvor": "Parking servis - displayed free spaces per lot"
     },
     {
-      "vrsta": "merenje",
-      "id": "S10:free_spaces",
-      "naslov": "Slobodnih parking mesta 70 — Parkiralište \"Slavija\"",
-      "rx": "2026-12-08T06:42:24.667218Z",
+      "vrsta": "vest",
+      "id": "0d792c8b7c22aeb0",
+      "naslov": "Normalizovan trolejbuski saobraćaj u Makenzijevoj ulici, otklonjen kvar na mreži",
+      "t": "2026-12-08T06:40:00Z",
       "as_of": "2026-12-08T06:52:24.202Z",
-      "state": "untimed",
-      "score": 0.7565,
+      "state": "estimated",
+      "score": 0.7754,
       "komponente": {
-        "gate": 0.7,
-        "svezina": 0.35,
-        "magnituda": 1,
-        "korak": 1,
-        "masa": 0.76
+        "gate": 0.5,
+        "svezina": 0.966,
+        "magnituda": null,
+        "korak": 0.95,
+        "masa": 0.5
       },
-      "zasto": "gate 0.7 (untimed) · svezina 0.35 (Δ null min, τ=120 min) · magnituda 1.00 (70 slobodnih mesta) · korak 1 · masa 0.76 (hex 10826 stanovnika)",
-      "traka_vreme": "bez_vremena",
-      "traka_prostor": "centar",
+      "zasto": "gate 0.5 (estimated, čas nepotvrđen) · svezina 0.97 (pre 12 min, τ=360 min) · korak 0.95 (iskljucenja) · masa 0.5",
+      "traka_vreme": "sada",
+      "traka_prostor": "grad",
       "tema": "mobilnost",
-      "tema_ime": "Mobilnost i parking",
-      "link": "mesto:S10",
-      "izvor": "Parking servis - displayed free spaces per lot"
+      "tema_ime": "Isključenja",
+      "link": "vest:S68",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
     },
     {
       "vrsta": "misao",
@@ -368,7 +369,7 @@
       "rx": "2026-12-08T06:47:25.505814Z",
       "as_of": "2026-12-08T06:52:24.202Z",
       "state": "observed",
-      "score": 0.7021,
+      "score": 0.702,
       "komponente": {
         "gate": 1,
         "svezina": 0.955,
@@ -392,11 +393,11 @@
       "rx": "2026-12-08T06:47:25.505814Z",
       "as_of": "2026-12-08T06:52:24.202Z",
       "state": "observed",
-      "score": 0.6898,
+      "score": 0.6897,
       "komponente": {
         "gate": 1,
         "svezina": 0.949,
-        "magnituda": 0.588,
+        "magnituda": 0.587,
         "korak": 0.4,
         "masa": 0.504
       },
@@ -507,6 +508,30 @@
   ],
   "korak_za_gradjanina": [
     {
+      "vrsta": "vest",
+      "id": "0d792c8b7c22aeb0",
+      "naslov": "Normalizovan trolejbuski saobraćaj u Makenzijevoj ulici, otklonjen kvar na mreži",
+      "t": "2026-12-08T06:40:00Z",
+      "as_of": "2026-12-08T06:52:24.202Z",
+      "state": "estimated",
+      "score": 0.7754,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.966,
+        "magnituda": null,
+        "korak": 0.95,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (estimated, čas nepotvrđen) · svezina 0.97 (pre 12 min, τ=360 min) · korak 0.95 (iskljucenja) · masa 0.5",
+      "traka_vreme": "sada",
+      "traka_prostor": "grad",
+      "tema": "mobilnost",
+      "tema_ime": "Isključenja",
+      "link": "vest:S68",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
+    {
       "vrsta": "merenje",
       "id": "S04:pm10",
       "naslov": "PM10 57.6 µg/m³ — 84963",
@@ -601,33 +626,57 @@
       "tema_ime": "Vazduh",
       "link": "mesto:S04",
       "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-    },
-    {
-      "vrsta": "merenje",
-      "id": "S04:pm10",
-      "naslov": "PM10 60.1 µg/m³ — 90579",
-      "t": "2026-12-08T06:46:54Z",
-      "rx": "2026-12-08T06:47:25.505814Z",
-      "as_of": "2026-12-08T06:52:24.202Z",
-      "state": "observed",
-      "score": 0.7049,
-      "komponente": {
-        "gate": 1,
-        "svezina": 0.955,
-        "magnituda": 0.384,
-        "korak": 0.9,
-        "masa": 0.268
-      },
-      "zasto": "gate 1 (observed) · svezina 0.96 (Δ 6 min, τ=120 min) · magnituda 0.38 (60.1 protiv sat-opsega 13.7–122.2 u 6h) · korak 0.9 · masa 0.27 (hex 3810 stanovnika)",
-      "traka_vreme": "sada",
-      "traka_prostor": "centar",
-      "tema": "vazduh",
-      "tema_ime": "Vazduh",
-      "link": "mesto:S04",
-      "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
     }
   ],
   "najave": [
+    {
+      "vrsta": "vest",
+      "id": "73fafbc0da5b62c6",
+      "naslov": "Kolaps u centru Beograda od ranog jutra! Stali trolejbusi u Mekenzijevoj, haos i kod Bulevara: Stvaraju se gužve",
+      "t": "2026-12-08T06:56:26Z",
+      "as_of": "2026-12-08T06:52:24.202Z",
+      "state": "najava",
+      "score": 0.7563,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.989,
+        "magnituda": null,
+        "korak": 0.85,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.99 (za 4 min, τ=360 min) · korak 0.85 (javni_prevoz) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "mobilnost",
+      "tema_ime": "Javni prevoz",
+      "link": "vest:S207",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
+    {
+      "vrsta": "vest",
+      "id": "38f09a2f87ceb0be",
+      "naslov": "Posne mekike – jednostavan recept za savršen doručak tokom posta",
+      "t": "2026-12-08T06:55:05Z",
+      "as_of": "2026-12-08T06:52:24.202Z",
+      "state": "najava",
+      "score": 0.5975,
+      "komponente": {
+        "gate": 0.5,
+        "svezina": 0.993,
+        "magnituda": null,
+        "korak": 0.25,
+        "masa": 0.5
+      },
+      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.99 (za 3 min, τ=360 min) · korak 0.25 (ostalo) · masa 0.5",
+      "traka_vreme": "najava",
+      "traka_prostor": "grad",
+      "tema": "ostalo",
+      "tema_ime": "Ostalo",
+      "link": "vest:S69",
+      "izvor": "news-sorter",
+      "vreme_tekst": null
+    },
     {
       "vrsta": "vest",
       "id": "3637dac9f107966c",
@@ -771,36 +820,12 @@
       "link": "vest:S54",
       "izvor": "news-sorter",
       "vreme_tekst": null
-    },
-    {
-      "vrsta": "vest",
-      "id": "e25e7a6ee6986b73",
-      "naslov": "Планирано искључење струје 2026-12-09 · Лазаревац · 09:00 - 15:00 · Љиг: насеље Белановица засеок Дрењина, Качер-коп, водовод.",
-      "t": "2026-12-09",
-      "as_of": "2026-12-08T06:52:24.202Z",
-      "state": "najava",
-      "score": 0.4725,
-      "komponente": {
-        "gate": 0.5,
-        "svezina": 0.058,
-        "magnituda": null,
-        "korak": 0.95,
-        "masa": 0.5
-      },
-      "zasto": "gate 0.5 (najava, plan, čas nepotvrđen) · svezina 0.06 (za 1028 min, τ=360 min) · korak 0.95 (iskljucenja) · masa 0.5",
-      "traka_vreme": "najava",
-      "traka_prostor": "grad",
-      "tema": "mobilnost",
-      "tema_ime": "Isključenja",
-      "link": "vest:S54",
-      "izvor": "news-sorter",
-      "vreme_tekst": null
     }
   ],
   "prognoza": [],
   "odbijene_misli": [],
-  "dedup_najave_uklonjeno": 10,
+  "dedup_najave_uklonjeno": 17,
   "vesti_van_grada_po_sadrzaju": 0,
   "najave_prepravljene_po_naslovu": 0,
-  "ukupno": 1433
+  "ukupno": 1438
 }
