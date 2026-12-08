@@ -1,6 +1,6 @@
 {
  "schema": "beops-komentar/v1",
- "generated_at": "2026-12-08T18:09:41Z",
+ "generated_at": "2026-12-08T20:11:16Z",
  "ai_generated": true,
  "ai_disclosure": {
   "regulation": "EU 2024/1689",
@@ -324,7 +324,15 @@
    "naslov": "Beograd u magli i zatišju: jutarnji NO2 skočio na 37 µg/m³ dok obodne stanice predvode čestice, a upozorenje na sneg stoji naspram prognoze bez padavina"
   }
  ],
- "odbijeno_24h": [],
+ "odbijeno_24h": [
+  {
+   "at": "2026-12-08T20:11:16Z",
+   "model": "opus",
+   "razlozi": [
+    "veze[3]: uzrok tvrđen kao činjenica („Na Obrenovcu Centar PM10 je skočio na 96 u 13 h, uz gradski medijan 43, istog da…“)"
+   ]
+  }
+ ],
  "projekcije": {
   "otvorene": [
    {
@@ -461,6 +469,15 @@
    }
   ],
   "presudjene": [
+   {
+    "made_at": "2026-12-08T07:04:28Z",
+    "model": "opus",
+    "tekst": "Temperatura na aerodromu ostaće na 0 °C ili niže u svim satima do 19 h po beogradskom vremenu, pa poledica ostaje verovatna i pre najavljene ledene kiše.",
+    "rok_utc": "2026-12-08T18:00:00Z",
+    "verovatnoca": 0.7,
+    "presuda": "netačno",
+    "izmereno": "najviše 2.0"
+   },
    {
     "made_at": "2026-12-07T11:05:59Z",
     "model": "opus",
@@ -631,23 +648,14 @@
     "verovatnoca": 0.6,
     "presuda": "tačno",
     "izmereno": "najviše 40.2"
-   },
-   {
-    "made_at": "2026-12-07T07:05:50Z",
-    "model": "opus",
-    "tekst": "Gradski medijan PM2.5 dostići će 31 µg/m³ bar u jednom satu do ponedeljka u 22 h po beogradskom vremenu, uz večernje grejanje u zatišju.",
-    "rok_utc": "2026-12-07T21:00:00Z",
-    "verovatnoca": 0.55,
-    "presuda": "tačno",
-    "izmereno": "najviše 48.4"
    }
   ],
   "skor": {
-   "n": 709,
+   "n": 710,
    "tacno": 525,
-   "brier": 0.193,
-   "bazna_stopa": 0.74,
-   "brier_klima": 0.192,
+   "brier": 0.194,
+   "bazna_stopa": 0.739,
+   "brier_klima": 0.193,
    "bss_klima": -0.005,
    "kalibracija": [
     {
@@ -667,9 +675,9 @@
     {
      "od": 0.65,
      "do": 0.75,
-     "n": 168,
+     "n": 169,
      "prosek_najavljeno": 0.682,
-     "udeo_tacno": 0.804
+     "udeo_tacno": 0.799
     },
     {
      "od": 0.75,
@@ -762,10 +770,10 @@
     {
      "metrika": "temperatura",
      "pravilo": "ostati_ispod",
-     "n": 36,
-     "prosek_najavljeno": 0.816,
-     "udeo_tacno": 1.0,
-     "brier": 0.041
+     "n": 37,
+     "prosek_najavljeno": 0.812,
+     "udeo_tacno": 0.973,
+     "brier": 0.053
     },
     {
      "metrika": "vetar_kt",
@@ -785,11 +793,11 @@
     }
    ],
    "po_modelu": {
-    "claude-opus-5-5-high": 27,
+    "opus": 673,
+    "gemini-4-carbon-high": 5,
     "gemini-3.8-flash-low": 3,
     "gemini-4-argon-medium": 2,
-    "opus": 672,
-    "gemini-4-carbon-high": 5
+    "claude-opus-5-5-high": 27
    }
   }
  },
