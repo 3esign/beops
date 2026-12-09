@@ -1,6 +1,6 @@
 # Data dictionary — the permission landscape of a European capital
 
-Version 1.2. Capture dates are recorded in captures.csv; execution time is in MANIFEST.json.
+Version 1.3. Capture dates are recorded in captures.csv; execution time is in MANIFEST.json.
 
 ## sources.csv
 
@@ -13,7 +13,7 @@ Version 1.2. Capture dates are recorded in captures.csv; execution time is in MA
 | `is_polled` | whether a collector actually asks this source on a schedule |
 | `has_stored_permission_evidence` | whether the bytes served when permission was checked are held on file with a hash |
 | `host` | the hostname, so rows can be grouped by publisher |
-| `reviewer_reason` | **the reviewer's own words, unedited except for whitespace.** Where they are uncomfortable — "not independently verified", "the actual local feed was not validated" — that is deliberate: the vocabulary exists so an unverified thing cannot quietly become a verified one |
+| `reviewer_reason` | **the reviewer's own words, unedited except for whitespace.** Where they are uncomfortable — "not independently verified", "the actual local feed was not validated" — that is deliberate: the vocabulary exists so an unverified thing cannot quietly become a verified one. For a refusal it is the words of the dated review that recorded the refusal, where there is one |
 
 ## refusals.csv
 

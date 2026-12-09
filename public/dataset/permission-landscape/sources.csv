@@ -5,7 +5,7 @@ S03,weather,airport_observation,collected,yes,yes,aviationweather.gov,verify att
 S04,iot,citizen_sensor_observation,probe_ok,yes,yes,data.sensor.community,confirm licence and redistribution terms before publishing
 S05,air,provisional_station_observation,probe_ok,no,yes,www.beoeko.com,not verified
 S06,air_memory,validated_historical_series,primary_page,no,yes,data.gov.rs,check selected resource licence
-S07,weather_forecast,model_grid_forecast,probe_ok,no,yes,open-meteo.com,free API noncommercial conditions; attribution and underlying data terms apply
+S07,weather_forecast,model_grid_forecast,collected,no,yes,open-meteo.com,"CC BY 4.0, attribution 'Weather data by Open-Meteo.com' / air quality: 'Generated using Copernicus Atmosphere Monitoring Service information', CAMS ENSEMBLE doi:10.24381/a4005cee, provided by Open-Meteo.com, with the EC/ECMWF disclaimer; free API for non-commercial use only (terms read 2026-11-19, attribution rules read 2026-11-21)"
 S08,air,measurement_aggregator,primary_page,no,yes,docs.openaq.org,per-source licence metadata must be retained
 S09,water,provisional_river_observation,probe_ok,no,no,www.hidmet.gov.rs,not verified
 S10,mobility,operator_occupancy_aggregate,probe_ok,yes,yes,www.parking-servis.co.rs,public republication not verified; bounded internal research observation only
@@ -51,8 +51,8 @@ S138,heritage,heritage_register,probe_ok,no,yes,whc.unesco.org,"UNESCO publishes
 S139,water,hydrology,restricted,no,yes,www.savacommission.org,"BLOCKING: the Sava GIS Data Policy states data providers and receivers 'may not redistribute data ... to any third party without the prior agreement or consent'. BEOPS publishes its evidence, so a no-redistribution clause is incompatible with the project regardless of how open the viewing is."
 S14,mobility,official_transport_notice,probe_ok,no,yes,www.bgprevoz.rs,not verified
 S140,water,water_quality,account_required,no,yes,wq-db.icpdr.org,not established - the terms were not reachable without the account
-S141,heritage,linked_open_data,needs_decision,no,yes,query.wikidata.org,"content is CC0 1.0, but robots.txt at query.wikidata.org carries Disallow: /sparql for User-agent: * - see EDGE_CASES.md E-009"
-S142,spatial,spatial_query,needs_decision,no,yes,overpass-api.de,"ODbL, but robots.txt at overpass-api.de carries Disallow: /api/ for User-agent: * while publishing a sitemap under that same path - see EDGE_CASES.md E-009"
+S141,heritage,linked_open_data,collected,no,yes,query.wikidata.org,"content is CC0 1.0, but robots.txt at query.wikidata.org carries Disallow: /sparql for User-agent: * - see EDGE_CASES.md E-009"
+S142,spatial,spatial_query,collected,no,yes,overpass-api.de,"ODbL, but robots.txt at overpass-api.de carries Disallow: /api/ for User-agent: * while publishing a sitemap under that same path - see EDGE_CASES.md E-009"
 S143,heritage,gazetteer,opted_out,no,yes,pleiades.stoa.org,"NAMED OPT-OUT. robots.txt disallows anthropic-ai, ClaudeBot and Claude-Web by name, each with Disallow: /. The site additionally serves an Anubis proof-of-work challenge against AI scraping. Honoured in full: not through the web UI, not through the bulk download, not through an archive, not under another name."
 S144,mobility,registry,opted_out,no,yes,www.transit.land,"robots.txt has Allow: /feeds then Disallow: /feeds/. urllib.robotparser answered allowed; RFC 9309 longest-match answers disallowed, and the disallow stands. See CORRECTIONS.md C-004 - this source is why the verdict engine was rewritten. It also carries Content-Signal ai-train=no, search=yes, ai-input=yes as an express Article 4 reservation."
 S145,events,event_calendar,primary_page,no,yes,www.sajam.rs,terms page exists but was not read in this pass - MUST be captured before any collection
@@ -149,6 +149,9 @@ S227,culture,official_event_schedule,collected,no,yes,www.kcb.org.rs,"Bibliograp
 S228,culture,official_event_schedule,collected,no,yes,www.jdp.rs,"Bibliographic schedule facts only, attributed and linked; descriptions, images, cast and ticket operations are not collected for publication. No open-licence claim. Robots and HTTP opt-out evidence captured 2026-09-27 before collection."
 S229,culture,official_event_schedule_candidate,lead,no,yes,bilet.atelje212.rs,Robots and exact route HTTP access signals captured 2026-09-27; these are not an open licence or permission for ticket operations. Linked ticket terms PDF and dynamic query endpoints have not been reviewed.
 S23,sound,global_live_soundscape_network,primary_page,no,yes,locusonus.org,artistic-use attribution stated; inspect exact stream terms
+S230,weather_forecast,airport_forecast,collected,yes,yes,aviationweather.gov,"US federal government data, public domain"
+S231,satellite_thermal,satellite_thermal_day,collected,yes,yes,planetarycomputer.microsoft.com,"USGS/NASA Public Domain via Microsoft Planetary Computer (free community API, no SLA; attribution retained)"
+S232,satellite_thermal,satellite_thermal_night,collected,yes,yes,planetarycomputer.microsoft.com,"NASA LP DAAC Public Domain via Microsoft Planetary Computer (free community API, no SLA; attribution retained)"
 S24,iot,global_sensor_registry,primary_page,no,yes,api.opensensemap.org,verify API/data licence
 S25,precipitation,satellite_precipitation_estimate,primary_page,no,yes,gpm.nasa.gov,NASA policy and product attribution to retain
 S26,thermal,satellite_hotspot_detection,primary_page,no,yes,firms.modaps.eosdis.nasa.gov,check product terms and attribution
@@ -156,7 +159,7 @@ S27,land_change,multispectral_earth_observation,primary_page,no,yes,dataspace.co
 S28,economy,merchant_price_report,probe_ok,no,yes,data.gov.rs,catalogue lists Serbian Open Data Licence; retain attribution and validate exact output
 S29,economy_memory,official_aggregate_statistics,primary_page,no,yes,opendata.stat.gov.rs,portal permits reuse with source/date/modification attribution
 S30,economy_memory,legal_register_snapshot,primary_page,no,yes,data.gov.rs,catalogue states Serbian Open Data Licence
-S31,planning,planning_process_document,primary_page,no,yes,www.beograd.rs,document-specific review
+S31,planning,planning_process_document,collected,yes,yes,www.beograd.rs,NOT A COPYRIGHT WORK - Copyright Act Art. 6(2) official notices + explicit reuse permission in beograd.rs/lat/uslovi-koriscenja with link attribution (D-008)
 S32,memory,historical_catalogue,lead,no,yes,www.arhiv-beograda.org,item-specific; public catalogue does not licence scans
 S33,spatial_backbone,community_map_snapshot,lead,no,yes,download.geofabrik.de,verify ODbL obligations and attribution for selected external service output
 S34,iot,citizen_sensor_observation,probe_ok,no,no,api.opensensemap.org,ODbL/owner data terms to verify
@@ -199,15 +202,15 @@ S70,media,news_feed,probe_ok,no,yes,www.kurir.rs,no statement
 S71,media,news_feed,probe_ok,no,yes,www.telegraf.rs,no statement
 S72,media,news_feed,probe_ok,no,yes,informer.rs,no statement
 S73,media,news_feed,probe_ok,no,yes,n1info.rs,no statement
-S74,media,news_feed,probe_ok,yes,yes,www.gradnja.rs,no statement
+S74,media,news_feed,opted_out,no,yes,www.gradnja.rs,"Publisher added 'Disallow: /feed/' to robots.txt (captured 20261108T124523Z, absent at 20261101T223348Z). Collector S74 disabled the same day; status opted_out. Headlines already stored stay (collected under the earlier permission); nothing new is fetched."
 S75,media,news_feed,probe_ok,yes,yes,studiob.rs,no statement
 S76,media,news_feed,probe_ok,yes,yes,beta.rs,teaser slice of a paid wire
 S77,media,news_feed,probe_ok,no,yes,www.krik.rs,no statement
 S78,media,news_feed,probe_ok,yes,yes,www.danubeogradu.rs,no statement
 S79,documentary,municipal_feed,probe_ok,no,yes,vracar.rs,no statement
 S80,documentary,open_data_portal,probe_ok,no,yes,data.gov.rs,portal terms
-S81,documentary,official_gazette,primary_page,no,yes,www.sllistbeograd.rs,NOT A COPYRIGHT WORK - Copyright Act Art. 6(2) excludes official materials of bodies exercising public function
-S82,documentary,forecast_notice,lead,no,yes,urbel.com,public notices
+S81,documentary,official_gazette,collected,yes,yes,www.sllistbeograd.rs,NOT A COPYRIGHT WORK - Copyright Act Art. 6(2) excludes official materials of bodies exercising public function
+S82,documentary,forecast_notice,collected,yes,yes,www.urbel.com,NOT A COPYRIGHT WORK - Copyright Act Art. 6(2) official public consultation notices of JUP Urbanisticki zavod Beograda (D-008)
 S83,weather,nwp_model,probe_ok,no,yes,data.ecmwf.int,CC-BY-4.0 under ECMWF Terms of Use
 S84,seismic,seismic,probe_ok,no,yes,www.seismicportal.eu,EMSC terms; text not retrieved verbatim
 S85,weather,solar_meteo,probe_ok,no,yes,power.larc.nasa.gov,public-domain style

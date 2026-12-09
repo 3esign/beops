@@ -1,7 +1,7 @@
 # The permission landscape of a European capital
 
-**226 public data sources reviewed for a city observatory, with the reasons.**
-Version 1.2 · licence **CC BY 4.0**. Capture dates are recorded in captures.csv; execution time is in MANIFEST.json.
+**229 public data sources reviewed for a city observatory, with the reasons.**
+Version 1.3 · licence **CC BY 4.0**. Capture dates are recorded in captures.csv; execution time is in MANIFEST.json.
 
 A city-scale evidence instrument can be built for nothing. What cannot be bought is permission. This
 dataset is the measurement of that: every source considered for the Belgrade Evidence Observatory,
@@ -9,13 +9,13 @@ what was decided about it, why, and whether the bytes that justified the decisio
 
 | | |
 |---|---|
-| sources reviewed | 226 |
-| named refusals honoured | 14 |
-| unresolved and therefore not collected | 3 |
-| actually polled | 34 |
-| permission captures on file | 566 |
+| sources reviewed | 229 |
+| refusals listed in refusals.csv | 17 (15 opted out, 1 blocked, 1 restricted) |
+| unresolved and therefore not collected | 1 |
+| actually polled | 39 |
+| permission captures on file | 1685 |
 
-Status breakdown: probe_ok 118, primary_page 27, lead 27, collected 19, opted_out 14, no_coverage 10, needs_decision 3, dead 2, account_required 2, token_required 1, restricted 1, blocked 1, probe_tls_failed 1
+Status breakdown: probe_ok 116, collected 28, lead 26, primary_page 25, opted_out 15, no_coverage 10, dead 2, account_required 2, token_required 1, restricted 1, needs_decision 1, blocked 1, probe_tls_failed 1
 
 ## Files
 
@@ -25,7 +25,7 @@ importantly, what it is not. `CHANGES.md` says what each version is not, relativ
 
 ## How to cite
 
-> Golubović Matić, D., & Poturak, S. (2026). The permission landscape of a European capital: 215 public data sources reviewed for a city observatory (v1.2) [Data set]. Belgrade Evidence Observatory for Public Signals (BEOPS).
+> Poturak, S., & Golubović Matić, D. (2026). The permission landscape of a European capital: 229 public data sources reviewed for a city observatory (v1.3) [Data set]. Belgrade Evidence Observatory for Public Signals (BEOPS). https://doi.org/10.5281/zenodo.25017588
 
 ## What this is honest about
 

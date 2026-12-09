@@ -1,5 +1,7 @@
 # BEOPS
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25017588.svg)](https://doi.org/10.5281/zenodo.25017588)
+
 Belgrade evidence observatory — a scientific work, not a product and not a service. A new implementation in the Living City Brain / Urban Intelligence collection.
 
 Status: active research instrument, 2026-09-11. The previous application is archival material, not the runtime. The current runtime is the scheduled observatory in `tools/`: collectors, local model organs, guard, watchman, baseline builder and the publisher. A filtered public mirror is published at https://github.com/3esign/beops and the public site is served from GitHub Pages. The public site is the main interface and health surface; after publish, `npm run test:site` checks that the live GitHub Pages HTML matches the public export and that the embedded pages answer. Operational entry point: [research/OPERATIONAL_ORDER_2026-09-11.md](research/OPERATIONAL_ORDER_2026-09-11.md).
@@ -11,9 +13,19 @@ Scope: Beograd only. Urban Intelligence / Living City Brain is the collection, n
 The [impulse map and resource account](https://3esign.github.io/beops/impulsi.html) are rebuilt with each public edition. Trailing day/week/month views separate Belgrade headlines, broader Serbia, foreign and unknown locations. Circles show approximate headline place scope with source evidence, not confirmed events or statistical confidence. The wider filters disclose the reach of collected news; they do not extend the Belgrade instrument network. The account shows observed process time, requests, response bytes and provider-reported tokens, with missing coverage. Historical token receipts overlap the cycle ledger and are not added to it. Electricity and money remain unknown without measured energy and billing data.
 
 
+## Cite · Citiranje
+
+The permission dataset, every public source considered for BEOPS with the decision and the stored evidence behind it, is published on Zenodo with a DOI:
+
+> Poturak, S., & Golubović Matić, D. (2026). *The permission landscape of a European capital: 229 public data sources reviewed for a city observatory* (v1.3) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25017588
+
+The files are in [`public/dataset/permission-landscape/`](public/dataset/permission-landscape/) and are byte-identical to the Zenodo record (edition `6710e071…` under `releases/`). The concept DOI [10.5281/zenodo.25017587](https://doi.org/10.5281/zenodo.25017587) always resolves to the latest version. Repository-level citation metadata: [`CITATION.cff`](CITATION.cff).
+
+**SR.** Skup dozvola objavljen je na Zenodo-u sa DOI-jem iznad; fajlovi u `public/dataset/permission-landscape/` su bajt-identični zapisu.
+
 ## Authors · Autori
 
-prof. dr Darinka Golubović Matić · doc. dr Semir Poturak — authors of a scientific paper prepared for the conference “Creating sustainable commUNiTy” at University Union – Nikola Tesla, Belgrade. They teach at that university; this work is theirs, runs on their own equipment, is non-commercial, and does not speak for the institution or bind it. With **Svemir** (the authors' local AI infrastructure) as a verified contributor at the authors' request — contributor, not author; project-local AI work is recorded in `LOG.md`, `KNOWLEDGE.md` and git history. Licence: [MIT for code, CC BY 4.0 for documents](LICENSE.md). Public mirror: https://github.com/3esign/beops (export of the local repository without the captured evidence; see `tools/publish_github.ps1`).
+doc. dr Semir Poturak · prof. dr Darinka Golubović Matić — authors of a scientific paper prepared for the conference “Creating sustainable commUNiTy” at University Union – Nikola Tesla, Belgrade. They teach at that university; this work is theirs, runs on their own equipment, is non-commercial, and does not speak for the institution or bind it. With **Svemir** (the authors' local AI infrastructure) as a verified contributor at the authors' request — contributor, not author; project-local AI work is recorded in `LOG.md`, `KNOWLEDGE.md` and git history. Licence: [MIT for code, CC BY 4.0 for documents](LICENSE.md). Public mirror: https://github.com/3esign/beops (export of the local repository without the captured evidence; see `tools/publish_github.ps1`).
 
 ## How it works · Kako radi
 
