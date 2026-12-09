@@ -81,7 +81,7 @@ function renderO(root) {
   /* B6: metodološki list crta lenji modul (naslov+brojevi su u modulu) */
   if (STATE.meto) renderMeto(body);
   body.appendChild(el('h2', null, T().autorstvo));
-  body.appendChild(el('p', null, 'prof. dr Darinka Golubović Matić · doc. dr Semir Poturak'));
+  body.appendChild(el('p', null, 'doc. dr Semir Poturak · prof. dr Darinka Golubović Matić'));
   if (STATE.puls) {
     body.appendChild(el('p', 'sub', T().verzija + ': ' + absTime(STATE.puls.generated_at)));
   }
