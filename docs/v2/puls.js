@@ -25,7 +25,7 @@
       sledeci: 'sledeći paket oko', tisina: 'Između paketa nema novih prijema — ekran ne glumi tok.',
       misli: 'Misli glasova', odbijena: 'odbijena', prihvacena: 'prihvaćena', eu: 'EU 2030: dani iznad dnevnog praga PM2.5 (granica 18 godišnje)',
       vrata: 'Zatvorena vrata (dozvola nije data ili nije poznata)', disanje: 'Disanje po vremenu merenja, poslednjih 60 min',
-      granice: 'Šta ovaj prikaz ne zna', nzNaslov: 'Šta BEOPS ne zna', nzProg: 'Prognoza vazduha: kapija je zatvorena', nzProgOtv: 'Prognoza vazduha: kapija otvorena', nzKol: 'dana merenja (potrebno)', nzZadr: 'zadržano', nzStan: 'Opštine bez stanice (nepoznato, ne čisto)', nzVan: 'Van Beograda', nzGran: 'Opštine sa graničnom stanicom (opština je procena)', nzBr: 'Brojač EU 2030', nzBrTxt: 'dana sa podacima od', nzBrPre: 'dana godine pre prvog podatka', nzNepoz: 'nepoznato: izvor nije dostupan', op: 'Rizik po opštini: EU 2030 prag (PM2.5 / PM10 dana od 18)', opNote: 'Nivo opštine je njena najgora stanica. Brojke su donja granica godine; toplota je zaseban podatak, ne ulazi u nivo.', opBez: 'bez stanice (nepoznato, ne čisto)', od0: 'od', dana: 'dana', preostalo: 'preostalo', min: 'min', kraj: 'Kraj prozora', izvan: 'tokova izvan kadra', nemaMreze: 'Nema mreže — prikaz iz keša, ne uživo.' },
+      projektor: 'Projektor (P)', granice: 'Šta ovaj prikaz ne zna', nzNaslov: 'Šta BEOPS ne zna', nzProg: 'Prognoza vazduha: kapija je zatvorena', nzProgOtv: 'Prognoza vazduha: kapija otvorena', nzKol: 'dana merenja (potrebno)', nzZadr: 'zadržano', nzStan: 'Opštine bez stanice (nepoznato, ne čisto)', nzVan: 'Van Beograda', nzGran: 'Opštine sa graničnom stanicom (opština je procena)', nzBr: 'Brojač EU 2030', nzBrTxt: 'dana sa podacima od', nzBrPre: 'dana godine pre prvog podatka', nzNepoz: 'nepoznato: izvor nije dostupan', op: 'Rizik po opštini: EU 2030 prag (PM2.5 / PM10 dana od 18)', opNote: 'Nivo opštine je njena najgora stanica. Brojke su donja granica godine; toplota je zaseban podatak, ne ulazi u nivo.', opBez: 'bez stanice (nepoznato, ne čisto)', od0: 'od', dana: 'dana', preostalo: 'preostalo', min: 'min', kraj: 'Kraj prozora', izvan: 'tokova izvan kadra', nemaMreze: 'Nema mreže — prikaz iz keša, ne uživo.' },
     en: { title: 'The city thinks aloud', sub: 'Every pulse is one real measurement Belgrade has already published. None is invented.',
       repriza: 'Replay 24 h', uzivo: 'Live', planovi: 'Plans and public consultations', toplota: 'Block heat',
       reprizaNote: 'REPLAY — pulses per hour are real; the moment inside the hour is distributed.',
@@ -34,7 +34,7 @@
       sledeci: 'next packet in about', tisina: 'No receptions between packets — the screen does not fake a stream.',
       misli: 'Voice thoughts', odbijena: 'rejected', prihvacena: 'accepted', eu: 'EU 2030: days above the daily PM2.5 threshold (limit 18 a year)',
       vrata: 'Closed doors (permission not granted or unknown)', disanje: 'Breathing by measurement time, last 60 min',
-      granice: 'What this view does not know', nzNaslov: 'What BEOPS does not know', nzProg: 'Air forecast: gate is closed', nzProgOtv: 'Air forecast: gate open', nzKol: 'days measured (required)', nzZadr: 'withheld', nzStan: 'Municipalities without a station (unknown, not clean)', nzVan: 'Outside Belgrade', nzGran: 'Municipalities with a borderline station (municipality is an estimate)', nzBr: 'EU 2030 counter', nzBrTxt: 'days with data since', nzBrPre: 'days of the year before the first data', nzNepoz: 'unknown: source unavailable', op: 'Risk by municipality: EU 2030 limit (PM2.5 / PM10 days of 18)', opNote: 'A municipality is as bad as its worst station. Counts are a lower bound for the year; heat is a separate figure, not part of the level.', opBez: 'no station (unknown, not clean)', od0: 'since', dana: 'days', preostalo: 'left', min: 'min', kraj: 'Window end', izvan: 'streams outside the frame', nemaMreze: 'No network — cached view, not live.' },
+      projektor: 'Projector (P)', granice: 'What this view does not know', nzNaslov: 'What BEOPS does not know', nzProg: 'Air forecast: gate is closed', nzProgOtv: 'Air forecast: gate open', nzKol: 'days measured (required)', nzZadr: 'withheld', nzStan: 'Municipalities without a station (unknown, not clean)', nzVan: 'Outside Belgrade', nzGran: 'Municipalities with a borderline station (municipality is an estimate)', nzBr: 'EU 2030 counter', nzBrTxt: 'days with data since', nzBrPre: 'days of the year before the first data', nzNepoz: 'unknown: source unavailable', op: 'Risk by municipality: EU 2030 limit (PM2.5 / PM10 days of 18)', opNote: 'A municipality is as bad as its worst station. Counts are a lower bound for the year; heat is a separate figure, not part of the level.', opBez: 'no station (unknown, not clean)', od0: 'since', dana: 'days', preostalo: 'left', min: 'min', kraj: 'Window end', izvan: 'streams outside the frame', nemaMreze: 'No network — cached view, not live.' },
   };
   const L = () => STR[(typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'sr'];
 
@@ -103,6 +103,12 @@
       '.pz-th{border-left:3px solid var(--accent);padding-left:8px;margin:6px 0}.pz-th.rej{border-color:#b5521f;opacity:.8}',
       '.pz-eu{display:grid;grid-template-columns:120px 1fr 44px;gap:6px;align-items:center;font-size:12px;margin:2px 0}',
       '.pz-eu i{display:block;height:8px;background:var(--accent);border-radius:4px}.pz-eu i.o{background:#b5521f}',
+      '.pz-proj{background:#fff;color:#111;padding:8px 0}.pz-proj .pz{grid-template-columns:1fr;gap:12px}',
+      '.pz-proj .pz-map{background:#fff;border:2px solid #111}.pz-proj .pz-map canvas{aspect-ratio:2/1}',
+      '.pz-proj .pz-big{font-size:clamp(48px,7vw,110px)}.pz-proj .sub,.pz-proj .pz-box p,.pz-proj .pz-box li{font-size:clamp(16px,1.7vw,26px);color:#111}',
+      '.pz-proj .pz-box h3{font-size:clamp(18px,2vw,30px)}.pz-proj .pz-eu{grid-template-columns:240px 1fr 80px;font-size:clamp(15px,1.6vw,24px)}.pz-proj .pz-eu i{height:16px}',
+      '.pz-proj .pz-bar button{font-size:clamp(15px,1.5vw,22px);border:2px solid #111;color:#111}.pz-proj .pz-bar button[aria-pressed=true]{background:#111;color:#fff}',
+      '.pz-proj .pz-chip{font-size:clamp(13px,1.3vw,20px);padding:3px 10px}.pz-proj .pz-side{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pz-proj .pz-side .pz-box{margin:0;border:2px solid #111}',
       '.pz-banner{background:#b5521f;color:#fff;padding:8px 12px;border-radius:6px;margin:8px 0;font-weight:600}',
     ].join('');
     document.head.appendChild(s);
@@ -134,15 +140,15 @@
     const banner = el('div', 'pz-banner'); banner.hidden = true; root.appendChild(banner);
     const bar = el('div', 'pz-bar');
     const bR = el('button', null, T.repriza), bU = el('button', null, T.uzivo);
-    const bP = el('button', null, T.planovi), bT = el('button', null, T.toplota);
-    for (const b of [bR, bU, bP, bT]) { b.type = 'button'; bar.appendChild(b); }
+    const bP = el('button', null, T.planovi), bT = el('button', null, T.toplota), bX = el('button', null, T.projektor);
+    for (const b of [bR, bU, bP, bT, bX]) { b.type = 'button'; bar.appendChild(b); }
     const big = el('span', 'pz-big', '0'); const bigSub = el('span', 'sub', ''); bar.append(big, bigSub);
     root.appendChild(bar);
     const note = el('p', 'sub', ''); root.appendChild(note);
     const grid = el('div', 'pz'); root.appendChild(grid);
     const mapBox = el('div', 'pz-map'); const canvas = el('canvas'); canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', T.title); mapBox.appendChild(canvas); grid.appendChild(mapBox);
-    const side = el('div'); grid.appendChild(side);
+    const side = el('div', 'pz-side'); grid.appendChild(side);
     const chips = el('div', 'pz-box'); const clock = el('p', 'sub', ''); const breath = el('canvas'); breath.style.cssText = 'width:100%;height:46px';
     side.appendChild(chips);
     const bBox = el('div', 'pz-box'); bBox.appendChild(el('h3', null, T.disanje)); bBox.appendChild(breath); bBox.appendChild(clock); side.appendChild(bBox);
@@ -150,11 +156,12 @@
     side.append(nz, eu, ro, mi, vr, gr);
 
     const ctx = canvas.getContext('2d');
-    let izvan = 0, byId = new Map(), W = 0, H = 0, proj = null, dpr = 1, ev = [], evIdx = 0, started = 0, fired = 0, pulses = [], lastFetchOk = true, dirty = true;
+    let izvan = 0, byId = new Map(), W = 0, H = 0, proj = null, dpr = 1, ev = [], evIdx = 0, started = 0, fired = 0, pulses = [], lastFetchOk = true, dirty = true, pj = false, tema0 = null;
+    const K = () => (pj ? 1.7 : 1);
 
     function fit() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.clientWidth || 800; H = Math.round(W / 1.45);
+      W = canvas.clientWidth || 800; H = Math.round(W / (pj ? 2 : 1.45));
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       proj = D ? projekcija(D, W, H) : null; dirty = true;
@@ -232,18 +239,18 @@
     function drawStatic() {
       ctx.clearRect(0, 0, W, H);
       if (!D || !proj) return;
-      for (const t of D.tokovi) { if (t[2] == null) continue; const [x, y] = proj(t[2], t[3]); ctx.globalAlpha = 0.35; ctx.fillStyle = boja(t[1]); ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 6.3); ctx.fill(); }
+      for (const t of D.tokovi) { if (t[2] == null) continue; const [x, y] = proj(t[2], t[3]); ctx.globalAlpha = pj ? 0.8 : 0.35; ctx.fillStyle = boja(t[1]); ctx.beginPath(); ctx.arc(x, y, 2.2 * K(), 0, 6.3); ctx.fill(); }
       ctx.globalAlpha = 1;
-      if (izvan) { ctx.fillStyle = '#666'; ctx.font = '11px sans-serif'; ctx.fillText('+' + izvan + ' ' + L().izvan, 10, H - 8); }
+      if (izvan) { ctx.fillStyle = pj ? '#111' : '#666'; ctx.font = Math.round(11 * K()) + 'px sans-serif'; ctx.fillText('+' + izvan + ' ' + L().izvan, 10, H - 8); }
       if (layers.toplota && extra.toplota) for (const b of extra.toplota.blokovi) {
         const dv = b.day_landsat && b.day_landsat.delta_vs_kosutnjak_c; if (dv == null) continue;
-        const [x, y] = proj(b.lat, b.lon); ctx.strokeStyle = '#b5521f'; ctx.fillStyle = 'rgba(181,82,31,.12)'; ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(x, y, 6 + Math.max(0, dv) * 2.2, 0, 6.3); ctx.fill(); ctx.stroke();
-        ctx.fillStyle = '#52301a'; ctx.font = '11px sans-serif'; ctx.fillText('+' + dv.toFixed(1) + ' °C', x + 8, y - 8);
+        const [x, y] = proj(b.lat, b.lon); ctx.strokeStyle = '#b5521f'; ctx.fillStyle = 'rgba(181,82,31,.12)'; ctx.lineWidth = 1.5 * K();
+        ctx.beginPath(); ctx.arc(x, y, (6 + Math.max(0, dv) * 2.2) * K(), 0, 6.3); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = pj ? '#111' : '#52301a'; ctx.font = Math.round(11 * K()) + 'px sans-serif'; ctx.fillText('+' + dv.toFixed(1) + ' °C', x + 8, y - 8);
       }
       if (layers.planovi && extra.planovi) for (const p of extra.planovi.planovi) {
         const g = p.geo; if (!g || g.lat == null) continue; const [x, y] = proj(g.lat, g.lon);
-        ctx.fillStyle = p.aktivan_uvid ? '#6b2fa0' : '#9a9a9a'; ctx.beginPath(); ctx.moveTo(x, y - 7); ctx.lineTo(x + 6, y); ctx.lineTo(x, y + 7); ctx.lineTo(x - 6, y); ctx.fill();
+        ctx.fillStyle = p.aktivan_uvid ? '#6b2fa0' : '#9a9a9a'; const r = K(); ctx.beginPath(); ctx.moveTo(x, y - 7 * r); ctx.lineTo(x + 6 * r, y); ctx.lineTo(x, y + 7 * r); ctx.lineTo(x - 6 * r, y); ctx.fill();
       }
     }
 
@@ -268,9 +275,9 @@
       for (const p of pulses) {
         const age = (now - p[1]) / 1400; if (age >= 1) continue; keep.push(p);
         const [x, y] = proj(p[0][2], p[0][3]);
-        ctx.globalAlpha = 1 - age; ctx.strokeStyle = boja(p[0][1]); ctx.fillStyle = boja(p[0][1]); ctx.lineWidth = 1.5;
-        ctx.beginPath(); ctx.arc(x, y, 3 + age * 16, 0, 6.3); ctx.stroke();
-        ctx.beginPath(); ctx.arc(x, y, 3.2 * (1 - age) + 1.5, 0, 6.3); ctx.fill();
+        ctx.globalAlpha = 1 - age; ctx.strokeStyle = boja(p[0][1]); ctx.fillStyle = boja(p[0][1]); ctx.lineWidth = 1.5 * K();
+        ctx.beginPath(); ctx.arc(x, y, (3 + age * 16) * K(), 0, 6.3); ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, (3.2 * (1 - age) + 1.5) * K(), 0, 6.3); ctx.fill();
       }
       ctx.globalAlpha = 1; pulses = keep;
       if (mode === 'uzivo' && D) {
@@ -292,6 +299,14 @@
       layers[k] = !layers[k]; b.setAttribute('aria-pressed', String(layers[k]));
       if (layers[k] && !extra[k]) jf(k === 'planovi' ? 'state/planovi.json' : 'state/toplota_blokovi.json').then(x => { extra[k] = x; }).catch(() => { layers[k] = false; b.setAttribute('aria-pressed', 'false'); });
     }
+    function setProj(on) {
+      pj = !!on; root.classList.toggle('pz-proj', pj); bX.setAttribute('aria-pressed', String(pj));
+      const html = document.documentElement;
+      if (pj) { tema0 = html.dataset.theme || null; html.dataset.theme = 'light'; } else if (tema0 !== null || html.dataset.theme === 'light') { if (tema0) html.dataset.theme = tema0; else delete html.dataset.theme; tema0 = null; }
+      fit(); drawBreath(); kick();
+    }
+    const onKey = (e) => { if (!inRoute() || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return; if (e.key === 'p' || e.key === 'P') setProj(!pj); else if (e.key === 'Escape' && pj) setProj(false); };
+    window.addEventListener('keydown', onKey); bX.onclick = () => setProj(!pj); bX.setAttribute('aria-pressed', 'false');
     bR.onclick = () => setMode('repriza'); bU.onclick = () => setMode('uzivo');
     bP.onclick = () => toggleLayer('planovi', bP); bT.onclick = () => toggleLayer('toplota', bT);
     bP.setAttribute('aria-pressed', 'false'); bT.setAttribute('aria-pressed', 'false');
@@ -318,7 +333,7 @@
     bR.setAttribute('aria-pressed', 'true'); bU.setAttribute('aria-pressed', 'false'); note.textContent = L().reprizaNote;
     fit(); ucitaj(); jf('state/rizik-opstine.json').then(x => { extra.rizik = x; sideFill(); }).catch(() => { /* panel ostaje prazan */ }); jf('state/ne-zna.json').then(x => { extra.nezna = x; sideFill(); }).catch(() => { /* kadar kaze: nepoznato */ }); poll = setInterval(() => { if (inRoute()) ucitaj(); }, POLL_MS);
     if (cleanup) cleanup();
-    cleanup = () => { cancelAnimationFrame(raf); raf = 0; clearInterval(poll); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
+    cleanup = () => { if (pj) setProj(false); window.removeEventListener('keydown', onKey); cancelAnimationFrame(raf); raf = 0; clearInterval(poll); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
     window.addEventListener('hashchange', function once() { if (!inRoute()) { if (cleanup) { cleanup(); cleanup = null; } window.removeEventListener('hashchange', once); } });
     setMode('repriza');
   }
