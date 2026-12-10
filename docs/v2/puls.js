@@ -25,7 +25,7 @@
       sledeci: 'sledeći paket oko', tisina: 'Između paketa nema novih prijema — ekran ne glumi tok.',
       misli: 'Misli glasova', odbijena: 'odbijena', prihvacena: 'prihvaćena', eu: 'EU 2030: dani iznad dnevnog praga PM2.5 (granica 18 godišnje)',
       vrata: 'Zatvorena vrata (dozvola nije data ili nije poznata)', disanje: 'Disanje po vremenu merenja, poslednjih 60 min',
-      granice: 'Šta ovaj prikaz ne zna', preostalo: 'preostalo', min: 'min', kraj: 'Kraj prozora', izvan: 'tokova izvan kadra', nemaMreze: 'Nema mreže — prikaz iz keša, ne uživo.' },
+      granice: 'Šta ovaj prikaz ne zna', op: 'Rizik po opštini: EU 2030 prag (PM2.5 / PM10 dana od 18)', opNote: 'Nivo opštine je njena najgora stanica. Brojke su donja granica godine; toplota je zaseban podatak, ne ulazi u nivo.', opBez: 'bez stanice (nepoznato, ne čisto)', od0: 'od', dana: 'dana', preostalo: 'preostalo', min: 'min', kraj: 'Kraj prozora', izvan: 'tokova izvan kadra', nemaMreze: 'Nema mreže — prikaz iz keša, ne uživo.' },
     en: { title: 'The city thinks aloud', sub: 'Every pulse is one real measurement Belgrade has already published. None is invented.',
       repriza: 'Replay 24 h', uzivo: 'Live', planovi: 'Plans and public consultations', toplota: 'Block heat',
       reprizaNote: 'REPLAY — pulses per hour are real; the moment inside the hour is distributed.',
@@ -34,7 +34,7 @@
       sledeci: 'next packet in about', tisina: 'No receptions between packets — the screen does not fake a stream.',
       misli: 'Voice thoughts', odbijena: 'rejected', prihvacena: 'accepted', eu: 'EU 2030: days above the daily PM2.5 threshold (limit 18 a year)',
       vrata: 'Closed doors (permission not granted or unknown)', disanje: 'Breathing by measurement time, last 60 min',
-      granice: 'What this view does not know', preostalo: 'left', min: 'min', kraj: 'Window end', izvan: 'streams outside the frame', nemaMreze: 'No network — cached view, not live.' },
+      granice: 'What this view does not know', op: 'Risk by municipality: EU 2030 limit (PM2.5 / PM10 days of 18)', opNote: 'A municipality is as bad as its worst station. Counts are a lower bound for the year; heat is a separate figure, not part of the level.', opBez: 'no station (unknown, not clean)', od0: 'since', dana: 'days', preostalo: 'left', min: 'min', kraj: 'Window end', izvan: 'streams outside the frame', nemaMreze: 'No network — cached view, not live.' },
   };
   const L = () => STR[(typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'sr'];
 
@@ -145,8 +145,8 @@
     const chips = el('div', 'pz-box'); const clock = el('p', 'sub', ''); const breath = el('canvas'); breath.style.cssText = 'width:100%;height:46px';
     side.appendChild(chips);
     const bBox = el('div', 'pz-box'); bBox.appendChild(el('h3', null, T.disanje)); bBox.appendChild(breath); bBox.appendChild(clock); side.appendChild(bBox);
-    const eu = el('div', 'pz-box'), mi = el('div', 'pz-box'), vr = el('div', 'pz-box'), gr = el('div', 'pz-box');
-    side.append(eu, mi, vr, gr);
+    const eu = el('div', 'pz-box'), ro = el('div', 'pz-box'), mi = el('div', 'pz-box'), vr = el('div', 'pz-box'), gr = el('div', 'pz-box');
+    side.append(eu, ro, mi, vr, gr);
 
     const ctx = canvas.getContext('2d');
     let izvan = 0, byId = new Map(), W = 0, H = 0, proj = null, dpr = 1, ev = [], evIdx = 0, started = 0, fired = 0, pulses = [], lastFetchOk = true, dirty = true;
@@ -178,6 +178,16 @@
         row.append(el('span', null, s.ime), bar2, el('b', null, p[1] + '/' + E.max_prekoracenja)); eu.appendChild(row);
       }
       if (E) eu.appendChild(el('p', 'sub', E.stanice_sa_brojacem + '/' + E.stanice_u_snapshotu + ' · ' + E.generisano_utc));
+      if (E && E.pokrivenost) eu.appendChild(el('p', 'sub', L().od0 + ' ' + E.pokrivenost.prvi_dan + ' · ' + E.pokrivenost.dana_sa_podacima + ' ' + L().dana));
+      ro.textContent = ''; ro.appendChild(el('h3', null, L().op)); const R = extra.rizik;
+      if (R) {
+        for (const o of R.opstine) {
+          const row = el('div', 'pz-eu'), a = o.pm25 ? o.pm25.prekoracenja : '–', b = o.pm10 ? o.pm10.prekoracenja : '–', t = o.toplota ? ' · +' + o.toplota.dan_delta_c + '°C' : '';
+          const i = el('i', o.nivo === 'probijeno' || o.nivo === 'iskorisceno' ? 'o' : ''), bar3 = el('div'); bar3.style.cssText = 'background:var(--wash,#eee);border-radius:4px'; i.style.width = Math.min(100, o.najveci_udeo_praga * 100) + '%'; bar3.appendChild(i);
+          row.append(el('span', null, o.opstina), bar3, el('b', null, a + '/' + b)); row.title = o.nivo + ' · ' + (o.pm25 ? o.pm25.najgora_stanica : '') + t; ro.appendChild(row);
+        }
+        ro.appendChild(el('p', 'sub', L().opBez + ': ' + R.bez_stanice.join(', '))); ro.appendChild(el('p', 'sub', L().opNote));
+      }
       mi.textContent = ''; mi.appendChild(el('h3', null, L().misli));
       for (const m of D.misli.slice(0, 6)) {
         const rej = m.stanje === 'rejected', d = el('div', 'pz-th' + (rej ? ' rej' : ''));
@@ -286,7 +296,7 @@
     window.addEventListener('resize', onResize);
     const onVis = () => kick(); document.addEventListener('visibilitychange', onVis);
     bR.setAttribute('aria-pressed', 'true'); bU.setAttribute('aria-pressed', 'false'); note.textContent = L().reprizaNote;
-    fit(); ucitaj(); poll = setInterval(() => { if (inRoute()) ucitaj(); }, POLL_MS);
+    fit(); ucitaj(); jf('state/rizik-opstine.json').then(x => { extra.rizik = x; sideFill(); }).catch(() => { /* panel ostaje prazan */ }); poll = setInterval(() => { if (inRoute()) ucitaj(); }, POLL_MS);
     if (cleanup) cleanup();
     cleanup = () => { cancelAnimationFrame(raf); raf = 0; clearInterval(poll); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
     window.addEventListener('hashchange', function once() { if (!inRoute()) { if (cleanup) { cleanup(); cleanup = null; } window.removeEventListener('hashchange', once); } });
