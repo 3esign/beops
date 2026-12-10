@@ -9,7 +9,7 @@ Author: claude-cowork, Codex, Svemir
 - **_trail/A19_REMEDIATION_2026-09-19.md (private working record)** — current A19 repair record: local execution-contract fixes, full gate result, live-site freshness failure, model timeout evidence, and remaining public/stability proof.
 - **_trail/CIST_BEOPS_PROMPT_2026-09-19.md (private working record)** — current work order for the clean Beops pass: baseline requirements, no-fake-green closure criteria, P0/P1 remediation scope and explicit limits. A prompt, not a completion record.
 - **_trail/PLAN_PREUREDJENJE_2026-09-30.md (private working record)** — current P0–P3 reorganisation plan: resumable publication, incremental Merkle inventory, outcome chain and later delta streaming; implementation status and limits are kept explicit.
-- **[PUBLISH_V2_PLAN.md](PUBLISH_V2_PLAN.md)** — publishing in parts (2026-10-01): seal closed periods once, stage receipts instead of one 110-minute cycle; grounded in 70 measured cycles. Steps 1–2 (code gate per commit, sealed months) and cleanup off the critical path are implemented; steps 3–5 are open.
+- **PUBLISH_V2_PLAN.md (private working record)** — publishing in parts (2026-10-01): seal closed periods once, stage receipts instead of one 110-minute cycle; grounded in 70 measured cycles. Steps 1–2 (code gate per commit, sealed months) and cleanup off the critical path are implemented; steps 3–5 are open.
 
 Every document in this folder, what it is, and which one wins when two disagree. **A document that
 is not listed here does not exist to the next mind** — add your row in the same commit that adds the
@@ -19,8 +19,8 @@ file. The rules for contributing are in [../CONTRIBUTING.md](../CONTRIBUTING.md)
 
 ## Start here
 
-- **[Resource accounting](RESOURCE_ACCOUNTING.md)** — active process/HTTP/provider-token receipts, historical reporting coverage and explicit energy/cost gaps; partial Beops measurement, not whole-host billing.
-- **[Impulse map study](IMPULSE_MAP.md)** — source-identity deduplication, separate clocks, sourced location estimates with radius, geographic scope and exact cited AI anchors; local day/week/month study, not a citywide activity census.
+- **Resource accounting (private working record)** — active process/HTTP/provider-token receipts, historical reporting coverage and explicit energy/cost gaps; partial Beops measurement, not whole-host billing.
+- **Impulse map study (private working record)** — source-identity deduplication, separate clocks, sourced location estimates with radius, geographic scope and exact cited AI anchors; local day/week/month study, not a citywide activity census.
 
 - **Presek za nastavak, 14.09.2026. u 16:03 UTC (private working record)** — Windows repair and full local R02/R03/R04 evidence; R05 candidate9 still running, public activation paused, exact next steps and remaining limits.
 - **R02 measured implementation and current verification (private working record)** — fixed source, hash-verified frozen inputs, independent row counts, phase timings, one Python runtime and processing deadline. Windows publication priority is applied and all nine task settings match. Complete candidate/publication evidence remains explicit; R03 follows the verified R02 deliverable.
@@ -33,7 +33,7 @@ file. The rules for contributing are in [../CONTRIBUTING.md](../CONTRIBUTING.md)
 - **Whole-system audit, 2026-09-14 (private working record)** — 66 findings across purpose, theory, legal documentation, data, AI, operations and interface; 74 targeted tests, isolated numerical probes, scheduler and live-site evidence. Distinguishes confirmed defects, open validation and design judgments. Findings are not fixes or legal clearance. Machine-readable register (private working record) and evidence manifest (private working record).
 
 - **Earlier execution plan: evidence to a verified decision (private working record)** — historical sequence, superseded for remediation by the 2026-09-14 plan above. Preserves the earlier AI evaluation, D-002 and baseline protocols; its milestones are not completed results.
-- **[D-002 preregistration](D002_POLICY.json)**, **ten frozen replay candidates (private working record)** and the **first prospective case (private working record)** — deterministic, unreviewed selection of what to verify next; the prospective outcome remains open until later evidence arrives. None claims an urban intervention, cause, trend, anomaly or normality. The discarded first ranking is retained as a **rejected-run summary (private working record)**.
+- **D-002 preregistration (private working record)**, **ten frozen replay candidates (private working record)** and the **first prospective case (private working record)** — deterministic, unreviewed selection of what to verify next; the prospective outcome remains open until later evidence arrives. None claims an urban intervention, cause, trend, anomaly or normality. The discarded first ranking is retained as a **rejected-run summary (private working record)**.
 - **Blind AI-quality packet: 60/60 (private working record)** — original access restored and all packet bytes verified on 14.09. The offline review surface (private working record) remains unchanged: 60 items and zero human annotations. ACL repair proof (private working record) and earlier exact-byte recovery (private working record). Independent human review and the quality verdict remain open.
 - **Experimental observations: implementation and operations (private working record)** — implemented feed, admitted context, durable record, provider qualifications and honest deployment evidence; browser and CLI qualification (private working record).
 
@@ -43,7 +43,7 @@ file. The rules for contributing are in [../CONTRIBUTING.md](../CONTRIBUTING.md)
 - **_trail/OPERATIONS_2026-09-11.md (private working record)** — operational repair record: publication lifecycle, monitoring, shared model capacity, complete title display, accessibility checks, activation evidence and remaining human checks.
 - **[STRUCTURE_CONTRACT_2026-09-11.md](STRUCTURE_CONTRACT_2026-09-11.md)** — current structure rule: public site as main surface, source/proof/live/generated/private zones, and how to name surplus and missing.
 - **[OPERATIONAL_ORDER_2026-09-11.md](OPERATIONAL_ORDER_2026-09-11.md)** — current operational order: active private repo vs public mirror, C/D path rule, scheduler source of truth and publish safety.
-- **[PROJECT_MAP_2026-09-09.md](PROJECT_MAP_2026-09-09.md)** — useful historical map of where things live; now superseded for structure by the contract above.
+- **PROJECT_MAP_2026-09-09.md (private working record)** — useful historical map of where things live; now superseded for structure by the contract above.
 - **Current paper direction (private working record)** — pre-paper v5; supersedes v3/v4 and their addenda as the current discussion entry.
 - **Statistical collaboration note (private working record)** — what statisticians can do with the present record; coverage/exposure first.
 - **[Stability review](STABILITY_REVIEW_2026-09-10.md)** and **[decisions](DECISIONS.md)** — what can fail unnoticed and what was explicitly chosen.
@@ -294,7 +294,7 @@ first and moves second, and the reverse order silently leaves every moved file p
 - [Hydromet lane](02-senses/DEVICE_HYDROMET_2026-09-06.md): lidar, radiosondes, sonar/ADCP and river survey holdings.
 - [Procurement lane](02-senses/DEVICE_PROCUREMENT_2026-09-06.md): operator evidence and planned purchases distinguished.
 - Discovery board (private working record): ownership, review and closure.
-- [Offline fixed archive audit](audit_fixed21_20260906.py): reproducible stdlib audit of the retained JSON or lossless gzip.
+- Offline fixed archive audit (private working record): reproducible stdlib audit of the retained JSON or lossless gzip.
 
 
 ## Device follow-up supporting records
@@ -310,7 +310,7 @@ first and moves second, and the reverse order silently leaves every moved file p
 - Domestic room prompt (private working record) and international comparative room prompt (private working record): ready handoff packets; startup not assumed.
 - [Domestic literature & theses context](04-bibliography/agents/DOMESTIC_CONTEXT_2026-09-06.md) — domestic repositories, dissertations, and institutional sensor literature for Belgrade.
 - [Comparative sensing literature](04-bibliography/agents/COMPARATIVE_CONTEXT_2026-09-06.md) — international comparative baseline and transferable urban sensing datasets.
-- Rich-context board (private working record) and [teamwork](../TEAMWORK.md): real queue IDs and disjoint ownership.
+- Rich-context board (private working record) and teamwork (private working record): real queue IDs and disjoint ownership.
 
 ## Sensing-context additions, 2026-09-06
 
@@ -377,9 +377,9 @@ each into the right thematic section with a one-line scope.
 - 07-legal/NEWS_LEGAL_RECOMB_WORKING_DOCUMENT_v1_2026-09-10.md (private working record)
 - [07-legal/THIRD_PARTY_ROUTE_RULE_2026-09-10.md](07-legal/THIRD_PARTY_ROUTE_RULE_2026-09-10.md)
 - [DECISIONS.md](DECISIONS.md)
-- [DOI_TO_FINISH.md](DOI_TO_FINISH.md)
-- [GATE_SECOND_ANNOTATOR.md](GATE_SECOND_ANNOTATOR.md)
-- [GATE_SHEET_BLANK.md](GATE_SHEET_BLANK.md)
+- DOI_TO_FINISH.md (private working record)
+- GATE_SECOND_ANNOTATOR.md (private working record)
+- GATE_SHEET_BLANK.md (private working record)
 - [observations/10k-2026-09-05/INTERIM_ANALYSIS.md](observations/10k-2026-09-05/INTERIM_ANALYSIS.md)
 - [observations/10k-2026-09-05/OPAZANJA.md](observations/10k-2026-09-05/OPAZANJA.md)
 - [observations/10k-2026-09-05/PROTOKOL.md](observations/10k-2026-09-05/PROTOKOL.md)
@@ -394,7 +394,7 @@ each into the right thematic section with a one-line scope.
 - Proposed system outline (private working record): observations, integration, models, planning interpretation and evaluation; implemented boundaries explicit.
 - Methods audit (private working record) and 45-pointer evidence index (private working record): actual search record, missing logs, clocks and completed pilot.
 - Tables and coding discussion (private working record) and all189 coded records (private working record): no device or live-feed census.
-- Explicit coding decisions (private working record) and [count/coding builder](build_paper_registry_coding_20260906.ps1): source decisions retained separately; builder generates a fresh candidate artifact with review-pending metadata, so use an output scratch directory for reproduction.
+- Explicit coding decisions (private working record) and count/coding builder (private working record): source decisions retained separately; builder generates a fresh candidate artifact with review-pending metadata, so use an output scratch directory for reproduction.
 - [Legal scope](07-legal/PAPER_LEGAL_SCOPE_2026-09-06.md): product-specific reuse, resolved Article138 text and adopted2026 eGovernment amendment with transition/commencement distinctions.
 - Venue and five comparative/conceptual works (private working record): verified requirements, reading levels, deadline limits and optional future budget.
 - Bounded coordination board (private working record) and integration QA (private working record): scope correction, preservation and actual checks.
@@ -408,7 +408,7 @@ The historical manuscript is intentionally unchanged. No manuscript, conference 
 
 ## Live collection, organs and the working document, 2026-09-08/09
 
-- **[COLLECTORS.json](COLLECTORS.json)** — the sources the continuous collector (`tools/collect_daemon.py`, task `Beops_Collect` every 5 min) may poll, each gated by its permission capture; cadence, byte cap, parser, and per-source notes (SEPA station filter and clock-label note; news feeds headline-only, raw not stored).
+- **COLLECTORS.json (private working record)** — the sources the continuous collector (`tools/collect_daemon.py`, task `Beops_Collect` every 5 min) may poll, each gated by its permission capture; cadence, byte cap, parser, and per-source notes (SEPA station filter and clock-label note; news feeds headline-only, raw not stored).
 - **[ORGANS.json](ORGANS.json)** — the algorithm register of model-driven organs (news-sorter built; series-watch and daily-voice specified); local-only models; editor of record; AI Act Art. 50 notes.
 - **[observations/live/](observations/live/)** — generated daily reports of the collector (`REPORT_<day>.md`): quorum per source, ages, silences. Generated; never edited.
 - **[05-design/studies/traka-live.html](05-design/studies/traka-live.html)** and **[monolog-puls.html](05-design/studies/monolog-puls.html)** — the two studies over real rows (`public/live-snapshot.json`, exported by the collector): time as the primary object; the bilingual monologue beside the pulsing map.

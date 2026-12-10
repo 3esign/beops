@@ -1,6 +1,6 @@
 # Beops: mali modeli, mesta preuzimanja i izvrsni putevi
 
-05.09.2026. Katalog za odabir eksperimenata, ne spisak spremnih organa. Masinski izbor je u [MODEL_CANDIDATES.json](../MODEL_CANDIDATES.json).
+05.09.2026. Katalog za odabir eksperimenata, ne spisak spremnih organa. Masinski izbor je u MODEL_CANDIDATES.json (private working record).
 
 ## 1. Sta je stvarno provereno i skinuto
 
