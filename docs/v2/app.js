@@ -545,6 +545,12 @@ function viewMisli(root) {
 
   root.appendChild(el('h2', null, T().odbijenoTitle));
   root.appendChild(el('p', 'sub', T().odbijenoSub));
+  const tok = STATE.misli && STATE.misli.tok_7d;
+  if (tok && tok.counts) {
+    const nRej = ((STATE.misli.thoughts) || []).filter(t => t.state === 'rejected').length;
+    root.appendChild(el('p', 'sub', T().tokOdbijeno.replace('{d}', tok.window_days).replace('{a}', tok.counts.accepted)
+      .replace('{r}', tok.counts.rejected).replace('{n}', nRej)));
+  }
   root.appendChild(rejectedBox());
 }
 function drawMisliFeed(feed) {
