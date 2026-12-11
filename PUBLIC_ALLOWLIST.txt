@@ -1,0 +1,51 @@
+# Public tree allowlist for 3esign/beops (Semir, 2026-12-10).
+# One pattern per line, matched against tracked paths with Python fnmatch ("*" also crosses "/").
+# A tracked file outside this list stops publication (tools/validate_public_tree.py, publish_state.py).
+# What is public: the publication, its entry and citation, the dataset behind the DOI, the research
+# content tree and the code that builds what is published. What is not: working records of the minds
+# (LOG, KNOWLEDGE, CLAIMS, TEAMWORK, RECNIK, UPUTSTVO, CLAUDE/SVEMIR/AGENTS), backups, the audit trail,
+# tests and operational scripts. Removing a file here does not erase it from earlier public commits.
+
+# Entry, license, citation
+.gitattributes
+.gitignore
+PUBLIC_ALLOWLIST.txt
+README.md
+LICENSE.md
+CITATION.cff
+CONTRIBUTING.md
+# Written by Svemir project_kit sync; kept so the mirror never shows an untracked file to the publisher.
+svemir_kit.json
+
+# The site (GitHub Pages from docs/), its public sources and the dataset editions behind the DOI
+docs/*
+public/*
+package.json
+server.js
+src/*
+
+# Code that builds what is published and the permission-capture method (import closure, 10.12.2026)
+tools/export_permission_dataset.py
+tools/build_provenance_index.py
+tools/permission_policy.py
+tools/legal_capture.py
+tools/transport.py
+tools/resource_meter.py
+tools/source_policy.py
+tools/contracts.py
+data/ca-bundle-windows.pem
+
+# Research content: numbered tree, observations, evidence notice, registries linked from README and site
+research/0[1-8]-*/*
+research/observations/*
+research/evidence/README.md
+research/README.md
+research/DECISIONS.md
+research/SOURCE_REGISTRY.json
+research/ORGANS.json
+research/OPERATIONAL_ORDER_2026-09-11.md
+research/STABILITY_REVIEW_2026-09-10.md
+research/STRUCTURE_CONTRACT_2026-09-11.md
+research/STATES.json
+research/RECORD_SHAPE.json
+research/RELATED_WORK.json

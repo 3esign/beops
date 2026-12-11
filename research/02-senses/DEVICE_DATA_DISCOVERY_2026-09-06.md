@@ -29,7 +29,7 @@ The fixed EMF route returns an entire archive, **225,410,096 bytes**, rather tha
 
 The audit finds **449,902 unique timestamps**, **7,796 additional repeated-time rows** and **496 gaps longer than six minutes**. The largest gap runs from 2024-09-30 to 2025-04-19. Of the repeated-time rows, 727 differ from the first payload at that time after excluding the row-number field. None were removed. Six bands contain the conspicuous value `99999.99`; its meaning is not declared in the inspected payload. Do not interpret it as a field-strength maximum or silently replace it with null.
 
-These checks describe the archive and the publishing instrument. They do not establish changes in the city's exposure. The exact audit method and counts are in FIXED21_QA.json (private working record), with the [offline audit script](../audit_fixed21_20260906.py).
+These checks describe the archive and the publishing instrument. They do not establish changes in the city's exposure. The exact audit method and counts are in FIXED21_QA.json (private working record), with the offline audit script (private working record).
 
 ## Corrections and negative findings that prevent wasted work
 

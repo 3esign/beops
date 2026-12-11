@@ -41,7 +41,7 @@ The [official programme map](https://3esign.github.io/beops/impulsi.html?layer=v
 
 Many minds work in this repository. **[CONTRIBUTING.md](CONTRIBUTING.md)** is the system of order:
 claim before you write, where each kind of file belongs, the status line every document opens with,
-what may never be edited, and what a number is allowed to claim. **[CLAIMS.md](CLAIMS.md)** is who is
+what may never be edited, and what a number is allowed to claim. **CLAIMS.md (private working record)** is who is
 writing what right now. **[research/STRUCTURE_CONTRACT_2026-09-11.md](research/STRUCTURE_CONTRACT_2026-09-11.md)**
 says what is source, proof, generated public state, private audit and live memory. **[research/README.md](research/README.md)** is the index of every research
 document and which one wins when two disagree.
@@ -95,7 +95,7 @@ Public deployment has occurred through the filtered mirror and GitHub Pages. Con
 
 ## Latest sensing context
 
-[32-work literature extension](research/04-bibliography/BIBLIOGRAPHY_SENSING_CONTEXT_2026-09-06.md), [map of possible senses](research/02-senses/SENSES_CONTEXT_MAP_2026-09-06.md), and [two room handoff packets](TEAMWORK.md). Local campaigns, simulations, current-looking pages and inaccessible data remain distinct.
+[32-work literature extension](research/04-bibliography/BIBLIOGRAPHY_SENSING_CONTEXT_2026-09-06.md), [map of possible senses](research/02-senses/SENSES_CONTEXT_MAP_2026-09-06.md), and two room handoff packets (private working record). Local campaigns, simulations, current-looking pages and inaccessible data remain distinct.
 
 
 Recovery entry (2026-09-11): `research/_trail/REPAIR_2026-09-11.md` records implemented changes, validation and unresolved limits. `npm run doctor` checks local build requirements; `npm start` serves the verified public mirror when available, otherwise local generated docs, on a loopback port (printed on startup), and `npm run start:legacy` explicitly starts the old prototype. Headlines are retained and the complete collected archive is at `naslovi.html`; article bodies are not published. Public Git history persists. Scheduled task definitions are in `tools/beops_tasks.ps1`, with individual execution limits; disabled tasks and operator pauses are preserved.
