@@ -24,7 +24,7 @@
       stao: 'DOTOK STAO', kasni: 'dotok kasni', tece: 'dotok teče', nema: 'nema podataka', kes: 'KEŠ iz',
       sledeci: 'sledeći paket oko', tisina: 'Između paketa nema novih prijema — ekran ne glumi tok.',
       misli: 'Misli glasova', odbijena: 'odbijena', prihvacena: 'prihvaćena', vrata: 'Zatvorena vrata (dozvola nije data ili nije poznata)', disanje: 'Disanje po vremenu merenja, poslednjih 60 min',
-      projektor: 'Projektor (P)', granice: 'Šta ovaj prikaz ne zna', nzKol: 'dana merenja (potrebno)', preostalo: 'preostalo', min: 'min', kraj: 'Kraj prozora', izvan: 'tokova izvan kadra', nemaMreze: 'Nema mreže — prikaz iz keša, ne uživo.' },
+      projektor: 'Projektor (P)', granice: 'Šta ovaj prikaz ne zna', nzKol: 'dana merenja (potrebno)', preostalo: 'preostalo', min: 'min', kraj: 'Kraj prozora', izvan: 'tokova izvan kadra', nemaMreze: 'Nema mreže — prikaz iz keša, ne uživo.', sedam: 'prihvaćeno : odbijeno, poslednjih 7 dana', reke: 'Reke', rekeVer: 'javno dobro' },
     en: { title: 'The city thinks aloud', sub: 'Every pulse is one real measurement Belgrade has already published. None is invented.',
       repriza: 'Replay 24 h', uzivo: 'Live', planovi: 'Plans and public consultations', toplota: 'Block heat',
       reprizaNote: 'REPLAY — pulses per hour are real; the moment inside the hour is distributed.',
@@ -32,7 +32,7 @@
       stao: 'INFLOW STOPPED', kasni: 'inflow late', tece: 'inflow running', nema: 'no data', kes: 'CACHE from',
       sledeci: 'next packet in about', tisina: 'No receptions between packets — the screen does not fake a stream.',
       misli: 'Voice thoughts', odbijena: 'rejected', prihvacena: 'accepted', vrata: 'Closed doors (permission not granted or unknown)', disanje: 'Breathing by measurement time, last 60 min',
-      projektor: 'Projector (P)', granice: 'What this view does not know', nzKol: 'days measured (required)', preostalo: 'left', min: 'min', kraj: 'Window end', izvan: 'streams outside the frame', nemaMreze: 'No network — cached view, not live.' },
+      projektor: 'Projector (P)', granice: 'What this view does not know', nzKol: 'days measured (required)', preostalo: 'left', min: 'min', kraj: 'Window end', izvan: 'streams outside the frame', nemaMreze: 'No network — cached view, not live.', sedam: 'accepted : rejected, last 7 days', reke: 'Rivers', rekeVer: 'public domain' },
   };
   const L = () => STR[(typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'sr'];
 
@@ -100,14 +100,8 @@
       '.pz-th{border-left:3px solid var(--accent);padding-left:8px;margin:6px 0}.pz-th.rej{border-color:#b5521f;opacity:.8}',
       '.pz-eu{display:grid;grid-template-columns:120px 1fr 44px;gap:6px;align-items:center;font-size:12px;margin:2px 0}',
       '.pz-eu i{display:block;height:8px;background:var(--accent);border-radius:4px}.pz-eu i.o{background:#b5521f}',
-      '.pz-proj{background:#fff;color:#111;padding:8px 0}.pz-proj .pz{grid-template-columns:1fr;gap:12px}',
-      '.pz-proj .pz-map{background:#fff;border:2px solid #111}.pz-proj .pz-map canvas{aspect-ratio:2/1}',
-      '.pz-proj .pz-big{font-size:clamp(48px,7vw,110px)}.pz-proj .sub,.pz-proj .pz-box p,.pz-proj .pz-box li{font-size:clamp(16px,1.7vw,26px);color:#111}',
-      '.pz-proj .pz-box h3{font-size:clamp(18px,2vw,30px)}.pz-proj .pz-eu{grid-template-columns:240px 1fr 80px;font-size:clamp(15px,1.6vw,24px)}.pz-proj .pz-eu i{height:16px}',
-      '.pz-proj .pz-bar button{font-size:clamp(15px,1.5vw,22px);border:2px solid #111;color:#111}.pz-proj .pz-bar button[aria-pressed=true]{background:#111;color:#fff}',
-      '.pz-proj .pz-chip{font-size:clamp(13px,1.3vw,20px);padding:3px 10px}.pz-proj .pz-side{align-items:start;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pz-proj .pz-side .pz-box{margin:0;border:2px solid #111}',
       '.pz-banner{background:#b5521f;color:#fff;padding:8px 12px;border-radius:6px;margin:8px 0;font-weight:600}',
-    ].join('');
+    ].join('') + ((window.BEOPS_PULS_PANELI && window.BEOPS_PULS_PANELI.css) || '');
     document.head.appendChild(s);
   }
 
@@ -150,19 +144,28 @@
     side.appendChild(chips);
     const bBox = el('div', 'pz-box'); bBox.appendChild(el('h3', null, T.disanje)); bBox.appendChild(breath); bBox.appendChild(clock); side.appendChild(bBox);
     const eu = el('div', 'pz-box'), ro = el('div', 'pz-box'), mi = el('div', 'pz-box'), vr = el('div', 'pz-box'), gr = el('div', 'pz-box'), nz = el('div', 'pz-box pz-nz');
-    side.append(nz, eu, ro, mi, vr, gr);
+    side.append(nz, eu, ro, mi, vr, gr); for (const b of [bBox, ro, vr, gr]) b.classList.add('pz-nonproj');
 
     const ctx = canvas.getContext('2d');
-    let izvan = 0, byId = new Map(), W = 0, H = 0, proj = null, dpr = 1, ev = [], evIdx = 0, started = 0, fired = 0, pulses = [], lastFetchOk = true, dirty = true, pj = false, tema0 = null;
+    let izvan = 0, byId = new Map(), W = 0, H = 0, proj = null, dpr = 1, ev = [], evIdx = 0, started = 0, fired = 0, pulses = [], lastFetchOk = true, dirty = true, pj = false, tema0 = null, mapa = null, rekePut = [];
     const K = () => (pj ? 1.7 : 1);
 
     function fit() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = canvas.clientWidth || 800; H = Math.round(W / (pj ? 2 : 1.45));
+      W = canvas.clientWidth || 800; H = pj ? (canvas.clientHeight || Math.round(W / 2)) : Math.round(W / 1.45);
       canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      proj = D ? projekcija(D, W, H) : null; dirty = true;
+      proj = D ? projekcija(D, W, H) : null; dirty = true; rekeBuild();
       izvan = 0; if (proj) for (const t of D.tokovi) { if (t[2] == null) continue; const q = proj(t[2], t[3]); if (q[0] < 0 || q[0] > W || q[1] < 0 || q[1] > H) izvan++; }
+    }
+    function rekeBuild() {
+      rekePut = []; if (!proj || !mapa) return;
+      for (const f of (mapa.basemap.features || [])) {
+        if (f.layer !== 'river' || !f.geometry || f.geometry.type !== 'LineString') continue;
+        const p = new Path2D(); let prvi = true, lab = null;
+        for (const c of f.geometry.coordinates) { const q = proj(c[1], c[0]); if (prvi) { p.moveTo(q[0], q[1]); prvi = false; } else p.lineTo(q[0], q[1]); if (!lab && q[0] > 24 && q[0] < W - 110 && q[1] > 24 && q[1] < H - 30) lab = q; }
+        rekePut.push([p, f.properties.name, lab]);
+      }
     }
     function fmtT(ms) { return new Date(ms).toLocaleTimeString('sr-Latn-RS', { hour: '2-digit', minute: '2-digit' }); }
 
@@ -175,8 +178,20 @@
         const c = el('span', 'pz-chip pz-' + (s.stanje === 'nema_prijema' ? 'nema' : s.stanje), s.sid + ' · ' + s.stanje);
         c.title = s.ime + (s.poslednji_rx ? ' · ' + s.poslednji_rx : ''); chips.appendChild(c);
       }
-      if (window.BEOPS_PULS_PANELI) window.BEOPS_PULS_PANELI.fill(eu, ro, nz, D, extra); /* puls-paneli.js: EU 2030, rizik po opstini, sta BEOPS ne zna */
+      if (window.BEOPS_PULS_PANELI) window.BEOPS_PULS_PANELI.fill(eu, ro, nz, D, extra, pj); /* puls-paneli.js: EU 2030, rizik po opstini, sta BEOPS ne zna */
       mi.textContent = ''; mi.appendChild(el('h3', null, L().misli));
+      if (pj) {
+        const c = extra.misli7 && extra.misli7.tok_7d && extra.misli7.tok_7d.counts;
+        if (c) { mi.appendChild(el('p', 'pz-m7', c.accepted + ' : ' + c.rejected)); mi.appendChild(el('p', 'sub', L().sedam)); }
+        let n = 0;
+        for (const m of D.misli) {
+          if (n >= 2) break; if (m.stanje !== 'rejected') continue;
+          const r = [].concat(m.razlog || []).map(x => /^number (\S+) belongs to (.+), not (.+)$/.exec(String(x))).find(Boolean); if (!r) continue;
+          const tx = (typeof LANG !== 'undefined' && LANG === 'en') ? r[0] : 'broj ' + r[1] + ' pripada ' + r[2] + ', ne ' + r[3];
+          const d = el('div', 'pz-th rej'); d.appendChild(el('b', null, (m.glas || '') + ' · ' + L().odbijena)); d.appendChild(el('p', null, tx)); mi.appendChild(d); n++;
+        }
+        return;
+      }
       for (const m of D.misli.slice(0, 6)) {
         const rej = m.stanje === 'rejected', d = el('div', 'pz-th' + (rej ? ' rej' : ''));
         d.appendChild(el('b', null, (m.glas || '') + ' · ' + (rej ? L().odbijena : L().prihvacena)));
@@ -200,9 +215,17 @@
     function drawStatic() {
       ctx.clearRect(0, 0, W, H);
       if (!D || !proj) return;
+      if (rekePut.length) {
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.strokeStyle = pj ? '#4f86c6' : '#8fb4dc'; ctx.lineWidth = (pj ? 5 : 3);
+        for (const r of rekePut) ctx.stroke(r[0]);
+        ctx.fillStyle = pj ? '#1d4f8f' : '#3a6aa3'; ctx.font = 'italic ' + Math.round(12 * K()) + 'px sans-serif';
+        for (const r of rekePut) if (r[2] && r[1]) ctx.fillText(window.BEOPS_PULS_PANELI.rekaIme(r[1]), r[2][0] + 8, r[2][1] - 8);
+        const bm = mapa.basemap; ctx.fillStyle = pj ? '#333' : '#777'; ctx.font = Math.round(10 * K()) + 'px sans-serif'; ctx.textAlign = 'right';
+        ctx.fillText(L().reke + ': ' + (bm.must_be_named || []).join(', ') + (bm.licence ? ' · ' + L().rekeVer : ''), W - 8, H - 8); ctx.textAlign = 'left';
+      }
       for (const t of D.tokovi) { if (t[2] == null) continue; const [x, y] = proj(t[2], t[3]); ctx.globalAlpha = pj ? 0.8 : 0.35; ctx.fillStyle = boja(t[1]); ctx.beginPath(); ctx.arc(x, y, 2.2 * K(), 0, 6.3); ctx.fill(); }
       ctx.globalAlpha = 1;
-      if (izvan) { ctx.fillStyle = pj ? '#111' : '#666'; ctx.font = Math.round(11 * K()) + 'px sans-serif'; ctx.fillText('+' + izvan + ' ' + L().izvan, 10, H - 8); }
+      if (izvan) { ctx.fillStyle = pj ? '#111' : '#666'; ctx.font = Math.round(11 * K()) + 'px sans-serif'; ctx.fillText('+' + izvan + ' ' + L().izvan, 10, H - 24); }
       if (layers.toplota && extra.toplota) for (const b of extra.toplota.blokovi) {
         const dv = b.day_landsat && b.day_landsat.delta_vs_kosutnjak_c; if (dv == null) continue;
         const [x, y] = proj(b.lat, b.lon); ctx.strokeStyle = '#b5521f'; ctx.fillStyle = 'rgba(181,82,31,.12)'; ctx.lineWidth = 1.5 * K();
@@ -261,10 +284,10 @@
       if (layers[k] && !extra[k]) jf(k === 'planovi' ? 'state/planovi.json' : 'state/toplota_blokovi.json').then(x => { extra[k] = x; }).catch(() => { layers[k] = false; b.setAttribute('aria-pressed', 'false'); });
     }
     function setProj(on) {
-      pj = !!on; root.classList.toggle('pz-proj', pj); bX.setAttribute('aria-pressed', String(pj));
+      pj = !!on; root.classList.toggle('pz-proj', pj); document.documentElement.style.overflow = pj ? 'hidden' : ''; bX.setAttribute('aria-pressed', String(pj));
       const html = document.documentElement;
       if (pj) { tema0 = html.dataset.theme || null; html.dataset.theme = 'light'; } else if (tema0 !== null || html.dataset.theme === 'light') { if (tema0) html.dataset.theme = tema0; else delete html.dataset.theme; tema0 = null; }
-      fit(); drawBreath(); kick();
+      sideFill(); fit(); drawBreath(); kick();
     }
     const onKey = (e) => { if (!inRoute() || e.ctrlKey || e.metaKey || e.altKey) return; const t = e.target && e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA') return; if (e.key === 'p' || e.key === 'P') setProj(!pj); else if (e.key === 'Escape' && pj) setProj(false); };
     window.addEventListener('keydown', onKey); bX.onclick = () => setProj(!pj); bX.setAttribute('aria-pressed', 'false');
@@ -292,7 +315,7 @@
     window.addEventListener('resize', onResize);
     const onVis = () => kick(); document.addEventListener('visibilitychange', onVis);
     bR.setAttribute('aria-pressed', 'true'); bU.setAttribute('aria-pressed', 'false'); note.textContent = L().reprizaNote;
-    fit(); ucitaj(); jf('state/rizik-opstine.json').then(x => { extra.rizik = x; sideFill(); }).catch(() => { /* panel ostaje prazan */ }); jf('state/ne-zna.json').then(x => { extra.nezna = x; sideFill(); }).catch(() => { /* kadar kaze: nepoznato */ }); poll = setInterval(() => { if (inRoute()) ucitaj(); }, POLL_MS);
+    fit(); ucitaj(); jf('state/rizik-opstine.json').then(x => { extra.rizik = x; sideFill(); }).catch(() => { /* panel ostaje prazan */ }); jf('state/ne-zna.json').then(x => { extra.nezna = x; sideFill(); }).catch(() => { /* kadar kaze: nepoznato */ }); jf('state/misli-7d.json').then(x => { extra.misli7 = x; sideFill(); }).catch(() => { /* bez brojke 7 dana */ }); jf('state/mapa.json').then(x => { if (!x.basemap) return; mapa = x; rekeBuild(); dirty = true; }).catch(() => { /* karta bez reka */ }); poll = setInterval(() => { if (inRoute()) ucitaj(); }, POLL_MS);
     if (cleanup) cleanup();
     cleanup = () => { if (pj) setProj(false); window.removeEventListener('keydown', onKey); cancelAnimationFrame(raf); raf = 0; clearInterval(poll); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
     window.addEventListener('hashchange', function once() { if (!inRoute()) { if (cleanup) { cleanup(); cleanup = null; } window.removeEventListener('hashchange', once); } });
