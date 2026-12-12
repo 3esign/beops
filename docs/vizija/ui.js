@@ -23,9 +23,21 @@ function samples(){
  const order=snapshot.blocks.map((b,i)=>i).sort((a,b)=>snapshot.blocks[b][2]-snapshot.blocks[a][2]);
  return '<p class="stamp">'+extra[lang].table+'</p><div id="tbl">'+order.map(i=>{const [,,c,n]=snapshot.blocks[i];return '<div class="'+(i===4?'sel':'')+'"><span>'+labels[i]+'</span><b>'+temp(c)+'</b><i><u style="width:'+Math.round(n*100)+'%"></u></i><em>'+number(n)+'</em></div>'}).join('')+'</div><p class="stamp">11 '+extra[lang].reviews+'</p>'
 }
+const signed=x=>(x<0?'−':'+')+number(Math.abs(x));
+// v3: dan i noć iste razlike (čin 06), isprekidana linija je prag nalaza od 2 °C
+function dayNight(){
+ const t=extra[lang].dn,max=10,line='<s style="left:'+2/max*100+'%"></s>';
+ return '<p class="stamp">'+t.cap+'</p><div id="dn">'+presek.night.map(([d,n],j)=>{const [name,a,b]=t.pairs[j];
+  return '<div><span>'+name+'</span>'+[[d,t.day+' · '+a,'d'],[n,t.night+' · '+b,'n']].map(([v,l,c])=>'<div class="'+c+'"><em>'+l+'</em><i><u style="width:'+(v/max*100).toFixed(1)+'%"></u>'+line+'</i><b>'+signed(v)+' °C</b></div>').join('')+'</div>'}).join('')+'</div><p class="stamp">'+t.thr+'</p>'
+}
+// v3: dva stvarna sloja po opštini — vazduh prema pragu EU 2030 i najtopliji uzorak (čin 09)
+function airTable(){
+ const t=extra[lang].air;
+ return '<p class="stamp">'+t.cap+'</p><div id="air"><div class="h">'+t.head.map(x=>'<span>'+x+'</span>').join('')+'</div>'+presek.air.map(([o,n,of,h])=>'<div class="'+(o==='Novi Beograd'?'sel':'')+'"><span>'+o+'</span><b>'+n+' / '+of+'</b><em>'+(h?h[0]+' '+signed(h[1])+' / '+signed(h[2])+' °C':t.none)+'</em></div>').join('')+'</div><p class="stamp">'+t.foot+'</p>'
+}
 function proof(i=chapter){
  const [name,h,p,more,src]=story[lang][i],paired=i===0||i===3;
- show(name,'<h2>'+h.replace('|',' ')+'</h2><p>'+more+'</p>'+(paired?'<output id="reading"></output><div id="bars"></div><input id="range" type="range" min="0" max="42" aria-label="'+w[27]+'"><small>'+w[30]+' '+method[lang]+'</small>':'')+(i===8?samples():'')+'<p class="stamp">'+src+'</p>'+credit());
+ show(name,'<h2>'+h.replace('|',' ')+'</h2><p>'+more+'</p>'+(paired?'<output id="reading"></output><div id="bars"></div><input id="range" type="range" min="0" max="42" aria-label="'+w[27]+'"><small>'+w[30]+' '+method[lang]+'</small>':'')+(i===5?dayNight():'')+(i===8?samples()+airTable():'')+'<p class="stamp">'+src+'</p>'+credit());
  if(paired){
   let bars=el('bars'),r=el('range');
   function choose(n){
@@ -66,12 +78,12 @@ function updatePins(){
  const add=(id,key,val,hot=false)=>makePin(id,typeof key==='number'?w[key]:key,val,hot,()=>proof());
  switch(chapter){
  case 0:case 3:case 9:add(4,'Belvil',temp(pair[1]),true);add(2,'Blok 33',temp(pair[2]));break;
- case 2:add(5,34,'15 / 16');break;
+ case 2:add(5,34,'15 / 16');add(5,...extra[lang].check);break;
  case 4:extra[lang].roles.forEach(([a,b],i)=>add(5,a,b,i===2));break;
- case 5:add(4,'Belvil','NDVI '+number(.25),true);add(8,'Košutnjak','NDVI '+number(.706,3));break;
+ case 5:add(4,'Belvil','NDVI '+number(.25),true);add(8,'Košutnjak','NDVI '+number(.706,3));makePin(4,...extra[lang].dnPin,false,()=>proof(),false,[(blocks[4][0]+blocks[8][0])/2,(blocks[4][1]+blocks[8][1])/2]);break;
  case 6:add(7,'BSS','−'+number(.013,3),true);break;
  case 7:add(5,41,'852');break;
- case 8:extra[lang].stack.forEach(([a,b],i)=>makePin(4,a,b,i===0,()=>proof(),false,blocks[4],stackY[i],true));break
+ case 8:extra[lang].stack.forEach(([a,b],i)=>makePin(4,a,b,i===0,()=>proof(),false,blocks[4],stackY[i],true));makePin(4,...extra[lang].airPin,false,()=>proof(),false,blocks[4],.02,true);break
  }
 }
 function resetCam(immediate=false){
