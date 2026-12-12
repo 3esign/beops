@@ -174,7 +174,8 @@
       tb.appendChild(tr);
     }
     tbl.appendChild(tb);
-    return tbl;
+    const w = mk('div', 'table-wrap'); w.appendChild(tbl);   /* telefon: tabela klizi u svom okviru, ne siri stranu */
+    return w;
   }
 
   function leadLine(rows) {

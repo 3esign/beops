@@ -19,7 +19,7 @@
   const STR = {
     sr: { title: 'Grad misli naglas', sub: 'Svaki impuls je jedno stvarno merenje koje je Beograd već objavio. Nijedno nije izmišljeno.',
       repriza: 'Repriza 24 h', uzivo: 'Uživo', planovi: 'Planovi i javni uvidi', toplota: 'Toplota blokova',
-      reprizaNote: 'REPRIZA — broj impulsa po satu je stvaran; trenutak unutar sata je raspoređen.',
+      reprizaNote: 'REPRIZA — broj impulsa po satu je stvaran; trenutak unutar sata je raspoređen. Prozor', prijem: 'nosi samo vreme prijema (prazan prsten; vreme merenja nepoznato)',
       uzivoNote: 'UŽIVO — svetli samo ono što je stiglo od poslednje provere.', impulsa: 'impulsa', od: 'od',
       stao: 'DOTOK STAO', kasni: 'dotok kasni', tece: 'dotok teče', nema: 'nema podataka', kes: 'KEŠ iz',
       sledeci: 'sledeći paket oko', tisina: 'Između paketa nema novih prijema — ekran ne glumi tok.',
@@ -27,7 +27,7 @@
       projektor: 'Projektor (P)', granice: 'Šta ovaj prikaz ne zna', nzKol: 'dana merenja (potrebno)', preostalo: 'preostalo', min: 'min', kraj: 'Kraj prozora', izvan: 'tokova izvan kadra', nemaMreze: 'Nema mreže — prikaz iz keša, ne uživo.', sedam: 'prihvaćeno : odbijeno, poslednjih 7 dana', reke: 'Reke', rekeVer: 'javno dobro' },
     en: { title: 'The city thinks aloud', sub: 'Every pulse is one real measurement Belgrade has already published. None is invented.',
       repriza: 'Replay 24 h', uzivo: 'Live', planovi: 'Plans and public consultations', toplota: 'Block heat',
-      reprizaNote: 'REPLAY — pulses per hour are real; the moment inside the hour is distributed.',
+      reprizaNote: 'REPLAY — pulses per hour are real; the moment inside the hour is distributed. Window', prijem: 'carry reception time only (hollow ring; measurement time unknown)',
       uzivoNote: 'LIVE — only what arrived since the last check lights up.', impulsa: 'pulses', od: 'of',
       stao: 'INFLOW STOPPED', kasni: 'inflow late', tece: 'inflow running', nema: 'no data', kes: 'CACHE from',
       sledeci: 'next packet in about', tisina: 'No receptions between packets — the screen does not fake a stream.',
@@ -43,32 +43,38 @@
   /* ── čiste funkcije (testirane u tools/v2/test_puls.js) ── */
   function hist(t) { if (Array.isArray(t[5])) return t[5]; const s = t[4], o = []; for (let k = 0; k < 24; k++) o.push(parseInt(s.charAt(k) || '0', 36) || 0); return o; }
   function totalImpulsa(d) { let n = 0; for (const t of d.tokovi) for (const c of hist(t)) n += c; return n; }
-  /* Repriza: slot h (0 = najstariji sat) pokriva [h/24, (h+1)/24) trajanja; n impulsa ravnomerno uz pomak toka. */
+  /* Prozor reprize [od, do] u ms: od = najstariji sat, do = presek as_of (tekući sat je nepotpun). */
+  function prozor(d) { const od = Date.parse(d.sati_kraj) - 828e5, a = Date.parse(d.as_of), pun = od + 864e5; return [od, a > od && a < pun ? a : pun]; }
+  /* Repriza: f = udeo prozora; slot h pokriva svoj sat, poslednji samo do preseka; n impulsa ravnomerno uz pomak toka. */
   function reprizaDogadjaji(d) {
-    const ev = [];
+    const ev = [], [od, dk] = prozor(d), W = dk - od;
     for (const t of d.tokovi) {
       const h = hist(t);
       for (let s = 0; s < 24; s++) {
         const n = h[s]; if (!n) continue;
-        const jit = ((t[0] * 37 + s * 101) % 97) / 97;
-        for (let k = 0; k < n; k++) ev.push([(s + (k + jit) / n) / 24, t[0]]);
+        const a = s * 36e5, len = Math.min(36e5, W - a), jit = ((t[0] * 37 + s * 101) % 97) / 97;
+        for (let k = 0; k < n; k++) ev.push([(a + (k + jit) / n * len) / W, t[0]]);
       }
     }
     ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
     return ev;
   }
-  /* Uživo: razlika dva čitanja. Isti sat → porast poslednjeg slota; novi sat → novi slot + moguć porast prethodnog. */
+  /* Uživo: porast SVAKOG preklopljenog sata (kasne dopune se broje) + ceo novi sat. Tok = indeks samo uz isti
+     tokovi_potpis; inače sid|lat|lon|redni broj (lista tokova se promenila). */
   function novoStiglo(a, b) {
     const out = [];
     if (!a || !b) return out;
-    const pa = new Map(a.tokovi.map(t => [t[0], hist(t)]));
-    const istiSat = a.sati_kraj === b.sati_kraj;
-    for (const t of b.tokovi) {
-      const o = pa.get(t[0]); if (!o) continue;
-      const n = hist(t);
-      let delta = istiSat ? n[23] - o[23] : n[23] + Math.max(0, n[22] - o[23]);
-      for (let k = 0; k < Math.max(0, delta); k++) out.push(t[0]);
-    }
+    const sh = Math.round((Date.parse(b.sati_kraj) - Date.parse(a.sati_kraj)) / 36e5);
+    if (!(sh >= 0)) return out;
+    const isti = a.tokovi_potpis && a.tokovi_potpis === b.tokovi_potpis;
+    const K = d => { const c = {}; return d.tokovi.map(t => { if (isti) return t[0]; const k = t[1] + '|' + t[2] + '|' + t[3]; c[k] = (c[k] || 0) + 1; return k + '|' + c[k]; }); };
+    const ka = K(a), kb = K(b), pa = new Map(a.tokovi.map((t, j) => [ka[j], hist(t)]));
+    b.tokovi.forEach((t, j) => {
+      const o = pa.get(kb[j]); if (!o) return;
+      const n = hist(t); let delta = 0;
+      for (let s = 0; s < 24; s++) delta += s + sh < 24 ? Math.max(0, n[s] - o[s + sh]) : n[s];
+      for (let k = 0; k < delta; k++) out.push(t[0]);
+    });
     return out;
   }
   function dotokStanje(d, sada) {
@@ -147,7 +153,7 @@
     side.append(nz, eu, ro, mi, vr, gr); for (const b of [bBox, ro, vr, gr]) b.classList.add('pz-nonproj');
 
     const ctx = canvas.getContext('2d');
-    let izvan = 0, byId = new Map(), W = 0, H = 0, proj = null, dpr = 1, ev = [], evIdx = 0, started = 0, fired = 0, pulses = [], lastFetchOk = true, dirty = true, pj = false, tema0 = null, mapa = null, rekePut = [];
+    let izvan = 0, byId = new Map(), tuS = new Set(), W = 0, H = 0, proj = null, dpr = 1, ev = [], evIdx = 0, started = 0, fired = 0, pulses = [], lastFetchOk = true, dirty = true, pj = false, tema0 = null, mapa = null, rekePut = [];
     const K = () => (pj ? 1.7 : 1);
 
     function fit() {
@@ -167,7 +173,8 @@
         rekePut.push([p, f.properties.name, lab]);
       }
     }
-    function fmtT(ms) { return new Date(ms).toLocaleTimeString('sr-Latn-RS', { hour: '2-digit', minute: '2-digit' }); }
+    function fmtT(ms) { return new Date(ms).toLocaleString('sr-Latn-RS', { timeZone: 'Europe/Belgrade', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }); }
+    function napomena() { const T = L(); if (mode !== 'repriza' || !D) return T.uzivoNote; const [od, dk] = prozor(D), z = D.prozor || {}; return T.reprizaNote + ' ' + fmtT(od) + ' – ' + fmtT(dk) + (z.po_prijemu ? ' · ' + z.po_prijemu + ' ' + T.prijem : ''); }
 
     function sideFill() {
       if (!D) return;
@@ -250,7 +257,7 @@
       if (mode === 'repriza' && D) {
         const f = Math.min(1, (now - started) / REPLAY_MS);
         while (evIdx < ev.length && ev[evIdx][0] <= f) { spawn(ev[evIdx][1]); evIdx++; fired++; }
-        const virt = Date.parse(D.sati_kraj) - 23 * 3600e3 + f * 24 * 3600e3;
+        const [od, dk] = prozor(D), virt = od + f * (dk - od);
         big.textContent = String(fired); bigSub.textContent = T.od + ' ' + ev.length + ' ' + T.impulsa + ' · ' + fmtT(virt);
         if (f >= 1 && now - started > REPLAY_MS + 4000) { started = now; evIdx = 0; fired = 0; }
       }
@@ -261,7 +268,7 @@
         const [x, y] = proj(p[0][2], p[0][3]);
         ctx.globalAlpha = 1 - age; ctx.strokeStyle = boja(p[0][1]); ctx.fillStyle = boja(p[0][1]); ctx.lineWidth = 1.5 * K();
         ctx.beginPath(); ctx.arc(x, y, (3 + age * 16) * K(), 0, 6.3); ctx.stroke();
-        ctx.beginPath(); ctx.arc(x, y, (3.2 * (1 - age) + 1.5) * K(), 0, 6.3); ctx.fill();
+        if (!tuS.has(p[0][0])) { ctx.beginPath(); ctx.arc(x, y, (3.2 * (1 - age) + 1.5) * K(), 0, 6.3); ctx.fill(); }
       }
       ctx.globalAlpha = 1; pulses = keep;
       if (mode === 'uzivo' && D) {
@@ -274,8 +281,9 @@
 
     function setMode(m) {
       mode = m; bR.setAttribute('aria-pressed', String(m === 'repriza')); bU.setAttribute('aria-pressed', String(m === 'uzivo'));
-      note.textContent = m === 'repriza' ? L().reprizaNote : L().uzivoNote; pulses = [];
+      pulses = [];
       if (m === 'repriza' && D) { ev = reprizaDogadjaji(D); evIdx = 0; fired = 0; started = performance.now(); }
+      note.textContent = napomena();
       if (m === 'uzivo' && D) { big.textContent = '0'; fired = 0; bigSub.textContent = ''; }
       kick();
     }
@@ -301,7 +309,7 @@
       const st = izKesa ? 'stao' : dotokStanje(nov, Date.now());
       banner.hidden = st !== 'stao' && !izKesa;
       banner.textContent = izKesa ? L().nemaMreze + ' ' + L().kes + ' ' + nov.generisano : L().stao + ' — ' + nov.generisano;
-      byId = new Map(nov.tokovi.map(t => [t[0], t]));
+      byId = new Map(nov.tokovi.map(t => [t[0], t])); tuS = new Set(nov.tokovi_tu || []); note.textContent = napomena();
       if (!ev.length || !stari || stari.as_of !== nov.as_of) { ev = reprizaDogadjaji(nov); if (mode === 'repriza') { evIdx = 0; fired = 0; started = performance.now(); } }
       sideFill(); drawBreath(); fit(); kick();
     }
@@ -314,7 +322,7 @@
     const onResize = () => { fit(); drawBreath(); };
     window.addEventListener('resize', onResize);
     const onVis = () => kick(); document.addEventListener('visibilitychange', onVis);
-    bR.setAttribute('aria-pressed', 'true'); bU.setAttribute('aria-pressed', 'false'); note.textContent = L().reprizaNote;
+    bR.setAttribute('aria-pressed', 'true'); bU.setAttribute('aria-pressed', 'false'); note.textContent = napomena();
     fit(); ucitaj(); jf('state/rizik-opstine.json').then(x => { extra.rizik = x; sideFill(); }).catch(() => { /* panel ostaje prazan */ }); jf('state/ne-zna.json').then(x => { extra.nezna = x; sideFill(); }).catch(() => { /* kadar kaze: nepoznato */ }); jf('state/misli-7d.json').then(x => { extra.misli7 = x; sideFill(); }).catch(() => { /* bez brojke 7 dana */ }); jf('state/mapa.json').then(x => { if (!x.basemap) return; mapa = x; rekeBuild(); dirty = true; }).catch(() => { /* karta bez reka */ }); poll = setInterval(() => { if (inRoute()) ucitaj(); }, POLL_MS);
     if (cleanup) cleanup();
     cleanup = () => { if (pj) setProj(false); window.removeEventListener('keydown', onKey); cancelAnimationFrame(raf); raf = 0; clearInterval(poll); window.removeEventListener('resize', onResize); document.removeEventListener('visibilitychange', onVis); };
@@ -323,5 +331,5 @@
   }
 
 VIEWS.puls = render;   /* app.js se učitava pre ovog modula (defer redosled) */
-  if (typeof window !== 'undefined') window.__PULS_T = { hist, totalImpulsa, reprizaDogadjaji, novoStiglo, dotokStanje };
+  if (typeof window !== 'undefined') window.__PULS_T = { hist, totalImpulsa, prozor, reprizaDogadjaji, novoStiglo, dotokStanje };
 })();

@@ -18,9 +18,22 @@ function viewOrganizam(root) {
 
   root.appendChild(el('h2', null, T().izvoriTitle));
   root.appendChild(el('p', 'sub', T().izvoriSub));
-  root.appendChild(mkTable([T().izvorCol, T().oblastCol, T().starostCol],
+  root.appendChild(mkTable([T().izvorCol, T().oblastCol, T().starostCol, T().stanjeCol],
     ((STATE.organizam && STATE.organizam.sources) || []).slice(0, 40).map(s =>
-      [s.name, s.domain || '', s.reception_age_minutes == null ? '—' : s.reception_age_minutes + ' min'])));
+      [s.name, s.domain || '', s.reception_age_minutes == null ? '—' : s.reception_age_minutes + ' min', izvorStanje(s)])));
+}
+/* 12.12.2026 (S76): starost je poslednje DOBRO čitanje; stanje kaže i kako je prošao poslednji pokušaj,
+   pa izvor koji tri puta zaredom ne može da se pročita ne izgleda kao aktivan i svež. */
+function izvorStanje(s) {
+  const t = T();
+  const parts = [({ active: t.izvAktivan, failing: t.izvNeuspeh, paused: t.izvPauziran, blocked: t.izvBlokiran,
+    silent: t.izvTih })[s.status] || t.statusUnknown];
+  const o = s.last_attempt_outcome;
+  if (o && o !== 'ok') parts.push(/^http_\d+$/.test(o) ? 'HTTP ' + o.slice(5) : ({ parse_error: t.ishodParse,
+    zero_rows: t.ishodPrazno, network_error: t.ishodMreza, storage_error: t.ishodSkladiste, failed: t.ishodNeuspeh })[o] || o);
+  if (s.consecutive_failed_reads > 0) parts.push(s.consecutive_failed_reads + ' ' + t.uzastopno);
+  if (s.status === 'failing' && s.last_attempt_at) parts.push(t.pokusaj + ' ' + absTime(s.last_attempt_at));
+  return parts.join(' · ');
 }
 
 /* ── Pogled: #o ─────────────────────────────────────────── */

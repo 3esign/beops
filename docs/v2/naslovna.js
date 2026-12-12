@@ -232,7 +232,9 @@
     const box = el('div', 'nv-kvorum');
     box.appendChild(el('div', 'nv-lbl', STR.kvorum));
     const boja = r => r >= .66 ? '#50ccaa' : (r >= .33 ? '#f0e641' : '#ff5050');
-    const imena = { reference: 'referentne', 'low-cost': 'građanske', mobility: 'mobilnost', environment: 'vazduh', meteo: 'meteo', hydro: 'vode' };
+    /* 12.12.2026: vesti, službe i zdravlje su ranije padale u 'environment' i brojale se kao vazduh */
+    const imena = { reference: 'referentne', 'low-cost': 'građanske', mobility: 'mobilnost', environment: 'vazduh', meteo: 'meteo', hydro: 'vode',
+      news: 'vesti', services: 'službe', health: 'zdravlje', unknown: 'nepoznato' };
     for (const d of Object.keys(kv)) {
       const v = kv[d]; if (!v || typeof v.ukupno !== 'number') continue;
       const r = v.ukupno ? v.javilo / v.ukupno : 0;
