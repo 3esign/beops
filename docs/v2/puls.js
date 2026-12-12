@@ -77,6 +77,13 @@
     });
     return out;
   }
+  function formatRazlog(r) { return Array.isArray(r) ? r.filter(Boolean).join('; ') : String(r || ''); }
+  function brojRazlog(r, lang) {
+    const parts = Array.isArray(r) ? r : String(r || '').split(/;\s*/);
+    const m = parts.map(x => /^number (\S+) belongs to (.+), not (.+)$/.exec(String(x).trim())).find(Boolean);
+    return m ? (lang === 'en' ? m[0] : 'broj ' + m[1] + ' pripada ' + m[2] + ', ne ' + m[3]) : null;
+  }
+
   function dotokStanje(d, sada) {
     if (!d) return 'nema';
     const age = (sada - Date.parse(d.generisano)) / 1000;
@@ -193,8 +200,7 @@
         let n = 0;
         for (const m of D.misli) {
           if (n >= 2) break; if (m.stanje !== 'rejected') continue;
-          const r = [].concat(m.razlog || []).map(x => /^number (\S+) belongs to (.+), not (.+)$/.exec(String(x))).find(Boolean); if (!r) continue;
-          const tx = (typeof LANG !== 'undefined' && LANG === 'en') ? r[0] : 'broj ' + r[1] + ' pripada ' + r[2] + ', ne ' + r[3];
+          const tx = brojRazlog(m.razlog, (typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'sr'); if (!tx) continue;
           const d = el('div', 'pz-th rej'); d.appendChild(el('b', null, (m.glas || '') + ' · ' + L().odbijena)); d.appendChild(el('p', null, tx)); mi.appendChild(d); n++;
         }
         return;
@@ -202,7 +208,7 @@
       for (const m of D.misli.slice(0, 6)) {
         const rej = m.stanje === 'rejected', d = el('div', 'pz-th' + (rej ? ' rej' : ''));
         d.appendChild(el('b', null, (m.glas || '') + ' · ' + (rej ? L().odbijena : L().prihvacena)));
-        d.appendChild(el('p', null, rej && m.razlog ? m.razlog : m.tekst)); mi.appendChild(d);
+        d.appendChild(el('p', null, rej && m.razlog ? formatRazlog(m.razlog) : m.tekst)); mi.appendChild(d);
       }
       vr.textContent = ''; vr.appendChild(el('h3', null, L().vrata));
       const ul = el('ul'); for (const z of D.zatvorena_vrata.slice(0, 12)) ul.appendChild(el('li', null, z.sid + ' · ' + z.ime + ' · ' + z.dozvola)); vr.appendChild(ul);
@@ -331,5 +337,5 @@
   }
 
 VIEWS.puls = render;   /* app.js se učitava pre ovog modula (defer redosled) */
-  if (typeof window !== 'undefined') window.__PULS_T = { hist, totalImpulsa, prozor, reprizaDogadjaji, novoStiglo, dotokStanje };
+  if (typeof window !== 'undefined') window.__PULS_T = { hist, totalImpulsa, prozor, reprizaDogadjaji, novoStiglo, dotokStanje, formatRazlog, brojRazlog };
 })();

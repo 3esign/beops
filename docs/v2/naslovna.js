@@ -21,7 +21,8 @@
     stanica: 'stanica',
     mapa: 'Grad na mapi',
     legendaStanja: { observed: 'izmereno', estimated: 'procenjeno', untimed: 'bez sata', unavailable: 'nema podatka' },
-    kvorum: 'Koliko grada javlja (prozor 60 min)',
+    kvorum: 'Koliko grada javlja (u svom ritmu)',
+    kvorumEn: 'City reporting (within cadence)',
     moqli: 'Mogu li danas',
     odluke: { DA: 'DA', OPREZ: 'OPREZ', NE: 'NE', NEZNAM: 'Ne znam' },
     boje: { DA: '#50ccaa', OPREZ: '#f0e641', NE: '#ff5050', NEZNAM: '#e6e6e6' },
@@ -229,12 +230,16 @@
   }
 
   function kvorumTraka(kv) {
+    const en = (typeof LANG !== 'undefined' && LANG === 'en');
     const box = el('div', 'nv-kvorum');
-    box.appendChild(el('div', 'nv-lbl', STR.kvorum));
+    box.appendChild(el('div', 'nv-lbl', en ? STR.kvorumEn : STR.kvorum));
     const boja = r => r >= .66 ? '#50ccaa' : (r >= .33 ? '#f0e641' : '#ff5050');
     /* 12.12.2026: vesti, službe i zdravlje su ranije padale u 'environment' i brojale se kao vazduh */
-    const imena = { reference: 'referentne', 'low-cost': 'građanske', mobility: 'mobilnost', environment: 'vazduh', meteo: 'meteo', hydro: 'vode',
-      news: 'vesti', services: 'službe', health: 'zdravlje', unknown: 'nepoznato' };
+    const imena = en
+      ? { reference: 'reference', 'low-cost': 'citizen', mobility: 'mobility', environment: 'air', meteo: 'weather', hydro: 'water',
+          news: 'news', services: 'services', health: 'health', unknown: 'unknown' }
+      : { reference: 'referentne', 'low-cost': 'građanske', mobility: 'mobilnost', environment: 'vazduh', meteo: 'meteo', hydro: 'vode',
+          news: 'vesti', services: 'službe', health: 'zdravlje', unknown: 'nepoznato' };
     for (const d of Object.keys(kv)) {
       const v = kv[d]; if (!v || typeof v.ukupno !== 'number') continue;
       const r = v.ukupno ? v.javilo / v.ukupno : 0;
@@ -318,5 +323,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 
-  window.BEOPS_NASLOVNA = { osvezi: osvezi };
+  window.BEOPS_NASLOVNA = { osvezi: osvezi, kvorumTraka: kvorumTraka };
 })();
