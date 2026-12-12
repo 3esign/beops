@@ -167,6 +167,22 @@ network(nodes,nodes.flatMap((n,i)=>[[i,5,.47+rand()*1.52],[i,(i+4)%12,.35+rand()
 const heat=dots([nodes[4][0],.26,nodes[4][1]],[1,.28,.065],530,1);
 const ring=lines(Array.from({length:96},(_,i)=>[i,i+1].flatMap(t=>[Math.cos(t*Math.PI/48),0,Math.sin(t*Math.PI/48)])).flat(),0xff9a59,.86);
 ring.position.set(nodes[4][0],.116,nodes[4][1]);
+// Čin 09: tri sloja istog uzorka 400 × 400 m iznad Belvila. Gornji (obuhvat plana) je namerno prazan isprekidan okvir.
+const stack=new T.Group();scene.add(stack);
+{
+ const [bx,bz]=nodes[4],s=.2,cols=[0xff8a4a,0x4fd77f,0xeaf4ff];
+ const seg=(arr,col,op)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(arr,3));const m=new T.LineSegments(g,new T.LineBasicMaterial({color:col,transparent:true,opacity:op,depthWrite:false}));m.frustumCulled=false;stack.add(m)};
+ const corner=[[-s,-s],[s,-s],[s,s],[-s,s]];
+ stackY.forEach((y,k)=>{
+  {const g=new T.PlaneGeometry(2*s,2*s);g.rotateX(-Math.PI/2);const m=new T.Mesh(g,new T.MeshBasicMaterial({color:cols[k],transparent:true,opacity:[.5,.34,.08][k],side:T.DoubleSide,depthWrite:false}));m.position.set(bx,y,bz);stack.add(m)}
+  const edge=[];
+  corner.forEach(([a,b],i)=>{const [c,d]=corner[(i+1)%4],n=k<2?1:9;
+   for(let j=0;j<n;j++){const u=j/n,v=(j+(k<2?1:.55))/n;edge.push(bx+a+(c-a)*u,y,bz+b+(d-b)*u,bx+a+(c-a)*v,y,bz+b+(d-b)*v)}});
+  seg(edge,cols[k],.95)
+ });
+ seg(corner.flatMap(([a,b])=>[bx+a,.02,bz+b,bx+a,stackY[2],bz+b]),0xbfe8ff,.3);
+ seg(corner.flatMap(([a,b],i)=>{const [c,d]=corner[(i+1)%4];return [bx+a,.03,bz+b,bx+c,.03,bz+d]}),0xff8a4a,.8);
+}
 let W,H;
 return (v,t,w,h,offset,mode,light)=>{
  if(W!==w||H!==h){W=w;H=h;gl.setPixelRatio(Math.min(devicePixelRatio,1.65,Math.sqrt(2800000/(w*h))));gl.setSize(w,h,false)}
@@ -180,7 +196,7 @@ return (v,t,w,h,offset,mode,light)=>{
   const attr=pulse.geometry.attributes.position;
   streams.forEach((curve,i)=>{curve.getPoint((t*(.085+.025*(i%5))+i*.417)%1,pt);attr.setXYZ(i,pt.x,pt.y,pt.z)});attr.needsUpdate=true;
  });
- ring.visible=heat.visible=mode===0;ring.scale.setScalar(.16+.29*((t*.53)%1));ring.material.opacity=1-(t*.53)%1;
+ stack.visible=!free&&!cover&&chapter===8;ring.visible=heat.visible=mode===0;ring.scale.setScalar(.16+.29*((t*.53)%1));ring.material.opacity=1-(t*.53)%1;
  gl.render(scene,cam);
  return (x,z,y=.23)=>{pt.set(x,y,z).project(cam);return [(pt.x+1)*w/2,(1-pt.y)*h/2,pt.z<1&&pt.z>0]};
 }

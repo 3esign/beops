@@ -73,3 +73,28 @@ input{accent-color:var(--mint);width:100%;margin:14px 0}output{display:block;min
 @media(max-height:600px) and (orientation:landscape){#stamp{bottom:17%;left:70%;font-size:10px;padding:6px 9px}}
 @media(max-width:380px){#stamp{font-size:10px}#mode{font-size:0;gap:0}#actions{gap:10px}#actions button{font-size:12px}#actions .mint{padding:0 12px}#detail{font-size:12px}}
 
+
+.cover h1{font-size:clamp(30px,3.45vw,62px);line-height:1.05;letter-spacing:-.04em;margin:.5em 0 .45em}
+#chain{display:flex;flex-wrap:wrap;align-items:center;gap:7px 5px;margin-top:2.6vh;max-width:36em}#chain[hidden]{display:none}
+#chain b{font:600 13px Arial;letter-spacing:.01em;padding:6px 12px;border-radius:30px;border:1px solid var(--mint);color:var(--mint);white-space:nowrap}
+#chain b.on{background:var(--mint);color:#032326}.day #chain b.on{color:#fff}#chain i{font-style:normal;color:var(--sub)}#chain small{flex-basis:100%;font-size:11px;font-weight:500;margin-top:2px}
+#speak[hidden]{display:none}
+.pin.side:before,.pin.side:after{display:none}
+#tbl{display:grid;gap:5px;margin:8px 0 14px}#tbl div{display:grid;grid-template-columns:8.2em 5.2em 1fr 2.6em;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+#tbl b{font-weight:600;color:var(--hot);text-align:right}#tbl i{height:7px;background:var(--line);border-radius:4px;overflow:hidden}#tbl u{display:block;height:100%;background:var(--mint)}#tbl em{font:12px Consolas,monospace;font-style:normal;color:var(--sub)}#tbl .sel span{color:var(--ink);font-weight:700}
+#notes{position:fixed;z-index:6;right:0;top:0;bottom:0;width:min(450px,100vw);background:var(--bg);border-left:1px solid var(--line);display:flex;flex-direction:column;user-select:text;box-shadow:-18px 0 50px #0006}
+#notes[hidden]{display:none}
+#nbar{display:flex;align-items:center;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}#nbar span{flex:1}
+#nbar button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);flex-shrink:0}#nbar button[hidden]{display:none}#nbar button:hover{border-color:var(--mint)}
+#nbar #clock{width:auto;padding:0 14px;border-radius:22px;font:600 16px Consolas,monospace;letter-spacing:.02em}
+#clock.run{border-color:var(--mint);color:var(--mint)}#nbar #clock.late{border-color:var(--hot);color:var(--hot)}#nsize{font-weight:700}
+#ntext{--say:17px;overflow:auto;padding:16px 22px 60px;font-size:var(--say);line-height:1.5;flex:1}
+#ntext h3{font:bold 11px Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--mint);margin:22px 0 6px}
+#ntext p{margin:0 0 10px;color:var(--muted)}#ntext .say{color:var(--ink);font-size:1.14em;line-height:1.48}#ntext .guard{color:var(--hot)}
+.nhead{font-size:1.5em;font-weight:600;letter-spacing:-.03em;display:flex;gap:12px;align-items:baseline}.nhead b{font:bold 14px Consolas,monospace;color:var(--mint);letter-spacing:.04em}
+.nmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}.nmeta span{font:12px Consolas,monospace;color:var(--sub);border:1px solid var(--line);border-radius:20px;padding:3px 10px}
+.who{display:inline-block;font:bold 11px Arial;font-style:normal;letter-spacing:.1em;padding:3px 9px;border-radius:20px;background:var(--mint);color:#032326;margin-right:8px;vertical-align:.12em}.who.D{background:var(--hot)}.day .who{color:#fff}
+.speaker #notes{width:100vw;border:0;box-shadow:none}.speaker #ntext{--say:20px;padding-left:max(22px,calc(50vw - 430px));padding-right:max(22px,calc(50vw - 430px))}
+.speaker header,.speaker footer,.speaker main,.speaker #maptools,.speaker #stage,.speaker #shade,.speaker #pins,.speaker #stamp,.speaker #free{display:none}
+@media(max-width:1024px) and (orientation:portrait){.cover h1{font-size:clamp(25px,7.4vw,46px);line-height:1.08}#chain{margin-top:1.5vh;gap:5px 3px}#chain b{font-size:11px;padding:4px 8px}#chain small{font-size:10px}#nbar{padding:10px;gap:5px}#nbar button{width:36px;height:36px}#nbar #clock{font-size:14px;padding:0 10px}#ntext{padding-top:14px}.speaker #ntext{--say:18px}#tbl div{grid-template-columns:7.4em 4.8em 1fr 2.4em;font-size:13px;gap:7px}}
+@media(max-height:600px) and (orientation:landscape){.cover h1{font-size:7vh}#chain{margin-top:1.4vh}#chain b{font-size:10px;padding:3px 7px}#chain small{display:none}}
