@@ -51,7 +51,7 @@ const front={
   "sr": [
     "GUL26 · Arhitektonski fakultet, Beograd · 14.12.2026.",
     "BEOPS –|od ponovne upotrebe urbanih podataka do redizajna grada",
-    "Grad već meri sebe. Mozak grada je zamisao programa koji te podatke čita zajedno i neprekidno. BEOPS je njen prvi korak za Beograd, star sto dana: pokazujemo zamisao, ono što danas radi i ono što tek treba da nauči.",
+    "Grad već meri sebe. Mozak grada je radna analogija za program koji te podatke čita zajedno i neprekidno, povezuje ih, tumači i kritički preispituje. BEOPS je njen prvi prototip za Beograd: pokazujemo zamisao, ono što danas radi i ono što još nije izmereno.",
     "Grad koji misli"
   ]
 };

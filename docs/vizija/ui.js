@@ -14,7 +14,7 @@ const mobile=()=>innerWidth<=1024&&innerHeight>innerWidth;
 let lang='sr',w=words.sr,chapter=0,cover=true,dateIndex=1,free=false,layer=0,light=false,target,view,pins=[],renderScene,frameTime=0,dirty=true;
 let scriptOpen=!speaker&&new URLSearchParams(location.search).has('tekst'),notesOpen=speaker,quiet=false,clock={run:false,t0:0,acc:0},sayStep=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const bus=self.BroadcastChannel?new BroadcastChannel('beops-vizija-v6'):null;
+const bus=self.BroadcastChannel?new BroadcastChannel('beops-vizija-v7'):null;
 function tell(){if(bus&&!quiet)bus.postMessage({cover,slide,dateIndex,clock})}
 function number(x,n=2){return x.toFixed(n).replace('.',lang==='sr'||lang==='de'?',':'.')}
 const temp=x=>number(x)+' °C',fmt=s=>new Date(s+'T12:00Z').toLocaleDateString(lang==='sr'?'sr-Latn':lang,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
@@ -269,11 +269,11 @@ if(bus&&speaker)bus.postMessage('hello');
  if(speaker){body.dataset.ready='speaker';return}
  try{
   if(!el('city').getContext('webgl2',{antialias:true}))throw new Error('WebGL2');
-  renderScene=(await import('./world.js?v=60')).init(el('city'));body.dataset.ready='3d';
+  renderScene=(await import('./world.js?v=70')).init(el('city'));body.dataset.ready='3d';
  }catch(err){
   console.warn('Simplified view',err.message);
   let canvas=document.createElement('canvas');canvas.id='city';el('city').replaceWith(canvas);
-  renderScene=(await import('./simple.js?v=60')).init(canvas);body.dataset.ready='simple';
+  renderScene=(await import('./simple.js?v=70')).init(canvas);body.dataset.ready='simple';
  }
  requestAnimationFrame(frame)
 })();
