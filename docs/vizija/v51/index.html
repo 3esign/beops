@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="sr-Latn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050d19">
+<meta name="robots" content="noindex">
+<title>BEOPS – od ponovne upotrebe urbanih podataka do redizajna grada</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css?v=50">
+<body>
+<div id="stage" tabindex="0"><canvas id="city"></canvas></div>
+<div id="shade"></div>
+<div id="pins"></div>
+<header>
+ <button id="home" aria-label="BEOPS"><svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 2 37 11.5 20 21 3 11.5Z M3 19.5 20 29 37 19.5 M3 27.5 20 37 37 27.5"/><path d="M3 19.5 10 15.5M30 15.5 37 19.5 M3 27.5 10 23.5M30 23.5 37 27.5"/></svg>BEOPS</button>
+ <div id="chapter"></div><div class="top">
+ <button id="lang" class="flat">SR</button>
+ <button id="speak" data-icon="note"></button>
+ <button id="theme" data-icon="sun"></button>
+ <button id="full" data-icon="full"></button>
+ <button id="menu" data-icon="menu"></button>
+ </div>
+</header>
+<main aria-live="polite"></main>
+<div id="maptools">
+ <button id="reset"><svg viewBox="0 0 40 40" width="42" height="42" id="needle"><path d="M20 6 26 33 20 27 14 33Z" fill="var(--mint)"/><path d="M20 6V27L26 33Z" fill="#1e969a"/></svg></button>
+ <button id="plus" data-icon="plus"></button><button id="minus" data-icon="minus"></button>
+</div>
+<div id="free"><div id="layers"></div><div id="tip"></div></div>
+<div id="source"></div><footer>
+ <div class="step"><button id="prev" data-icon="left"></button><button id="next" data-icon="right"></button><b id="num">01</b><div id="rail"></div><small id="total">16</small></div>
+ <button id="manual" data-icon="mouse"></button><button id="detail"></button>
+ <button id="mode"></button>
+</footer>
+<aside id="notes" hidden>
+ <div id="nbar"><button id="clock"></button><button id="nreset" data-icon="undo" title="Vrati sat na nulu" aria-label="Vrati sat na nulu"></button><span></span><button id="nsize" title="Veličina teksta" aria-label="Veličina teksta">A</button><button id="nprev" data-icon="left" title="Prethodni prikaz" aria-label="Prethodni prikaz"></button><button id="nnext" data-icon="right" title="Sledeći prikaz" aria-label="Sledeći prikaz"></button><button id="npop" data-icon="pop" title="Otvori u posebnom prozoru" aria-label="Otvori u posebnom prozoru"></button><button id="nclose" data-icon="close" title="Zatvori" aria-label="Zatvori"></button></div>
+ <div id="ntext"></div>
+</aside>
+<aside id="script" hidden><div id="smeta"></div><div id="ssay"></div><div id="sside"></div><button id="sclose" data-icon="close" title="Sakrij tekst (N)" aria-label="Sakrij tekst"></button></aside>
+<dialog id="panel"><button id="close" data-icon="close"></button><section></section></dialog>
+<script src="data.js?v=50"></script><script src="copy.js?v=50"></script><script src="prica.js?v=50"></script><script src="scenes.js?v=50"></script><script src="ui.js?v=50"></script>
+</body></html>

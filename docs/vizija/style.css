@@ -308,4 +308,64 @@ main tr>:last-child{text-align:right}main td:last-child{color:var(--mint)}
  .script #script>#sside{padding-right:48px}
  #chapter{font-size:11px}
 }
-
+/* GUL26 · v6: stepenice, raniji primeri, pet pitanja, oslonci poverenja i makete uma */
+body[data-scene=brain]:not(.explore) #shade,body[data-scene=smart]:not(.explore) #shade{background:linear-gradient(115deg,var(--bg) 35%,color-mix(in srgb,var(--bg) 79%,transparent))}
+main ol{list-style:none;padding:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0 3.2%;counter-reset:step;font-size:.9em}
+.steps li{counter-increment:step;position:relative;border-top:1px solid var(--line);padding:.62em 0 .7em 2.1em;line-height:1.2}
+.steps li:before{content:counter(step);position:absolute;left:0;top:.72em;font:normal .72em Consolas,monospace;color:var(--muted)}
+.steps b{display:block;font-weight:700;letter-spacing:-.02em}
+.steps i{font-style:normal;font-size:.8em;color:var(--mint)}
+.steps .part{color:var(--muted)}.steps .no{color:var(--hot)}
+.cases{display:grid}
+.cases>div{display:grid;grid-template-columns:27% 1fr;gap:0 2%;border-top:1px solid var(--line);align-items:center;padding:.62em 0;font-size:.92em}
+.cases>div:last-child{border-bottom:1px solid var(--line)}
+.cases b{font-size:1.1em}
+.voices.short{height:58%}
+.five{display:flex;counter-reset:five;font-size:.9em;margin:.6em 0}
+.five li{counter-increment:five;position:relative;flex:1;padding:1.5em .8em 0 0;line-height:1.24;font-weight:600}
+.five li:before{position:absolute;content:'';left:0;right:0;top:0;height:2px;background:var(--line)}
+.five li:after{position:absolute;content:counter(five);left:0;top:-.72em;width:1.5em;height:1.5em;border-radius:50%;background:var(--mint);color:var(--bg);font:bold .72em/1.5em Consolas,monospace;text-align:center}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:0 5%;font-size:.86em}
+.quad>div{border-top:1px solid var(--line);padding:.7em 0 .9em;color:var(--muted);line-height:1.28}
+.quad b{display:block;font-size:1.22em;color:var(--ink);margin-bottom:.22em}
+.makete{display:flex;font-size:.74em;margin-top:.9em}
+.makete li{position:relative;flex:1;padding:1.3em .5em 0 0;line-height:1.22;color:var(--ink)}
+.makete li:before{position:absolute;content:'';left:0;right:0;top:0;height:2px;background:var(--line)}
+.makete li:last-child:before{right:60%}
+.makete li:after{position:absolute;content:'';left:0;top:-.34em;width:.74em;height:.74em;border-radius:50%;background:var(--mint)}
+.makete b{display:block;font:normal .84em Consolas,monospace;color:var(--muted);letter-spacing:.02em;margin-bottom:.3em}
+.trio{display:grid;grid-template-columns:27% 40% 1fr;gap:0 3.5%;font-size:.86em;border-top:1px solid var(--line);padding-top:1em}
+.trio strong{margin-bottom:.3em}
+[data-scene=whole] main>.places{justify-content:flex-start;gap:0 .4em;color:var(--muted);padding:0}
+@media(prefers-reduced-motion:no-preference){
+ .steps li,.five li,.makete li,.cases>div,.quad>div{animation:enter .4s both .2s}
+ .steps li:nth-child(n+4),.five li:nth-child(n+3),.makete li:nth-child(n+3),.cases>div:nth-child(2),.quad>div:nth-child(n+3){animation-delay:.45s}
+ .steps li:nth-child(n+7),.five li:nth-child(n+5),.makete li:nth-child(n+6),.cases>div:last-child{animation-delay:.7s}
+}
+@media(max-width:1024px) and (orientation:portrait){
+ .steps{grid-template-columns:1fr;font-size:.8em}
+ .steps li{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;padding:.42em 0 .42em 1.7em}
+ .steps li:before{top:.56em}.steps i{white-space:nowrap}
+ .cases>div{grid-template-columns:1fr;gap:.2em;font-size:.86em;padding:.6em 0}
+ .five{flex-direction:column;gap:.5em;font-size:.86em;margin:0}
+ .five li{padding:.1em 0 .1em 2.1em}.five li:before{display:none}.five li:after{top:.05em}
+ .five br,.makete br,.quad br,.trio br,.cases br{display:none}
+ .quad{grid-template-columns:1fr;font-size:.76em}.quad>div{padding:.5em 0 .56em}
+ .makete{flex-direction:column;gap:.3em;font-size:.7em;margin:0}
+ .makete li{display:flex;gap:.8em;padding:0 0 0 1.5em;align-items:baseline}
+ .makete li:before{display:none}.makete li:after{top:.3em}
+ .makete b{margin:0;min-width:5.6em}
+ .trio{grid-template-columns:1fr;gap:.5em;font-size:.74em;padding-top:.7em}
+ .trio>div{display:flex;align-items:baseline;gap:.8em}.trio strong{margin:0;font-size:1.5em;min-width:5.9em}
+ .voices.short{height:auto}.voices.short>div{padding:.55em 0}
+ .script[data-scene=brain] main>.muted{display:none}
+ .script .steps{grid-template-columns:repeat(3,1fr);font-size:.92em;gap:0 2%}
+ .script .steps li{display:block;padding:.34em 0 .34em 1.4em}.script .steps li:before{top:.44em}.script .steps i{white-space:normal}
+ .script .cases>div{grid-template-columns:30% 1fr;font-size:.8em;padding:.4em 0}
+ .script .five{flex-direction:row;font-size:.66em;gap:0}.script .five li{padding:1.5em .5em 0 0}.script .five li:before{display:block}.script .five li:after{top:-.72em}
+ .script .quad{grid-template-columns:1fr 1fr;font-size:.66em}
+ .script .makete{flex-direction:row;font-size:.6em;gap:0}.script .makete li{display:block;padding:1.3em .3em 0 0}.script .makete li:before{display:block}.script .makete li:after{top:-.34em}.script .makete b{margin-bottom:.3em;min-width:0}
+ .script .trio{grid-template-columns:27% 40% 1fr;font-size:.7em;gap:0 3%}.script .trio>div{display:block}.script .trio strong{font-size:2em;min-width:0;margin-bottom:.2em}
+ .script .voices.short{height:58%}.script .voices.short>div{padding:0}
+}

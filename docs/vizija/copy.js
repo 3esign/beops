@@ -51,7 +51,7 @@ const front={
   "sr": [
     "GUL26 · Arhitektonski fakultet, Beograd · 14.12.2026.",
     "BEOPS –|od ponovne upotrebe urbanih podataka do redizajna grada",
-    "Grad već meri sebe. Postojeće informacione resurse grada povezujemo, analiziramo i proveravamo, i tako im dajemo novu upotrebnu vrednost.",
+    "Grad već meri sebe. Mozak grada je zamisao programa koji te podatke čita zajedno i neprekidno. BEOPS je njen prvi korak za Beograd, star sto dana: pokazujemo zamisao, ono što danas radi i ono što tek treba da nauči.",
     "Grad koji misli"
   ]
 };
@@ -78,7 +78,7 @@ const extra={
       ]
     },
     "air": {
-      "cap": "Presek 12.12.2026. 12.37 UTC · 9.9.–11.12.2026 · najgora stanica u opštini",
+      "cap": "Presek 13.12.2026. 19.37 UTC · 9.9.–13.12.2026 · najgora stanica u opštini",
       "head": [
         "Opština",
         "PM2,5 dana > 25",
@@ -107,14 +107,14 @@ const presek={
   "air": [
     [
       "Grocka",
-      30,
-      71,
+      32,
+      73,
       null
     ],
     [
       "Novi Beograd",
       25,
-      72,
+      74,
       [
         "Belvil",
         9.14,
@@ -124,13 +124,13 @@ const presek={
     [
       "Obrenovac",
       26,
-      73,
+      75,
       null
     ],
     [
       "Zemun",
-      24,
-      73,
+      26,
+      75,
       [
         "Donji grad",
         8.43,
@@ -140,7 +140,7 @@ const presek={
     [
       "Palilula",
       23,
-      73,
+      75,
       [
         "Krnjača",
         7.06,

@@ -14,12 +14,12 @@ const mobile=()=>innerWidth<=1024&&innerHeight>innerWidth;
 let lang='sr',w=words.sr,chapter=0,cover=true,dateIndex=1,free=false,layer=0,light=false,target,view,pins=[],renderScene,frameTime=0,dirty=true;
 let scriptOpen=!speaker&&new URLSearchParams(location.search).has('tekst'),notesOpen=speaker,quiet=false,clock={run:false,t0:0,acc:0},sayStep=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const bus=self.BroadcastChannel?new BroadcastChannel('beops-vizija-v5'):null;
+const bus=self.BroadcastChannel?new BroadcastChannel('beops-vizija-v6'):null;
 function tell(){if(bus&&!quiet)bus.postMessage({cover,slide,dateIndex,clock})}
 function number(x,n=2){return x.toFixed(n).replace('.',lang==='sr'||lang==='de'?',':'.')}
 const temp=x=>number(x)+' °C',fmt=s=>new Date(s+'T12:00Z').toLocaleDateString(lang==='sr'?'sr-Latn':lang,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 function show(title,html){$('section').innerHTML='<div class="kicker">'+title+'</div>'+html;panel.showModal();panel.scrollTop=0}
-const credit=()=>(body.dataset.ready==='simple'?'<p>'+w[28]+'</p>':'')+'<p class="stamp">'+w[24]+' · 12.12.2026 · 12:36 UTC<br>'+w[25]+'</p><small>BEOPS · Darinka Golubović Matić & Semir Poturak<br>CC BY 4.0 · <a href="https://github.com/3esign/beops" target="_blank" rel="noopener noreferrer">'+w[44]+' ↗</a></small>';
+const credit=()=>(body.dataset.ready==='simple'?'<p>'+w[28]+'</p>':'')+'<p class="stamp">'+w[24]+' · 13.12.2026 · 19:37 UTC<br>'+w[25]+'</p><small>BEOPS · Darinka Golubović Matić & Semir Poturak<br>CC BY 4.0 · <a href="https://github.com/3esign/beops" target="_blank" rel="noopener noreferrer">'+w[44]+' ↗</a></small>';
 function samples(){
  const order=snapshot.blocks.map((b,i)=>i).sort((a,b)=>snapshot.blocks[b][2]-snapshot.blocks[a][2]);
  return '<p class="stamp">'+extra[lang].table+'</p><div id="tbl">'+order.map(i=>{const [,,c,n]=snapshot.blocks[i];return '<div class="'+(i===4?'sel':'')+'"><span>'+labels[i]+'</span><b>'+temp(c)+'</b><i><u style="width:'+Math.round(n*100)+'%"></u></i><em>'+number(n)+'</em></div>'}).join('')+'</div><p class="stamp">11 '+extra[lang].reviews+'</p>'
@@ -38,7 +38,7 @@ function airTable(){
 }
 function proof(k=slide){
  const {name,more,src,widget:wd}=S[k],paired=wd==='pairs';
- show(w[4],'<h2>'+name+'</h2><p>'+more+'</p>'+(paired?'<output id="reading"></output><div id="bars"></div><input id="range" type="range" min="0" max="42" aria-label="'+w[27]+'"><small>'+w[30]+' '+method[lang]+'</small>':'')+(wd==='dn'?dayNight():'')+(wd==='tbl'?samples():'')+(wd==='air'?samples()+airTable():'')+'<p class="stamp">'+src+'</p>'+credit());
+ show(w[4],'<h2>'+name+'</h2><p>'+more+'</p>'+(paired?'<output id="reading"></output><div id="bars"></div><input id="range" type="range" min="0" max="42" aria-label="'+w[27]+'"><small>'+w[30]+' '+method[lang]+'</small>':'')+(wd==='dn'?dayNight():'')+(wd==='tbl'?samples():'')+(wd==='air'?samples()+airTable():'')+(wd==='air2'?airTable():'')+'<p class="stamp">'+src+'</p>'+credit());
  if(paired){
   let bars=el('bars'),r=el('range');
   function choose(n){
@@ -113,13 +113,13 @@ function paint(){
  const [chapterText,source,content]=frames[i];
  document.title=cover?cv[1].replace('|',' '):'BEOPS · '+pad(i)+' · '+cur.name;
  body.classList.toggle('explore',free);body.classList.toggle('day',light);body.classList.toggle('cover',cover);
- body.classList.toggle('chart',!free&&[4,5,6,9,10,12,14].includes(i));
+ body.classList.toggle('chart',!free&&!cover&&!!cur.chart);
  body.dataset.scene=cover?'cover':cur.id;
- body.classList.toggle('finish',!free&&i===16);wake();
+ body.classList.toggle('finish',!free&&!cover&&cur.id==='learn');wake();
  el('chapter').textContent=free?'Istraži grad':chapterText;
  el('source').textContent=source;
  $('main').innerHTML=(cover?'':'<h1>'+cur.name+'</h1>')+content;
- if(i===6&&!free)makePlot();
+ if(!free&&el('plot'))makePlot();
  el('detail').innerHTML=icon('info')+'<span>'+w[cover?3:4]+'</span>';el('detail').title=w[cover?3:4];el('detail').setAttribute('aria-label',el('detail').title);
  el('num').textContent=pad(i);el('total').textContent=pad(N);
 
@@ -189,10 +189,10 @@ el('lang').onclick=()=>rows(w[29],['Srpski','English','Deutsch','中文'],Object
 let fromCover=false;
 el('mode').onclick=()=>{if(free)return fromCover?showCover():goTo(slide);fromCover=cover;cover=false;free=true;resetCam();paint()};
 el('detail').onclick=()=>{
- if(cover)show(front[lang][0],'<h2>'+front[lang][1].replace('|',' ')+'</h2><p>'+front[lang][2]+'</p><p>'+w[19]+' N otvara govor. P otvara govornički prozor u istom pregledaču. Na grafikonu 06 dodirni stub ili koristi strelice gore i dole.'+'</p>'+credit());
+ if(cover)show(front[lang][0],'<h2>'+front[lang][1].replace('|',' ')+'</h2><p>'+front[lang][2]+'</p><p>'+w[19]+' N otvara govor. P otvara govornički prozor u istom pregledaču. Na grafikonu 08 dodirni stub ili koristi strelice gore i dole.'+'</p>'+credit());
  else proof()
 };
-el('manual').onclick=()=>show(w[18],'<p>'+w[19]+' N otvara govor. P otvara govornički prozor u istom pregledaču. Na grafikonu 06 dodirni stub ili koristi strelice gore i dole.'+'</p>'+credit());
+el('manual').onclick=()=>show(w[18],'<p>'+w[19]+' N otvara govor. P otvara govornički prozor u istom pregledaču. Na grafikonu 08 dodirni stub ili koristi strelice gore i dole.'+'</p>'+credit());
 el('theme').onclick=()=>{light=!light;paint()};
 if(!document.fullscreenEnabled)el('full').style.display='none';
 el('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
@@ -269,11 +269,11 @@ if(bus&&speaker)bus.postMessage('hello');
  if(speaker){body.dataset.ready='speaker';return}
  try{
   if(!el('city').getContext('webgl2',{antialias:true}))throw new Error('WebGL2');
-  renderScene=(await import('./world.js?v=50')).init(el('city'));body.dataset.ready='3d';
+  renderScene=(await import('./world.js?v=60')).init(el('city'));body.dataset.ready='3d';
  }catch(err){
   console.warn('Simplified view',err.message);
   let canvas=document.createElement('canvas');canvas.id='city';el('city').replaceWith(canvas);
-  renderScene=(await import('./simple.js?v=50')).init(canvas);body.dataset.ready='simple';
+  renderScene=(await import('./simple.js?v=60')).init(canvas);body.dataset.ready='simple';
  }
  requestAnimationFrame(frame)
 })();
