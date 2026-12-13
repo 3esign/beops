@@ -97,6 +97,7 @@ function makePlot(){
  const move=e=>{const btn=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-idx]');if(btn)selectPair(+btn.dataset.idx)};
  p.onpointerdown=e=>{p.setPointerCapture(e.pointerId);move(e)};
  p.onpointermove=e=>{if(p.hasPointerCapture(e.pointerId))move(e)};
+ p.onpointerleave=e=>{if(e.pointerType==='mouse')selectPair(+p.querySelector('.peak').dataset.idx)};
  readPair(dateIndex)
 }
 function selectPair(i){if(i!==dateIndex){dateIndex=i;dirty=true;readPair(i);tell()}}
