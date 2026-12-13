@@ -137,7 +137,7 @@ const starts=talkAll.reduce((a,n)=>[...a,a.at(-1)+n.sec],[0]);
 const mmss=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
 const elapsed=()=>(clock.acc+(clock.run?Date.now()-clock.t0:0))/1000;
 const who=k=>'<i class="who '+k+'">'+(k==='D'?'DARINKA':'SEMIR')+'</i>';
-const words_=t=>t.say.reduce((a,x)=>a+x[1].split(/<br>|\s+/).length,0);
+const words_=t=>t.say.reduce((a,x)=>a+x[1].split(/<br>|\s+/).filter(s=>/[\p{L}\p{N}]/u.test(s)).length,0);
 function speech(n){
  return n.say.map(([k,t])=>t.split('<br>').map((p,j)=>'<p class="say">'+(!j?who(k):'')+'<span>'+p+'</span></p>').join('')).join('')+'<h3>'+(n===talkAll.at(-1)?'Završnica':'Sledi')+'</h3><p class="hand">'+n.hand+'</p>'
 }
@@ -235,7 +235,7 @@ function frame(ms){
  let changed=dirty;dirty=false;
  view=view.map((v,i)=>{const d=target[i]-v;if(Math.abs(d)>.00008){changed=true;return v+d*f}return target[i]});
  if(!changed&&(body.classList.contains('chart')||reduced||panel.open||body.dataset.ready==='simple')){requestAnimationFrame(frame);return}
-﻿ const x=stage.clientWidth,y=stage.clientHeight,portrait=mobile()&&!scriptOpen;
+ const x=stage.clientWidth,y=stage.clientHeight,portrait=mobile()&&!scriptOpen;
  const off=free?[0,.06]:portrait?[0,.25]:mobile()&&S[slide].id==='plan'?[.20,.045]:[.237,.045];
  const project=renderScene(view,reduced?0:ms/1000,x,y,off,layer,light);
  needle.style.transform='rotate('+(-view[2])+'rad)';

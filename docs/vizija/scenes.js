@@ -1,4 +1,4 @@
-﻿// Tekstovi na platnu, izvor i interaktivni grafikon. Brojevi su za zamrznuti presek.
+// Tekstovi na platnu, izvor i interaktivni grafikon. Brojevi su za zamrznuti presek.
 const frames=[
 ['GUL26   /   Beograd   /   14. 12. 2026.', 'Arhitektonski fakultet, Beograd   /   Istraživački prototip   /   Stilizovan 3D prikaz grada',
 `<h1><em>BEOPS –</em>od ponovne upotrebe <br>urbanih podataka <br>do redizajna grada</h1>
@@ -19,7 +19,7 @@ const frames=[
 ['Vreme podatka','BEOPS  /  organizam.kvorum. Prozor za vesti iznosi dva sata i pet minuta. Svaka grupa izvora ima svoj ritam.',
 `<div class="time"><div><b>Merenje</b>Kada je izmereno?</div><div><b>Objava</b>Kada je objavljeno?</div><div><b>Prijem</b>Kada je stiglo?</div></div>
 <div>U prethodnih 125 minuta ažurirani su podaci iz <em>15 od 16</em> izvora vesti.</div>`],
-['Građanski senzori   /   PM2,5','BEOPS  /  kolokacija. Najbliža odgovarajuća stanica do 1 km. Preliminarna provera pouzdanosti.',
+['Građanski senzori   /   PM2,5','BEOPS  /  prostorno i vremenski usklađeno poređenje. Najbliža odgovarajuća stanica do 1 km. Preliminarna provera pouzdanosti.',
 `<div class="muted">Sedam dana poređenja po satima. SEPA je referenca od 100 %.</div>
 <div class="sensor"><span>SDS011 &nbsp; / &nbsp; 5 parova</span><div><i style="width:56.364%"></i></div><b class="hot">62 % &nbsp;(−38 %)</b><span>PMS &nbsp; / &nbsp; 2 para</span><div><i style="width:92.727%"></i><small>100 %</small></div><b class="cool">102 % &nbsp;(+2 %)</b></div>
 <div>Za tri od 11 parova nedostaje merenje vlažnosti. Jedan senzor je isključen <br>jer je pokazivao oko 11 % referentne vrednosti.</div>`],
@@ -33,7 +33,7 @@ const frames=[
 `<div><strong>9,14 °C</strong>Za toliko je površina Košutnjaka u proseku <br>bila hladnija od površine Belvila.</div>
 <div class="muted">41 zajednički prelet &nbsp; / &nbsp; NDVI Košutnjaka &nbsp; 0,706</div>`],
 ['Razlika temperature površine','Različite rezolucije i datumi. Dan 43 i 41 par. Noć 33 i 31 par, uz jednaku težinu proseka za Terra i Aqua.',
-`<div class="muted">Belvil je u proseku topliji od obe lokacije.</div>
+`<div class="muted">Površina Belvila je u proseku toplija od obe lokacije.</div>
 <table><thead><tr><th>Poređenje</th><th>Dan &nbsp; / &nbsp; Landsat</th><th>Noć &nbsp; / &nbsp; MODIS</th></tr></thead>
 <tbody><tr><td>Blok 33</td><td>+3,72 °C</td><td>+0,21 °C</td></tr><tr><td>Košutnjak</td><td>+9,14 °C</td><td>+1,01 °C</td></tr></tbody></table>
 <div>Oba noćna proseka su ispod praga BEOPS-a od 2 °C.</div>`],
@@ -95,5 +95,3 @@ function makePlot(){
  readPair(dateIndex)
 }
 function selectPair(i){if(i!==dateIndex){dateIndex=i;dirty=true;readPair(i);tell()}}
-
-

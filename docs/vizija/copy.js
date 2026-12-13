@@ -81,7 +81,7 @@ const extra={
       "cap": "Presek 12.12.2026. 12.37 UTC · 9.9.–11.12.2026 · najgora stanica u opštini",
       "head": [
         "Opština",
-        "PM2.5 dana > 25",
+        "PM2,5 dana > 25",
         "Najtopliji uzorak, dan / noć"
       ],
       "none": "nema uzorka",
