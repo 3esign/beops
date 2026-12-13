@@ -1,24 +1,356 @@
-// v4.4 (13.12.2026), izdanje za izlaganje 14.12.: priča u 16 prikaza + naslov, redosled i tekst izlaganja po zajedničkom govoru Dare i Semira.
-// Tekst izlaganja ispod prikaza otvara se sa ?tekst ili tasterom N; govornički prozor je ?govornik. Generisano: world/govor-patch.cjs iz govor-1513.txt.
-// Samo srpski. Brojevi su iz zamrznutog preseka 12.12.2026. 12.36 UTC (izdanje 97e8c88e7) i iz proverenih nalaza sesije.
-// scene = koja postojeća 3D scena se koristi; D = Dara, S = Semir; min = planirano trajanje (≈125 reči/min).
+// GUL26 · BEOPS v5 · presek 97e8c88e7
 const prica={
-cover:{"t":"Naslov","min":0.75,"dorada":[1],"see":"Zvanični naslov, a ispod njega autori i fakultet: prof. dr Darinka Golubović Matić i doc. dr Semir Poturak, Univerzitet Union – Nikola Tesla, Fakultet za graditeljski menadžment. Ispod je pet polja: postojeći podaci, povezivanje, analiza, verifikacija, nova vrednost. U pozadini je stilizovan Beograd.","say":[["D","Poštovane koleginice i kolege,<br>Kada govorimo o kvalitetu urbanog života, najčešće govorimo o prostoru, njegovoj organizaciji, dostupnosti sadržaja, kvalitetu životne sredine i potrebama stanovnika.<br>Međutim, danas želimo da otvorimo pitanje jednog resursa grada koji već postoji, a čiji potencijal još uvek nije dovoljno iskorišćen. To su urbani podaci.<br>Kroz istraživanje koje smo nazvali BEOPS želimo da pokažemo kako ponovna upotreba postojećih informacionih resursa može postati osnova za bolje razumevanje grada, donošenje urbanističkih odluka i, konačno, njegov redizajn."]],"guard":"Istraživački prototip, ne gotov gradski servis. Svi brojevi su iz preseka 12.12.2026. u 12.36 UTC.","hand":"Dara nastavlja: „U arhitekturi i urbanizmu dobro poznajemo koncept adaptivne ponovne upotrebe postojećih objekata i prostora.“"},
-slides:[
-{"id":"reuse","scene":1,"layer":2,"chain":0,"name":"Ponovna upotreba","h":"Nova namena|postojećeg","q":0,"lead":"U arhitekturi postojećoj zgradi dajemo novu namenu. BEOPS isto radi sa informacionom infrastrukturom grada.","facts":[["34","javna izvora podataka koje BEOPS povezuje i analizira"],["8","oblasti: državne stanice za vazduh, građanski senzori, vreme, reke, saobraćaj, službe, vesti, zdravlje"],["Bez","dodatnih senzora – koristimo postojeću informacionu infrastrukturu grada"]],"more":"BEOPS ne postavlja nove senzore. Čita podatke koje su drugi već javno objavili, povezuje ih, analizira i proverava. Nova vrednost nastaje tek kada podatak prođe svih pet koraka.","src":"organizam · 34 izvora","talk":{"min":0.75,"dorada":[2],"see":"Ceo grad sa lukovima veza. Ispod naslova je lanac od pet polja: postojeći podaci → povezivanje → analiza → verifikacija → nova vrednost.","say":[["D","U arhitekturi i urbanizmu dobro poznajemo koncept adaptivne ponovne upotrebe postojećih objekata i prostora.<br>Postavili smo pitanje da li isti princip možemo primeniti na informacionu infrastrukturu grada.<br>Grad već poseduje veliki broj sistema za prikupljanje podataka. Međutim, oni su uglavnom organizovani sektorski, prikupljaju se za različite namene i retko se posmatraju kao celina.<br>Naša ideja nije da zamenimo postojeće sisteme, već da njihove podatke povežemo, proverimo i interpretiramo, dajući im novu upotrebnu vrednost."]],"guard":"„Nijedan novi senzor“ važi za BEOPS. Građanski senzori koje čitamo su tuđi, javni.","hand":"Dara nastavlja: „Počećemo jednim konkretnim primerom.“"}},
-{"id":"hook","scene":0,"stamp":1,"name":"Grad koji misli","h":"Grad koji|misli","q":0,"lead":"Dva bloka Novog Beograda, isti satelit Landsat 8, isti prelet, 20. jun 2024. Ovo je temperatura površine, a ne temperatura vazduha.","facts":[["43,71 °C","temperatura površine Belvila"],["37,74 °C","temperatura površine Bloka 33"],["5,97 °C","najveća zabeležena razlika u temperaturi površine tokom 43 letnja satelitska preleta"]],"more":"Novi Beograd, 20. jun 2024. Isti satelit, Landsat 8, u istom preletu beleži temperaturu dve površine. Razmak od 5,97 °C najveći je u 43 letnja para. Snimci su javni i postoje godinama.","src":"Landsat 8/9 · BEOPS","widget":"pairs","talk":{"min":0.75,"see":"Novi Beograd. Belvil 43,71 °C i Blok 33 37,74 °C. Narandžasti sjaj je topliji uzorak. Pločica ispod: Landsat 8, 20. jun 2024, +5,97 °C.","say":[["D","Počećemo jednim konkretnim primerom.<br>Posmatramo dva bloka Novog Beograda – Belvil i Blok 33.<br>Isti satelit, isti prelet, isti dan, 20. jun 2024. godine.<br>Procenjena temperatura površine Belvila iznosila je 43,71 stepen, dok je u Bloku 33 iznosila 37,74 stepena Celzijusa.<br>Razlika je gotovo šest stepeni.<br>Naglašavam da govorimo o temperaturi površine, a ne o temperaturi vazduha.<br>Za urbanistu je ovo veoma interesantan podatak. Međutim, jedan satelitski snimak nije dovoljan za donošenje zaključaka.<br>Kako od pojedinačnog podatka dolazimo do pouzdanog saznanja?<br>Semir će nam sada pokazati kako BEOPS pristupa tom problemu."]],"guard":"Temperatura površine (krovovi, asfalt, krošnje), ne vazduha. BEOPS je računa iz Landsat zračenja; za ova dva uzorka to nije zvanični USGS proizvod. Uzorak je kvadrat 400 × 400 m.","hand":"Dara → Semir: „Semir će nam sada pokazati kako BEOPS pristupa tom problemu.“"}},
-{"id":"senses","scene":1,"layer":1,"name":"Čula grada","h":"Ko već|meri grad","q":1,"lead":"Grad već ima čula. Karta pokazuje i gde ih nema.","facts":[["34","izvora: 16 vesti, 6 vreme, 4 službe, 3 saobraćaj, 2 reke, 2 vazduh, 1 zdravlje"],["31","referentna stanica za vazduh na karti"],["4 od 17","opština bez stanice: prazno nije čisto"]],"more":"BEOPS trenutno čita 34 javna izvora u osam oblasti. Mapa sadrži 31 referentnu stanicu za vazduh. Četiri od 17 opština nemaju takvu stanicu. Prazno mesto na karti ne govori kakav je tamo vazduh.","src":"organizam · mapa-lite · rizik-opstine","talk":{"min":0.5,"dorada":[2],"see":"Sloj „Stanice“: svaki svetleći stub je jedna od 31 referentne stanice za vazduh, na stvarnoj koordinati. Tamni delovi grada nemaju stanicu.","say":[["S","Polazna tačka razvoja BEOPS-a bila je identifikacija postojećih izvora podataka.<br>U prikazanom preseku sistem prati 34 javna izvora u osam oblasti. Na karti je evidentirana 31 referentna stanica za praćenje kvaliteta vazduha.<br>Međutim, četiri od sedamnaest beogradskih opština nemaju takvu stanicu.<br>To je takođe važna informacija.<br>Odsustvo podataka ne znači odsustvo problema. Ono pokazuje granice našeg trenutnog znanja o gradu."]],"guard":"U preseku od 12.36 UTC bez stanice je bilo pet opština; Surčin se javio kasnije istog dana. „Vazduh 2“ = SEPA mreža i mreža građanskih senzora, svaka kao jedan izvor.","hand":"Semir nastavlja: „Različiti izvori podataka imaju različitu dinamiku prikupljanja i objavljivanja informacija.“"}},
-{"id":"rhythm","scene":2,"layer":2,"name":"Tokovi podataka","h":"Ritam|signala","q":0,"lead":"Svaki izvor ima svoj takt. Uz svaki podatak čuvamo tri vremena: kada je meren, objavljen i primljen.","facts":[["15 / 16","izvora vesti: podaci ažurirani u poslednjih 125 minuta"],["1 h","takt državnih stanica za vazduh"],["3","vremena uz svaki podatak"]],"more":"BEOPS prati osam oblasti. U poslednjih 125 minuta ažurirani su podaci iz 15 od 16 izvora vesti. Prozor provere je dvostruki ciklus izvora plus pet minuta: vesti se osvežavaju svakog sata, pa je prozor 125 minuta. Za saobraćaj je prozor 2.885 minuta, odnosno dva dana i pet minuta, jer najsporiji izvor, otvoreni podaci MUP-a o saobraćajnim nezgodama, objavljuje se jednom dnevno. Uz svaki podatak čuvaju se tri vremena: kada je mereno, kada je objavljeno i kada je stiglo. Dolazak podatka nije vreme merenja.","src":"organizam · kvorum","talk":{"min":0.5,"see":"Sloj „Veze“: lukovi svetla između delova grada. Jedna oznaka: „Izvori vesti 15 / 16“.","say":[["S","Različiti izvori podataka imaju različitu dinamiku prikupljanja i objavljivanja informacija.<br>Zbog toga BEOPS uz svaki podatak čuva tri vremenske odrednice: vreme merenja, vreme objavljivanja i vreme prijema podatka.<br>Podatak koji je upravo stigao ne mora biti podatak koji je upravo izmeren.<br>Ovo razlikovanje je posebno značajno kada povezujemo meteorološke podatke, kvalitet vazduha, saobraćaj i druge urbane procese."]],"guard":"Vreme prijema nije vreme merenja. Lukovi su ilustracija, ne stvarna mreža.","hand":"Semir nastavlja: „Sledeće pitanje odnosi se na pouzdanost podataka.“"}},
-{"id":"check","scene":2,"layer":2,"name":"Provera čula","h":"Ko proverava|čula","q":1,"lead":"Građanski senzor dobija vrednost tek kada ga uporedimo sa državnom stanicom pored njega.","facts":[["−38 %","senzori SDS011 prema SEPA, PM2,5: pokazuju 62 % referentne vrednosti"],["+2 %","senzori PMS prema SEPA: pokazuju 102 % referentne vrednosti"],["1","senzor isključen: oko 11 % SEPA vrednosti"]],"more":"Sedam dana sat po sat BEOPS poredi podatke građanskih senzora sa podacima obližnjih referentnih stanica SEPA. Jedan par čine građanski senzor i najbliža SEPA stanica koja meri PM2,5, udaljena najviše 1 km. Takvih parova je 11: devet senzora tipa SDS011 i dva tipa PMS. Senzori tipa SDS011 pokazuju u proseku 38 % niže koncentracije PM2,5 u odnosu na SEPA, dok senzori tipa PMS pokazuju oko 2 % više koncentracije. Prosek je računat na sedam parova koji imaju i merenje vlažnosti (pet SDS011, dva PMS); tri para nemaju merenje vlažnosti i ne ulaze u prosek. Jedan senzor pokazuje značajno odstupanje (oko 11 % SEPA vrednosti) i isključen je iz poređenja. Mogući uzroci odstupanja mogu biti stanje senzora ili uslovi okruženja, ali to treba dalje proveriti. Senzor dalji od 1 km od stanice ne ulazi u poređenje.","src":"prostorno i vremenski usklađeno poređenje","talk":{"min":0.75,"dorada":[2],"see":"Isti sloj veza. Jedna oznaka: „Senzori građana prema SEPA −38 % i +2 %“.","say":[["S","Sledeće pitanje odnosi se na pouzdanost podataka.<br>BEOPS tokom sedam dana poredi satne vrednosti građanskih senzora sa vrednostima obližnjih referentnih stanica Agencije za zaštitu životne sredine.<br>U analiziranim parovima, senzori tipa SDS011 pokazuju prosečno 62 odsto referentne vrednosti PM2.5, dok senzori tipa PMS pokazuju 102 odsto.<br>Jedan senzor, koji pokazuje svega oko 11 odsto referentne vrednosti, isključen je iz analize.<br>Ovo nije potpuna kalibracija senzora, već preliminarna provera njihove pouzdanosti.<br>Cilj nije prikupiti što više podataka, već utvrditi koje podatke možemo koristiti i pod kojim uslovima."]],"guard":"Sedam dana do 12.12. u 12.36 UTC; 11 parova na najviše 1 km (9 SDS011, 2 PMS); prosek na 7 parova sa merenjem vlažnosti (5 SDS011, 2 PMS), 3 bez vlažnosti, 1 isključen. −38 % i +2 % su odnosi 0,62 i 1,02 prema SEPA. Pragovi isključenja (r ≥ 0,6, odnos 0,3–3) izabrani su 1.12. posle uvida u podatke. Senzor 70644: r 0,45, odnos 0,11; „degradiran ili u zatvorenom“ je verovatno objašnjenje, ne utvrđeno. Senzor 90579 kod Ušća je 1,2 km od stanice, pa nije u poređenju.","hand":"Semir nastavlja: „Vratimo se sada primeru Belvila i Bloka 33.“"}},
-{"id":"memory","scene":3,"stamp":1,"name":"Pamćenje","h":"Tri leta,|43 preleta","q":0,"lead":"Belvil je imao višu temperaturu površine pri svih 43 letnja preleta satelita. Obrazac se ponavlja iz godine u godinu.","facts":[["43 / 43","preleta: viša temperatura površine Belvila"],["3,72 °C","prosečna razlika"],["3,96 · 3,63 · 3,60","prosek 2024, 2025 i 2026"]],"more":"Jun–avgust 2024–2026, najmanje 95% vedrog uzorka na obe lokacije. Godišnji proseci razlike su 3,96, 3,63 i 3,60 °C. Najmanja razlika je 2,06 °C, najveća 5,97 °C. Satelit vidi površine, a ne vazduh na visini pešaka.","src":"Landsat 8/9 · BEOPS","widget":"pairs","talk":{"min":0.75,"dorada":[3],"see":"Ponovo Belvil i Blok 33. U „Pogledaj podatke“ su 43 stubića i klizač: svaki stubić je jedan letnji prelet, visina je razlika tog dana.","say":[["S","Vratimo se sada primeru Belvila i Bloka 33.<br>Analizirali smo 43 letnja satelitska preleta tokom tri godine, od 2024. do 2026, uz kriterijum od najmanje 95 odsto vedrog uzorka na obe lokacije.<br>U svim analiziranim preletima površina Belvila bila je toplija od površine Bloka 33.<br>Prosečna razlika iznosila je 3,72 stepena Celzijusa.<br>Dakle, više ne posmatramo samo jedan izdvojeni događaj, već obrazac koji se ponavlja tokom tri leta.<br>Međutim, ponovljivost ovog obrasca još uvek ne objašnjava njegov uzrok.<br>Tu dolazimo do pitanja urbanističke strukture."]],"guard":"Najmanja razlika, 2,06 °C, na samoj je granici praga od 2 °C. Belvil je najtopliji od 12 uzoraka, dakle izabrana krajnost.","click":"„Pogledaj podatke“, prevuci klizač kroz nekoliko datuma, zatvori panel.","hand":"Semir → Dara: „Tu dolazimo do pitanja urbanističke strukture.“"}},
-{"id":"form","scene":3,"name":"Oblik i materijal","h":"Šta pravi|razliku","q":1,"lead":"Podaci ne daju odgovor, već otvaraju precizno pitanje: koliki je doprinos urbane morfologije, materijala i nedostatka zelenila temperaturnoj razlici?","facts":[["0,25","vegetacijski indeks Belvila: nova gusta gradnja"],["0,48","vegetacijski indeks Bloka 33: modernistički blok"],["≈ 0,4 °C","razlike nosi sama pretpostavka o emisivnosti"]],"more":"Belvil je nova gusta gradnja sa vegetacijskim indeksom 0,25 i najtopliji je od 12 uzoraka. Blok 33 je modernistički blok sa indeksom 0,48. Vegetacijski indeks ulazi i u proračun temperature, pa deo razlike nosi sama pretpostavka: Belvilu je dodeljena emisivnost 0,972, a Bloku 33 0,978. Po Plankovom zakonu za termalni kanal Landsata (10,9 µm) ta razlika menja izračunatu temperaturu za oko 0,4 °C. To je procena osetljivosti, a ne ponovni proračun iz sirovih snimaka. Koliko razlike nose morfologija, materijali i zelenilo, mora da pokaže merenje na terenu.","src":"Landsat 8/9 · toplota_blokovi","talk":{"min":1,"dorada":[3],"see":"Belvil i Blok 33, sada sa vegetacijskim indeksom: 0,25 i 0,48.","say":[["D","Sa urbanističkog aspekta, posmatramo dve različite tipologije izgradnje.<br>Belvil predstavlja noviju, gušću izgradnju, dok Blok 33 predstavlja modernistički koncept organizacije urbanog prostora.<br>Jedan od pokazatelja koje analiziramo jeste normalizovani vegetacijski indeks – NDVI.<br>On se određuje na osnovu refleksije crvenog i bliskog infracrvenog dela spektra satelitskih snimaka.<br>U Belvilu iznosi 0,25, a u Bloku 33 iznosi 0,48.<br>Važno je naglasiti da NDVI nije procenat zelenih površina, već spektralni pokazatelj prisustva i razvijenosti vegetacije.<br>Vegetacijski indeks učestvuje i u proceni emisivnosti površine, pa deo temperaturne razlike proizlazi iz samog postupka proračuna.<br>Naše istraživačko pitanje zato glasi: koliko uočene razlike možemo pripisati urbanoj morfologiji, koliko materijalizaciji, a koliko vegetaciji?"]],"guard":"Ne tvrdimo uzrok. Deo razlike (grubo 0,4 °C) dolazi iz pretpostavke o emisivnosti, koja zavisi od zelenila. Materijale i spratnost blokova BEOPS ne meri; to su pitanja, ne nalazi.","hand":"Dara nastavlja: „Da bismo proširili poređenje, u analizu uvodimo Košutnjak kao hladnu referencu urbane šume.“"}},
-{"id":"forest","scene":5,"name":"Nevidljive veze","h":"Hlad ispod|krošnji","q":0,"lead":"Košutnjak je urbana šuma i naša hladna referenca. Zelenilo i hladnija površina idu zajedno, ali to nije dokaz uzroka.","facts":[["9,14 °C","prosečna razlika temperature površine prema Belvilu pri 41 preletu satelita"],["0,706","vegetacijski indeks Košutnjaka, skoro triput više"],["≈ 0,9 °C","od toga nosi sama pretpostavka"]],"more":"Na 41 zajedničkom preletu razlika prema Belvilu iznosi prosečno 9,14 °C. Vegetacijski indeks NDVI ulazi i u proračun temperature, pa deo razlike nosi sama pretpostavka: Košutnjaku je dodeljena emisivnost 0,986, a Belvilu 0,972, što po istoj proceni osetljivosti nosi oko 0,9 °C. Poređenje otvara pitanje mikroklime. Ono ne dokazuje koliko drveće hladi.","src":"toplota_blokovi · Landsat 8/9","talk":{"min":0.75,"dorada":[3],"see":"Kamera se udaljila da obuhvati Belvil (NDVI 0,25) i Košutnjak (NDVI 0,706).","say":[["D","Da bismo proširili poređenje, u analizu uvodimo Košutnjak kao hladnu referencu urbane šume.<br>Na 41 zajedničkom satelitskom preletu prosečna razlika temperature površine između Košutnjaka i Belvila iznosila je 9,14 stepeni.<br>Vegetacijski indeks Košutnjaka iznosi 0,706.<br>Međutim, ne možemo zaključiti da je vegetacija sama izazvala celokupnu temperaturnu razliku.<br>Ovo poređenje nam omogućava da formulišemo konkretnu hipotezu o odnosu vegetacije, urbane strukture i mikroklime, koju je potrebno dalje proveravati na terenu."]],"guard":"Deo razlike (grubo 0,9 °C od 9,14) nosi pretpostavka o emisivnosti. Veza nije dokaz uzroka.","hand":"Dara nastavlja: „Grad ne funkcioniše samo tokom dana.“"}},
-{"id":"night","scene":5,"name":"Dan i noć","h":"A|noću","q":1,"widget":"dn","lead":"Danju satelitski podaci jasno pokazuju temperaturne razlike. Noću su one ispod definisanog praga od 2 °C, što sistem jasno saopštava.","facts":[["+3,72 / +0,21 °C","Belvil − Blok 33, dan / noć"],["+9,14 / +1,01 °C","Belvil − Košutnjak, dan / noć"],["2 °C","prag nalaza: noću su obe razlike ispod"]],"more":"Noćni MODIS snimci iz istih leta daju razliku Belvila prema Košutnjaku od oko 1 °C (31 noć), a prema Bloku 33 od 0,21 °C (33 noći). Obe su ispod praga nalaza od 2 °C. Noćni piksel ima oko 1 km, a uzorak 400 m, pa satelit noću razliku između blokova ne razlučuje. Za noć je potrebno merenje vazduha na terenu.","src":"toplota_blokovi · MODIS","talk":{"min":0.75,"dorada":[3,5],"see":"Treća oznaka „Razlika dan / noć 9,14 / 1,01 °C“. U „Pogledaj podatke“ su četiri trake, dan i noć za dva para, sa isprekidanom linijom praga od 2 °C.","say":[["D","Grad ne funkcioniše samo tokom dana.<br>Materijali koji tokom dana apsorbuju sunčevu energiju mogu je tokom noći oslobađati, utičući na urbanu mikroklimu.<br>Zbog toga smo u analizu uključili i noćne satelitske podatke.<br>Međutim, prostorna rezolucija noćnih MODIS snimaka je grublja od rezolucije dnevnih Landsat snimaka.<br>Noćni podaci zato ne omogućavaju jednako precizno razlikovanje pojedinačnih blokova.<br>Ovo je još jedan primer gde nam BEOPS ukazuje na granice dostupnih podataka i potrebu za dodatnim terenskim merenjima."]],"guard":"Ne reći „noću nema toplotnog ostrva“. Prag od 2 °C je interni prag nalaza. Belvil je noću topliji od Košutnjaka u 30 od 31 noći, ali za oko 1 °C; Košutnjak je brdo, hladan vazduh noću otiče u doline. „Toplotna masa i materijali“ je objašnjenje iz literature (Peng i sar. 2012, pročitan sažetak), ne nalaz BEOPS-a.","click":"„Pogledaj podatke“: četiri trake, zatvori panel.","hand":"Dara nastavlja: „Kvalitet urbanog života ne možemo procenjivati samo na osnovu jednog parametra.“"}},
-{"id":"double","scene":8,"name":"Dvostruko opterećenje","h":"Dvostruko|opterećenje","q":0,"lead":"Na Novom Beogradu evidentirane su visoke temperature površine i prekoračenja referentne vrednosti koncentracije PM2.5. Tu bi preklapanje sa planom prvo imalo smisla.","facts":[["25 od 72","dana PM2.5 iznad 25 µg/m³, Novi Beograd"],["18","dana godišnje dozvoljava EU od 2030."],["24 od 73","dana u Zemunu, drugi takav slučaj"]],"more":"Novi Beograd ima najtopliji uzorak, a na stanici Omladinskih brigada dnevni PM2.5 bio je iznad 25 µg/m³ u 25 od 72 dana sa podacima, od 9. septembra do 11. decembra. EU od 2030. dozvoljava najviše 18 takvih dana godišnje. Srbija nije članica EU, pa je ovo poređenje sa pragom, a ne pravna ocena.","src":"rizik-opstine · toplota_blokovi · EU 2024/2881","widget":"air","talk":{"min":0.75,"dorada":[6],"see":"Iznad Belvila tri sloja istog kvadrata (temperatura, zelenilo, prazan okvir obuhvata plana), a ispod njih na nivou tla četvrta oznaka: „Vazduh · opština 25 dana · EU: 18“. U „Pogledaj podatke“ je tabela pet opština.","say":[["D","Kvalitet urbanog života ne možemo procenjivati samo na osnovu jednog parametra.<br>Ako podatke o temperaturi površine povežemo sa podacima o kvalitetu vazduha, možemo identifikovati prostore u kojima postoji potencijalno višestruko ekološko opterećenje.<br>Novi Beograd je interesantan upravo zbog istovremenog prisustva visokih temperatura površina u pojedinim zonama i povišenih koncentracija suspendovanih čestica.<br>To ne znači da je dokazana uzročna veza između ova dva fenomena.<br>Ali njihovo prostorno povezivanje može pomoći u definisanju prioriteta za detaljnija istraživanja i urbanu regeneraciju."]],"guard":"Broj važi za najgoru stanicu u opštini (Omladinskih brigada), ne za celu opštinu. Presek 12.12.2026. 12.37 UTC, zamrznut. Satni SEPA podaci su preliminarni; 25 je donja granica. Srbija nije članica EU: poređenje sa pragom iz Direktive (EU) 2024/2881, ne pravna ocena. Jesen je sezona grejanja. Grocka i Obrenovac imaju više dana, ali nemaju toplotni uzorak: „nepoznato“, ne „hladno“.","click":"„Pogledaj podatke“: 12 uzoraka i tabela opština.","hand":"Dara nastavlja: „Ovde dolazimo do neposredne veze sa urbanističkim planiranjem.“"}},
-{"id":"plan","scene":8,"name":"Planovi i prostor","h":"Gde je|granica","q":1,"lead":"Temperatura, zelenilo i obuhvat plana na istoj karti pomogli bi u identifikovanju prioritetnih zona za urbanu regeneraciju na osnovu pouzdanih nalaza iz postojećih podataka. Treći sloj još nemamo.","facts":[["43,04 °C","leto, Belvil: najtopliji od 12 uzoraka"],["0,25","vegetacijski indeks, među najnižima"],["23 / 0","planova praćeno / sa poznatom granicom"]],"more":"Primer: Belvil. Prvi sloj je letnja temperatura površine, 43,04 °C, najviša od 12 uzoraka. Drugi je vegetacijski indeks, 0,25. Treći bi bio obuhvat urbanističkog plana. BEOPS prati 23 plana i 11 aktivnih javnih uvida, ali 15 planova nosi tačku opštine, sedam tačku naselja, a jedan nema lokaciju. Nijedan nema granicu. Isti broj bloka u dva izvora nije dovoljan za povezivanje.","src":"planovi · toplota_blokovi","widget":"tbl","talk":{"min":0.75,"dorada":[6],"see":"Iznad Belvila lebde tri sloja istog kvadrata 400 × 400 m: narandžast (temperatura), zelen (zelenilo), prazan isprekidan okvir (obuhvat plana).","say":[["D","Ovde dolazimo do neposredne veze sa urbanističkim planiranjem.<br>Podatke o temperaturi i vegetaciji povezujemo sa prostornim obuhvatima planskih dokumenata.<br>Međutim, granice urbanističkih planova, administrativne granice i granice ekoloških procesa ne moraju se podudarati.<br>Da bismo mogli da predložimo odgovarajuću intervenciju, potrebno je precizno definisati prostornu jedinicu analize i proveriti relevantnu plansku dokumentaciju.<br>BEOPS ovde vidimo kao instrument podrške urbanističkom odlučivanju, a ne kao zamenu za urbanistu.<br>Ali koliko možemo verovati zaključcima koje ovakav sistem generiše?"]],"guard":"Preklapanje sa stvarnom granicom plana NIJE urađeno; gornji sloj je namerno prazan. Uzorak je kvadrat 400 × 400 m, ne ceo blok. Da plan za blokove 32 i 33 nije stambeni Blok 33, zaključeno je iz naziva plana. Javni skup obuhvata planova na data.gov.rs ima Niš, za Beograd ga nismo našli.","hand":"Dara → Semir: „Ali koliko možemo verovati zaključcima koje ovakav sistem generiše?“"}},
-{"id":"forecast","scene":6,"name":"Predviđanje","h":"Dovoljno|tačno","q":1,"lead":"Od 786 projekcija, 589 je označeno kao tačno. Prednost nad stalnom procenom ipak nije dokazana.","facts":[["589 / 786","projekcija označeno tačno, 75 %"],["−0,013","veština prema stalnoj proceni: oko nule"],["+0,20 / −0,42","kiša ima veštinu, temperatura nema"]],"more":"Od 11. novembra do 11. decembra 2026. Brierova ocena je 0,190. U odnosu na učestalost ishoda iz istog uzorka, BSS je −0,013, što se ne razlikuje od nule. Za kišu je veština pozitivna (+0,20), za temperaturu negativna (−0,42). Jedan model dao je 749 projekcija.","src":"BEOPS · Brier Skill Score","talk":{"min":0.75,"dorada":[5],"see":"Jedna oznaka: BSS −0,013.","say":[["S","Da bi sistem bio koristan za donošenje odluka, nije dovoljno da generiše predviđanja. Potrebno je proveravati njihovu uspešnost.<br>BEOPS poredi prognoze sa naknadno dostupnim podacima i koristi statističke pokazatelje, uključujući Brierovu ocenu i Brier Skill Score.<br>Rezultati prikazani na ovom slajdu pokazuju da uspešnost nije jednaka za sve prognozirane pojave.<br>Za neke pojave sistem daje korisnije prognoze, dok za druge ne pokazuje poboljšanje u odnosu na jednostavnu referentnu prognozu.<br>I negativan rezultat je rezultat istraživanja."]],"guard":"Uzorak pokriva 31 dan, a 749 od 786 projekcija dao je jedan model. Ne reći „sistem predviđa“ bez ove ograde.","hand":"Semir nastavlja: „Poseban segment BEOPS-a predstavlja primena veštačke inteligencije.“"}},
-{"id":"minds","scene":4,"name":"Arhitektura umova","h":"Ko sumnja|u AI","q":1,"lead":"Posmatrač uoči pojavu, Povezivač traži vezu. Sumnjalo ima jedan zadatak: da kritički preispita njihove zaključke.","facts":[["3","uma sa različitim zadacima"],["3","porodice AI modela koje se smenjuju"],["1","zadatak Sumnjala: da ospori"]],"more":"Sumnjalo je zaseban um. Dobija tuđi komentar i iste dokaze i mora da kaže koje drugo objašnjenje podaci dopuštaju i šta je prenaglašeno. Sme da koristi samo brojeve iz dokaza. Merenje i zaključak modela su na sajtu odvojeni i označeni.","src":"organizam · misli-7d","talk":{"min":0.75,"dorada":[4],"see":"Tri oznake: Posmatrač uočava, Povezivač povezuje, Sumnjalo osporava. Sumnjalo je narandžasto.","say":[["S","Poseban segment BEOPS-a predstavlja primena veštačke inteligencije.<br>Međutim, nismo želeli sistem koji će samo generisati uverljive odgovore.<br>Razvili smo arhitekturu u kojoj različiti AI moduli imaju različite funkcije.<br>Posmatrač identifikuje pojave, Povezivač istražuje odnose između podataka, dok Sumnjalo kritički preispituje generisane zaključke.<br>Sumnjalo proverava da li dostupni dokazi podržavaju određenu tvrdnju, da li su vrednosti pravilno interpretirane i da li zaključak prevazilazi ono što podaci omogućavaju.<br>Na taj način pokušavamo da u sam sistem ugradimo princip naučne kritike."]],"guard":"Modeli iza tri uma se menjaju. AI tekst je zaključak modela, a ne merenje.","hand":"Semir nastavlja: „Naravno, ni modul koji proverava druge module ne možemo smatrati nepogrešivim.“"}},
-{"id":"gate","scene":4,"name":"Kapija","h":"I sumnja|se proverava","q":0,"lead":"Posle umova dolaze pravila. Kapija proverava, između ostalog, da li svaki broj u rečenici postoji u dokazima.","facts":[["369","predloga umova za sedam dana: 219 propušteno"],["150","odbijeno na kapiji"],["59","odbijenih su predlozi samog Sumnjala"]],"more":"Za sedam dana do 12. decembra u 12.36 UTC umovi su dali 369 predloga: kapija je propustila 219, a odbila 150. Od odbijenih, 59 su predlozi samog Sumnjala: i sumnja prolazi proveru. Pravilo može da odbije i ispravnu rečenicu, pa tačnost provere još nije izmerena.","src":"misli-7d · tok_7d","talk":{"min":0.75,"dorada":[4],"see":"Tri oznake: Predlozi 369, Odbijeno 150, Od Sumnjala 59.","say":[["S","Naravno, ni modul koji proverava druge module ne možemo smatrati nepogrešivim.<br>Zato BEOPS primenjuje dodatna pravila provere.<br>U prikazanom sedmodnevnom periodu sistem je obradio 369 predloga, od kojih je 150 odbijeno.<br>Od odbijenih predloga, 59 su predlozi samog Sumnjala: i sama sumnja prolazi proveru.<br>Ovi brojevi pokazuju aktivnost mehanizma kontrole, ali još ne dokazuju njegovu ukupnu tačnost.<br>Za nas je važno da sistem ne prikriva odbijene zaključke i da razlozi za njihovo odbacivanje ostanu dostupni za proveru."]],"guard":"369 = 219 propuštenih + 150 odbijenih (misli-7d.json, tok_7d, presek 12.12. 12.36 UTC). 59 odbijenih napisalo je Sumnjalo, a ne „odbacilo“. 150 odbijanja nije 150 uhvaćenih grešaka; stopa lažnog odbijanja nije izmerena.","hand":"Semir nastavlja: „Smatramo da je jedna od važnih osobina pouzdanog sistema njegova sposobnost da prepozna i jasno prikaže sopstvena ograničenja.“"}},
-{"id":"unknown","scene":7,"name":"Granice znanja","h":"Šta BEOPS|ne zna","q":1,"lead":"Sistem koji ume da kaže „ovo ne znam dovoljno pouzdano“ vredniji je od sistema koji uvek ima odgovor.","facts":[["5","zagađujućih materija bez javne prognoze"],["73 / 94","dana sa podacima: svaki broj je donja granica"],["≤ 50 %","vremena koje vidi izvor građanskih senzora"]],"more":"BEOPS objavljuje spisak onoga što ne zna. Prognoza za PM2.5, PM10, NO2, SO2 i CO je zadržana, jer veština za PM2.5 (−0,268) nije bolja od pretpostavke da će sutra biti kao danas. Brojač dana preko praga ima podatke za 73 od 94 dana, pa su brojke donja granica. Izvor građanskih senzora daje samo poslednji petominutni prozor, a čita se na deset minuta: najviše pola vremena je vidljivo. Prazan minut nije tišina grada.","src":"ne-zna · presek 12.12.2026. 12.37 UTC","pins":[[5,"Prognoza vazduha","zadržana",1],[5,"Dani sa podacima","73 / 94",0],[5,"Senzori građana","≤ 50 %",0]],"talk":{"min":0.75,"dorada":[5],"see":"Tri oznake: Prognoza vazduha zadržana, Dani sa podacima 73 / 94, Senzori građana ≤ 50 %.","say":[["S","Smatramo da je jedna od važnih osobina pouzdanog sistema njegova sposobnost da prepozna i jasno prikaže sopstvena ograničenja.<br>BEOPS zato prikazuje i ono što ne zna.<br>Nedostatak podataka, nedovoljna prostorna pokrivenost, zastarelost informacija i neuspešne prognoze ne smeju biti sakriveni iza atraktivne vizualizacije.<br>Sistem ne treba da ponudi odgovor po svaku cenu.<br>Njegova vrednost je i u tome da nam pokaže gde je potrebno dodatno istraživanje."]],"guard":"Govor ne pominje senzor 90579 kod Ušća. Ako publika pita: ne reći „pokvaren“ ni „sigurno magla“; lokalni izvor nije isključen, a citirani rad (Jayaratne i sar. 2018) testirao je drugi model senzora. Ispravka je namerno odložena za posle izlaganja.","hand":"Semir → Dara: „Njegova vrednost je i u tome da nam pokaže gde je potrebno dodatno istraživanje.“"}},
-{"id":"learn","scene":9,"stamp":1,"chain":1,"name":"Grad koji uči","h":"Sledećeg|leta","q":1,"lead":"Od podataka do saznanja, od odluke do redizajna. Ko će se vratiti da izmeri da li je ljudima bolje?","facts":[["2 od 5","koraka danas imamo: podatke i proverena saznanja"],["852","izmene koda od septembra, sve javno"]],"more":"Prva dva koraka imamo: postojeće podatke i proverena saznanja. Prostorna odluka, redizajn i bolji kvalitet života tek treba da se dokažu. Predlog ogleda: pre sadnje drvoreda izabrati sličnu ulicu bez intervencije. U obe ulice meriti pre i posle intervencije: temperaturu površine i vazduha, senku i iskustvo pešaka. Ponoviti merenja u sličnim uslovima i objaviti i neuspeh.","src":"Predlog istraživanja","talk":{"min":1.25,"dorada":[7],"see":"Ponovo Belvil i Blok 33. Ispod teksta je lanac od pet polja: podaci, saznanja, prostorne odluke, redizajn grada, kvalitet života. Puna polja imamo, polja sa okvirom predstoje.","say":[["D","Na početku smo govorili o ponovnoj upotrebi postojećih urbanih podataka.<br>Pokazali smo kako njihovim povezivanjem, proverom i analizom možemo identifikovati određene prostorne obrasce i formulisati istraživačke hipoteze.<br>Ali krajnji cilj nije digitalni model grada.<br>Krajnji cilj je unapređenje kvaliteta života njegovih stanovnika.<br>Zato kao naredni korak predlažemo konkretan urbani eksperiment.<br>Izabrati dve uporedive ulice. U jednoj sprovesti intervenciju, na primer sadnju drvoreda, dok bi druga služila kao kontrolna lokacija.<br>U obe ulice sprovesti merenja pre i posle intervencije, pratiti temperaturu površina i vazduha, kao i iskustvo pešaka.<br>Na taj način zatvaramo istraživački ciklus – od podatka do saznanja, od saznanja do odluke, od odluke do redizajna i od redizajna do ponovnog merenja."],["S","Grad koji misli nije grad koji samo prikuplja podatke. To je grad koji uči iz sopstvenih odluka."],["D","I zato bismo završili jednim pitanjem:<br>Ko će se sledećeg leta vratiti da izmeri da li je ljudima zaista bolje?<br>Hvala na pažnji."]],"guard":"Poboljšanje kvaliteta života još nije dokumentovano. Poslednja tri koraka su predlog, ne rezultat. 852 izmene mere rad, ne kvalitet.","click":"Za pitanja publike „Istraži“ otvara slobodno kretanje kroz grad.","hand":"Kraj. Pitanja publike, oboje."}}
-]};
+  "cover": {
+    "t": "BEOPS",
+    "sec": 45,
+    "say": [
+      [
+        "D",
+        "Poštovane koleginice i kolege,<br>Kada govorimo o kvalitetu urbanog života, najčešće govorimo o prostoru, njegovoj organizaciji, dostupnosti sadržaja, kvalitetu životne sredine i potrebama stanovnika.<br>Međutim, danas želimo da otvorimo pitanje jednog resursa grada koji već postoji, a čiji potencijal još uvek nije dovoljno iskorišćen. To su urbani podaci.<br>Kroz istraživanje koje smo nazvali BEOPS želimo da pokažemo kako ponovna upotreba postojećih informacionih resursa može postati osnova za bolje razumevanje grada, donošenje urbanističkih odluka i, konačno, njegov redizajn."
+      ]
+    ],
+    "see": "Naslov, autori i fakultet. U pozadini je stilizovan Beograd.",
+    "guard": "BEOPS je istraživački prototip. Presek je od 12. decembra 2026. u 12.36 UTC.",
+    "hand": "Darinka · 01 / Nova namena postojećeg"
+  },
+  "slides": [
+    {
+      "id": "reuse",
+      "scene": 1,
+      "layer": 2,
+      "src": "organizam · 34 izvora",
+      "name": "Nova namena postojećeg",
+      "more": "BEOPS ne postavlja nove senzore. Čita podatke koje su drugi već javno objavili, povezuje ih, analizira i proverava. Nova vrednost nastaje tek kada podatak prođe svih pet koraka.",
+      "talk": {
+        "t": "Nova namena postojećeg",
+        "sec": 42,
+        "say": [
+          [
+            "D",
+            "U arhitekturi i urbanizmu dobro poznajemo koncept adaptivne ponovne upotrebe postojećih objekata i prostora.<br>Postavili smo pitanje da li isti princip možemo primeniti na informacionu infrastrukturu grada.<br>Grad već poseduje veliki broj sistema za prikupljanje podataka. Međutim, oni su uglavnom organizovani sektorski, prikupljaju se za različite namene i retko se posmatraju kao celina.<br>Naša ideja nije da zamenimo postojeće sisteme, već da njihove podatke povežemo, proverimo i interpretiramo, dajući im novu upotrebnu vrednost."
+          ]
+        ],
+        "see": "Od postojećih podataka do nove vrednosti kroz pet koraka.",
+        "guard": "BEOPS koristi javno dostupne podatke. Lukovi su ilustracija veza.",
+        "hand": "Darinka · 02 / Grad koji misli"
+      }
+    },
+    {
+      "id": "hook",
+      "scene": 0,
+      "src": "Landsat 8/9 · BEOPS",
+      "widget": "pairs",
+      "name": "Grad koji misli",
+      "more": "Novi Beograd, 20. jun 2024. Isti satelit, Landsat 8, u istom preletu beleži temperaturu dve površine. Razmak od 5,97 °C najveći je u 43 letnja para. Snimci su javni i postoje godinama.",
+      "talk": {
+        "t": "Grad koji misli",
+        "sec": 52,
+        "say": [
+          [
+            "D",
+            "Pogledajmo dva bloka Novog Beograda, Belvil i Blok 33.<br>Isti satelit, Landsat 8. Isti prelet, 20. juna 2024. godine.<br>Procenjena temperatura površine u uzorku Belvila iznosila je 43,71 stepen, a u Bloku 33 iznosila je 37,74 stepena Celzijusa.<br>Razlika je gotovo šest stepeni. To je najveća razlika u naša 43 letnja poređenja.<br>Govorimo o temperaturi površine. Koliko je bilo toplo pešaku u hladu, iz ovog snimka ne možemo da znamo.<br>Kako od jednog podatka dolazimo do pouzdanog saznanja? Semir će nam pokazati kako BEOPS pristupa tom problemu."
+          ]
+        ],
+        "see": "Dva uzorka, isti prelet. Narandžasta označava Belvil.",
+        "guard": "Kvadrati od 400 × 400 m. BEOPS procenjuje temperaturu površine iz zračenja, bez merenja vazduha na visini pešaka.",
+        "hand": "Semir · 03 / Ko već meri grad?"
+      }
+    },
+    {
+      "id": "senses",
+      "scene": 1,
+      "layer": 1,
+      "src": "organizam · mapa-lite · rizik-opstine",
+      "name": "Ko već meri grad?",
+      "more": "Na karti Beograda i okoline je 31 referentna stanica za vazduh. U ovom preseku pet od 17 opština nema pridruženu stanicu. Pripadnost se procenjuje po nazivu ili najbližem naselju. Odsustvo podataka ne govori o kvalitetu vazduha.",
+      "talk": {
+        "t": "Ko već meri grad?",
+        "sec": 39,
+        "say": [
+          [
+            "S",
+            "Prvo smo pogledali ko već meri grad. U preseku od 12. decembra BEOPS povezuje i analizira podatke iz 34 javna izvora u osam oblasti.<br>Na karti Beograda i okoline vidimo 31 referentnu stanicu za praćenje kvaliteta vazduha.<br>Kada stanice rasporedimo po opštinama, za pet od sedamnaest beogradskih opština u ovom preseku nemamo pridruženu stanicu.<br>Odsustvo podataka ne znači odsustvo problema. Ono pokazuje granice našeg trenutnog znanja o gradu."
+          ]
+        ],
+        "see": "31 referentna stanica na široj karti. Pet opština bez pridružene stanice.",
+        "guard": "Pripadnost opštini je procenjena po nazivu ili najbližem naselju. Prazno mesto ne govori kakav je vazduh.",
+        "hand": "Semir · 04 / Ritam signala"
+      }
+    },
+    {
+      "id": "rhythm",
+      "scene": 2,
+      "layer": 2,
+      "src": "organizam · kvorum",
+      "name": "Ritam signala",
+      "more": "BEOPS prati osam oblasti. U poslednjih 125 minuta ažurirani su podaci iz 15 od 16 izvora vesti. Prozor provere je dvostruki ciklus izvora plus pet minuta: vesti se osvežavaju svakog sata, pa je prozor 125 minuta. Za saobraćaj je prozor 2.885 minuta, odnosno dva dana i pet minuta, jer najsporiji izvor, otvoreni podaci MUP-a o saobraćajnim nezgodama, objavljuje se jednom dnevno. Uz svaki podatak čuvaju se tri vremena: kada je mereno, kada je objavljeno i kada je stiglo. Dolazak podatka nije vreme merenja.",
+      "talk": {
+        "t": "Ritam signala",
+        "sec": 42,
+        "say": [
+          [
+            "S",
+            "Kada kažemo da je podatak svež, na šta tačno mislimo?<br>Razlikujemo tri trenutka. Kada je nešto izmereno, kada je objavljeno i kada je stiglo do nas. Podatak koji je upravo stigao može biti star nekoliko sati.<br>Svaki izvor ima svoj ritam. Za vesti gledamo poslednjih 125 minuta. U tom prozoru ažurirani su podaci iz 15 od 16 izvora vesti.<br>Zato pre povezivanja podataka proveravamo na koje se vreme svaki od njih odnosi."
+          ]
+        ],
+        "see": "Merenje, objava i prijem. Vesti proveravamo u prozoru od 125 minuta.",
+        "guard": "Dva ciklusa plus pet minuta. Za dnevni izvor saobraćajnih podataka to je 2.885 minuta. To je prozor provere, ne kašnjenje.",
+        "hand": "Semir · 05 / Ko proverava čula?"
+      }
+    },
+    {
+      "id": "check",
+      "scene": 2,
+      "layer": 2,
+      "src": "prostorno i vremenski usklađeno poređenje",
+      "name": "Ko proverava čula?",
+      "more": "Sedam dana sat po sat BEOPS poredi podatke građanskih senzora sa podacima obližnjih referentnih stanica SEPA. Jedan par čine građanski senzor i najbliža SEPA stanica koja meri PM2,5, udaljena najviše 1 km. Takvih parova je 11: devet senzora tipa SDS011 i dva tipa PMS. Senzori tipa SDS011 pokazuju u proseku 38 % niže koncentracije PM2,5 u odnosu na SEPA, dok senzori tipa PMS pokazuju oko 2 % više koncentracije. Prosek je računat na sedam parova koji imaju i merenje vlažnosti (pet SDS011, dva PMS); tri para nemaju merenje vlažnosti i ne ulaze u prosek. Jedan senzor pokazuje značajno odstupanje (oko 11 % SEPA vrednosti) i isključen je iz poređenja. Mogući uzroci odstupanja mogu biti stanje senzora ili uslovi okruženja, ali to treba dalje proveriti. Senzor dalji od 1 km od stanice ne ulazi u poređenje.",
+      "talk": {
+        "t": "Ko proverava čula?",
+        "sec": 51,
+        "say": [
+          [
+            "S",
+            "Kako znamo koliko možemo da verujemo građanskom senzoru?<br>Sedam dana, sat po sat, poredili smo ga sa najbližom referentnom stanicom Agencije za zaštitu životne sredine koja meri PM2,5, na udaljenosti do jednog kilometra.<br>Našli smo 11 parova. Za tri nemamo podatke o vlažnosti. Jedan senzor je pokazivao svega oko 11 odsto referentne vrednosti i isključen je iz zbirnog poređenja.<br>U preostalih sedam parova senzori tipa SDS011 pokazuju oko 62 odsto referentne vrednosti, a PMS oko 102 odsto.<br>Ovo je preliminarna provera pouzdanosti. Za potpunu kalibraciju potrebna su dodatna merenja."
+          ]
+        ],
+        "see": "Vertikalna linija predstavlja referentnu vrednost SEPA.",
+        "guard": "11 parova na najviše 1 km. Pet SDS011 i dva PMS ulaze u prosek. Za tri para nedostaje vlažnost. Senzor 70644 izdvojen je zbog odstupanja. Uzrok nije utvrđen.",
+        "hand": "Semir · 06 / Tri leta, 43 preleta"
+      }
+    },
+    {
+      "id": "memory",
+      "scene": 3,
+      "src": "Landsat 8/9 · BEOPS",
+      "widget": "pairs",
+      "name": "Tri leta, 43 preleta",
+      "more": "Jun–avgust 2024–2026, najmanje 95% vedrog uzorka na obe lokacije. Godišnji proseci razlike su 3,96, 3,63 i 3,60 °C. Najmanja razlika je 2,06 °C, najveća 5,97 °C. Satelit vidi površine, a ne vazduh na visini pešaka.",
+      "talk": {
+        "t": "Tri leta, 43 preleta",
+        "sec": 50,
+        "say": [
+          [
+            "S",
+            "Vratimo se Belvilu i Bloku 33. Narandžasti stub je onaj junski dan koji nam je Darinka pokazala.<br>Svaki stub predstavlja jedan letnji prelet od 2024. do 2026. Za obe lokacije tražili smo najmanje 95 odsto vedrog uzorka.<br>Pogledajte ceo niz. Koliko puta je površina Bloka 33 bila toplija?<br>Nijednom.<br>Prosečna razlika bila je 3,72 stepena Celzijusa. Vidimo da se obrazac ponavlja tokom tri leta.<br>Šta ga objašnjava? Darinka, šta vidiš kada ova dva bloka pogledaš kao urbanista?"
+          ]
+        ],
+        "see": "Narandžasti stub je 20. jun 2024. Isprekidana linija je prosek.",
+        "guard": "Zadržati dve sekunde tišine pre „Nijednom“. Najmanja razlika je 2,06 °C. Rezultat važi za ova dva uzorka.",
+        "hand": "Darinka · 07 / Šta pravi razliku?",
+        "click": "Dodirni stub ili prevuci preko niza za datum i obe temperature."
+      }
+    },
+    {
+      "id": "form",
+      "scene": 3,
+      "src": "Landsat 8/9 · toplota_blokovi",
+      "name": "Šta pravi razliku?",
+      "more": "U istim uzorcima od 400 × 400 m upoređujemo NDVI. Indeks ulazi u procenu emisivnosti površine. Zato deo razlike može poticati iz proračuna. Za razdvajanje uticaja materijala, oblika i vegetacije potrebno je dodatno merenje.",
+      "talk": {
+        "t": "Šta pravi razliku?",
+        "sec": 60,
+        "say": [
+          [
+            "D",
+            "Sa urbanističkog aspekta, posmatramo dve različite tipologije izgradnje.<br>Belvil predstavlja noviju, gušću izgradnju, dok Blok 33 predstavlja modernistički koncept organizacije urbanog prostora.<br>Jedan od pokazatelja koje analiziramo jeste normalizovani vegetacijski indeks – NDVI.<br>On se određuje na osnovu refleksije crvenog i bliskog infracrvenog dela spektra satelitskih snimaka.<br>U Belvilu iznosi 0,25, a u Bloku 33 iznosi 0,48.<br>Važno je naglasiti da NDVI nije procenat zelenih površina, već spektralni pokazatelj prisustva i razvijenosti vegetacije.<br>Vegetacijski indeks učestvuje i u proceni emisivnosti površine, pa deo temperaturne razlike proizlazi iz samog postupka proračuna.<br>Zato se pitamo koliko uočene razlike možemo pripisati urbanoj morfologiji, koliko materijalizaciji, a koliko vegetaciji?"
+          ]
+        ],
+        "see": "Vegetacijski indeks za iste uzorke u Belvilu i Bloku 33.",
+        "guard": "NDVI utiče i na procenu emisivnosti. Za tačan doprinos treba ponoviti proračun iz radijansi.",
+        "hand": "Darinka · 08 / Hlad ispod krošnji"
+      }
+    },
+    {
+      "id": "forest",
+      "scene": 5,
+      "src": "toplota_blokovi · Landsat 8/9",
+      "name": "Hlad ispod krošnji",
+      "more": "Na 41 zajedničkom letnjem preletu površina Košutnjaka bila je u proseku hladnija za 9,14 °C. NDVI iznosi 0,706. Poređenje ne izdvaja doprinos same vegetacije.",
+      "talk": {
+        "t": "Hlad ispod krošnji",
+        "sec": 40,
+        "say": [
+          [
+            "D",
+            "Da bismo proširili poređenje, u analizu uvodimo Košutnjak kao hladnu referencu urbane šume.<br>Na 41 zajedničkom satelitskom preletu prosečna razlika temperature površine između Košutnjaka i Belvila iznosila je 9,14 stepeni.<br>Vegetacijski indeks Košutnjaka iznosi 0,706.<br>Međutim, ne možemo zaključiti da je vegetacija sama izazvala celokupnu temperaturnu razliku.<br>Ovo poređenje nam omogućava da formulišemo konkretnu hipotezu o odnosu vegetacije, urbane strukture i mikroklime, koju je potrebno dalje proveravati na terenu."
+          ]
+        ],
+        "see": "Košutnjak je u proseku hladniji za 9,14 °C pri 41 zajedničkom preletu.",
+        "guard": "Razlika uparenih snimaka nije razlika dva nezavisna proseka. Uticaj samih krošnji tek treba izmeriti.",
+        "hand": "Darinka · 09 / A noću?"
+      }
+    },
+    {
+      "id": "night",
+      "scene": 5,
+      "src": "toplota_blokovi · MODIS",
+      "widget": "dn",
+      "name": "A noću?",
+      "more": "Danju poredimo 43 i 41 par, noću 33 i 31. Noćni piksel MODIS-a je oko 1 km. Datumi se razlikuju. Za Košutnjak prosek svih noćnih parova je 1,08 °C. Uz jednaku težinu proseka Terra i Aqua dobijamo 1,01 °C. Obe prikazane noćne sredine su ispod internog praga od 2 °C. Pojedinačne razlike mogu biti veće.",
+      "talk": {
+        "t": "A noću?",
+        "sec": 48,
+        "say": [
+          [
+            "D",
+            "Grad ne funkcioniše samo tokom dana. Materijali koji danju apsorbuju sunčevu energiju mogu je noću oslobađati.<br>Da li bismo istu razliku videli i noću? Za Belvil i Blok 33 dnevni prosek razlike je 3,72 stepena, a noćni svega 0,21.<br>Obe noćne srednje razlike na ekranu su ispod praga koji smo u BEOPS-u postavili na dva stepena.<br>Noćni MODIS snimci imaju grublju prostornu rezoluciju. Razlikuju se i datumi snimanja. Zato nam za odgovor o uslovima u ulici trebaju merenja na terenu."
+          ]
+        ],
+        "see": "Isti parovi lokacija danju i noću.",
+        "guard": "Dnevni i noćni datumi se razlikuju. Prag se odnosi na proseke. Terra i Aqua imaju jednaku težinu.",
+        "hand": "Darinka · 10 / Dvostruko opterećenje"
+      }
+    },
+    {
+      "id": "double",
+      "scene": 8,
+      "src": "rizik-opstine · toplota_blokovi · EU 2024/2881",
+      "widget": "air",
+      "name": "Dvostruko opterećenje",
+      "more": "Za Belvil imamo 44 letnja snimka i srednju temperaturu površine 43,04 °C. Na stanici Omladinskih brigada od 9. septembra do 11. decembra 2026. dnevni prosek PM2,5 bio je iznad 25 µg/m³ u 25 od 72 dana sa podacima. Vrednost za EU 2030. koristimo kao reper. Mesta i periodi se razlikuju. Istovremena izloženost nije utvrđena.",
+      "talk": {
+        "t": "Dvostruko opterećenje",
+        "sec": 53,
+        "say": [
+          [
+            "D",
+            "Na Novom Beogradu evidentirane su visoke temperature površine i prekoračenja referentne vrednosti koncentracije PM2,5.<br>Levo je letnja temperatura površine u uzorku Belvila. Desno su podaci sa stanice Omladinskih brigada od septembra do decembra. U 25 od 72 dana sa podacima dnevni prosek bio je iznad 25 mikrograma po kubnom metru. Kao merilo za poređenje uzeli smo prag Evropske unije za 2030. godinu.<br>Ovde imamo različite lokacije i različite periode. Iz ovih podataka ne znamo da li je isti pešak istovremeno bio izložen i toploti i česticama.<br>Gde bismo prvo merili oboje?"
+          ]
+        ],
+        "see": "Levo su letnji snimci, desno dnevni proseci na stanici Omladinskih brigada.",
+        "guard": "Različita mesta i periodi. Ne zaključujemo o istovremenoj izloženosti niti o pravnoj usklađenosti.",
+        "hand": "Darinka · 11 / Gde je granica?"
+      }
+    },
+    {
+      "id": "plan",
+      "scene": 8,
+      "src": "planovi · toplota_blokovi",
+      "widget": "tbl",
+      "name": "Gde je granica?",
+      "more": "BEOPS prati 23 plana. U bazi je 15 tačaka opštine i sedam tačaka naselja. Jedan zapis nema lokaciju. Nijedan zapis nema geometriju obuhvata. Proverom planske dokumentacije i unosom granica ovi slojevi bi pomogli u identifikovanju prioritetnih zona za urbanu regeneraciju na osnovu pouzdanih nalaza.",
+      "talk": {
+        "t": "Gde je granica?",
+        "sec": 54,
+        "say": [
+          [
+            "D",
+            "Na primeru Belvila možemo da pokažemo dva sloja. Imamo procenu temperature površine i vegetacijski indeks. Gde se završava obuhvat plana koji bi mogao da utiče na taj prostor?<br>BEOPS prati 23 plana. Za njih u ovoj bazi još nemamo granice obuhvata. Tačka opštine nije dovoljna da znamo da li određena ulica pripada planu.<br>Sledeći korak je da proverimo plansku dokumentaciju i unesemo tačnu granicu. Tek tada bi ovi slojevi zajedno pomogli u identifikovanju prioritetnih zona za urbanu regeneraciju na osnovu pouzdanih nalaza.<br>A koliko možemo verovati zaključcima koje sistem već daje?"
+          ]
+        ],
+        "see": "Dva sloja nad Belvilom. Granica plana nedostaje u bazi.",
+        "guard": "Proveriti plansku dokumentaciju pre zaključka o konkretnoj ulici.",
+        "hand": "Semir · 12 / Dovoljno tačno?"
+      }
+    },
+    {
+      "id": "forecast",
+      "scene": 6,
+      "src": "BEOPS · Brier Skill Score",
+      "name": "Dovoljno tačno?",
+      "more": "Do 12. decembra 2026. u 12.36 UTC oznaku „tačno“ dobile su 584 od 779 prognoza. Verovatnoće ocenjujemo odvojeno. Brierova ocena je 0,190184 prema 0,187660 za stalnu učestalost u istom uzorku. Manja je bolja. Brier Skill Score iznosi −0,013. Za kišu na aerodromu je +0,21, a za temperaturu −0,42.",
+      "talk": {
+        "t": "Dovoljno tačno?",
+        "sec": 56,
+        "say": [
+          [
+            "S",
+            "Pogledajte broj s leve strane. Oko 75 odsto prognoza dobilo je oznaku „tačno“. Da li biste na osnovu toga rekli da je sistem uspešan?<br>Proverili smo i koliko su dobre verovatnoće koje je najavio. Brierova ocena meri koliko su te verovatnoće odstupile od onoga što se dogodilo. Manja ocena je bolja.<br>Za poređenje smo uzeli stalnu verovatnoću jednaku učestalosti ishoda u istom uzorku. Brier Skill Score je malo ispod nule. Ukupnu prednost nismo pokazali.<br>Za kišu na aerodromu rezultat je povoljniji, za temperaturu slabiji. To su pitanja za sledeću proveru."
+          ]
+        ],
+        "see": "Tačni ishodi pored ocene kvaliteta verovatnoća.",
+        "guard": "Poređenje je retrospektivno. Kiša ima 102 ocene, temperatura 146. Podgrupe su opisne.",
+        "hand": "Semir · 13 / Ko sumnja u AI?"
+      }
+    },
+    {
+      "id": "minds",
+      "scene": 4,
+      "src": "organizam · misli-7d",
+      "name": "Ko sumnja u AI?",
+      "more": "Posmatrač uočava pojavu. Povezivač traži moguće veze. Sumnjalo kritički preispituje zaključke i traži druga objašnjenja na osnovu istih dokaza. Replike na ekranu pripremljene su za izlaganje.",
+      "talk": {
+        "t": "Ko sumnja u AI?",
+        "sec": 47,
+        "say": [
+          [
+            "S",
+            "Hajde da pokažemo šta za nas znači kritička provera zaključka veštačke inteligencije. Uzećemo upravo primer koji smo zajedno videli.<br>Posmatrač uočava da je površina Belvila toplija u sva 43 poređenja. Povezivač primećuje da topliji uzorak ima i niži vegetacijski indeks.<br>Sumnjalo postavlja pitanje koje je Darinka već otvorila. Ako vegetacijski indeks ulazi u proračun temperature, koliko razlike potiče iz same metode?<br>To je primer kako ove tri uloge rade. Pre nego što predložimo intervenciju, proveravamo šta dokazi zaista dopuštaju da zaključimo."
+          ]
+        ],
+        "see": "Tri uloge preispituju isti primer iz Belvila.",
+        "guard": "Replike su autorska ilustracija uloga, a ne transkript rada modela.",
+        "hand": "Semir · 14 / I sumnja se proverava"
+      }
+    },
+    {
+      "id": "gate",
+      "scene": 4,
+      "src": "misli-7d · tok_7d",
+      "name": "I sumnja se proverava",
+      "more": "Pravila su propustila 219 predloga, a odbila 150. Autori odbijenih predloga su Posmatrač i Povezivač (zajedno 91) i Sumnjalo (59). I prihvaćene i odbijene predloge treba nezavisno oceniti.",
+      "talk": {
+        "t": "I sumnja se proverava",
+        "sec": 48,
+        "say": [
+          [
+            "S",
+            "Naravno, ni modul koji proverava druge module ne možemo smatrati nepogrešivim.<br>Zato BEOPS proverava i njegove predloge. Tokom sedam dana sistem je proverio ukupno 369 predloga. Pravila su propustila 219, a odbila 150.<br>Ko je napisao 59 od tih 150 odbijenih predloga?<br>Napisalo ih je Sumnjalo. I sama sumnja prolazi proveru.<br>Ovi brojevi pokazuju koliko se provera koristi. Koliko je odluka bilo ispravno, tek treba nezavisno oceniti. Važno nam je da za svaku odluku možemo da proverimo razlog."
+          ]
+        ],
+        "see": "Od 369 predloga prošlo je 219. Sumnjalo je autor 59 odbijenih.",
+        "guard": "Pravila donose odluku. Pouzdanost treba nezavisno oceniti na prihvaćenim i odbijenim primerima.",
+        "hand": "Semir · 15 / Šta BEOPS ne zna?"
+      }
+    },
+    {
+      "id": "unknown",
+      "scene": 7,
+      "src": "ne-zna · presek 12.12.2026. 12.37 UTC",
+      "name": "Šta BEOPS ne zna?",
+      "more": "Od 9. septembra do 11. decembra 2026. mrežni brojač prekoračenja ima podatke za 73 od 94 dana. Za 21 dan nemamo odgovor. Na stanici Omladinskih brigada PM2,5 je dostupan za 72 dana. Od tih 72 dana, 25 je bilo iznad izabranog praga.",
+      "talk": {
+        "t": "Šta BEOPS ne zna?",
+        "sec": 44,
+        "say": [
+          [
+            "S",
+            "Setite se onih 25 dana sa povišenim koncentracijama na jednoj stanici. Evo zašto uz broj dana uvek pišemo i koliko smo ih posmatrali.<br>U posmatranom periodu od 94 dana, brojač za mrežu ima podatke za 73 dana. Na stanici Omladinskih brigada za PM2,5 ih ima 72.<br>Za dane koji nedostaju ne možemo pretpostaviti da je vazduh bio čist.<br>BEOPS nam tako pokazuje i gde je potrebno dodatno istraživanje. Darinka, kako bismo ga sproveli na ulici?"
+          ]
+        ],
+        "see": "Od 94 dana mreža ima podatke za 73. Na jednoj stanici za PM2,5 imamo 72 dana.",
+        "guard": "Za 21 dan u mrežnom brojaču ne znamo da li je bilo prekoračenja.",
+        "hand": "Darinka · 16 / Sledećeg leta?"
+      }
+    },
+    {
+      "id": "learn",
+      "scene": 9,
+      "src": "Predlog istraživanja",
+      "name": "Sledećeg leta?",
+      "more": "Prva dva koraka imamo: postojeće podatke i proverena saznanja. Prostorna odluka, redizajn i bolji kvalitet života tek treba da se dokažu. Predlog ogleda: pre sadnje drvoreda izabrati sličnu ulicu bez intervencije. U obe ulice meriti pre i posle intervencije: temperaturu površine i vazduha, senku i iskustvo pešaka. Ponoviti merenja u sličnim uslovima i objaviti i neuspeh.",
+      "talk": {
+        "t": "Sledećeg leta?",
+        "sec": 90,
+        "say": [
+          [
+            "D",
+            "Na početku smo govorili o ponovnoj upotrebi postojećih urbanih podataka.<br>Pokazali smo kako njihovim povezivanjem, proverom i analizom možemo identifikovati određene prostorne obrasce i formulisati istraživačke hipoteze.<br>Ali krajnji cilj nije digitalni model grada.<br>Krajnji cilj je unapređenje kvaliteta života njegovih stanovnika.<br>Zato kao naredni korak predlažemo konkretan urbani eksperiment.<br>Izabrati dve uporedive ulice. U jednoj sprovesti intervenciju, na primer sadnju drvoreda, dok bi druga služila kao kontrolna lokacija.<br>U obe ulice sprovesti merenja pre i posle intervencije, pratiti temperaturu površina i vazduha, kao i iskustvo pešaka.<br>Na taj način zatvaramo istraživački ciklus – od podatka do saznanja, od saznanja do odluke, od odluke do redizajna i od redizajna do ponovnog merenja."
+          ],
+          [
+            "S",
+            "Grad koji misli nije grad koji samo prikuplja podatke. To je grad koji uči iz sopstvenih odluka."
+          ],
+          [
+            "D",
+            "Ko će se sledećeg leta vratiti da izmeri da li je ljudima zaista bolje?<br>Hvala na pažnji."
+          ]
+        ],
+        "see": "Predlog ogleda sa dve ulice i završno pitanje.",
+        "guard": "Ovo je predlog istraživanja. Ostavite pitanje na platnu i posle aplauza.",
+        "hand": "Darinka → Semir → Darinka · Pitanja publike"
+      }
+    }
+  ]
+};
