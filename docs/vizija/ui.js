@@ -82,7 +82,7 @@ function updatePins(){
  switch(cur.id){
  case 'rhythm':add(5,34,'15 / 16');return;
  case 'check':add(5,...extra[lang].check);return;
- case 'gate':[['Predlozi · 7 dana','219'],['Odbijeno','150'],['Samo Sumnjalo','59']].forEach(([a,b],i)=>add(5,a,b,i===2));return;
+ case 'gate':[['Predlozi · 7 dana','369'],['Odbijeno','150'],['Od Sumnjala','59']].forEach(([a,b],i)=>add(5,a,b,i===2));return;
  case 'form':add(4,'Belvil','NDVI '+number(.25),true);add(2,'Blok 33','NDVI '+number(.48));return;
  case 'forest':add(4,'Belvil','NDVI '+number(.25),true);add(8,'Košutnjak','NDVI '+number(.706,3));return;
  case 'plan':extra[lang].stack.forEach(([a,b],i)=>makePin(4,a,b,i===0,()=>proof(),false,blocks[4],stackY[i],true));return;
