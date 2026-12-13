@@ -12,7 +12,7 @@ const spatial=[0,3,5,8,9],stackY=[.4,.75,1.1];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pad=n=>String(n).padStart(2,'0');
 const mobile=()=>innerWidth<=1024&&innerHeight>innerWidth;
 let lang='sr',w=words.sr,chapter=0,cover=true,dateIndex=1,free=false,layer=0,light=false,target,view,pins=[],renderScene,frameTime=0,dirty=true;
-let scriptOpen=!speaker&&new URLSearchParams(location.search).has('tekst')&&!(innerWidth<=1024&&innerHeight>innerWidth),notesOpen=speaker,quiet=false,clock={run:false,t0:0,acc:0},sayStep=0;
+let scriptOpen=!speaker&&new URLSearchParams(location.search).has('tekst'),notesOpen=speaker,quiet=false,clock={run:false,t0:0,acc:0},sayStep=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const bus=self.BroadcastChannel?new BroadcastChannel('beops-vizija'):null;
 function tell(){if(bus&&!quiet)bus.postMessage({cover,slide,dateIndex,clock})}
@@ -137,7 +137,7 @@ function paint(){
   let sz=parseFloat(getComputedStyle(H).fontSize);
   while((H.scrollHeight>sz*(mobile()?2.15:2.05)||H.scrollWidth>H.clientWidth+1)&&sz>25){H.style.fontSize=--sz+'px'}
  }
- el('intro').textContent=cover?cv[2]:p;
+ el('intro').textContent=cover?cv[2]:p;el('authors').hidden=!cover;
  el('facts').innerHTML=cover||free?'':cur.facts.map(([a,b])=>'<li><b>'+a+'</b><span>'+b+'</span></li>').join('');
  const kind=cover?0:!free&&cur.chain!=null?cur.chain:-1,C=el('chain');C.hidden=kind<0;
  if(kind>=0)C.innerHTML=chain[lang][kind].map((t,i)=>'<b class="'+(kind===0||i<2?'on':'')+'">'+t+'</b>').join('<i>→</i>')+(kind?'<small>'+extra[lang].legend+'</small>':'');
@@ -171,7 +171,7 @@ function paintScript(){
  const B=el('script');B.hidden=!scriptOpen||speaker;body.classList.toggle('script',scriptOpen&&!speaker);dirty=true;
  el('speak').classList.toggle('sel',scriptOpen);if(B.hidden)return;
  const i=cover?0:slide+1,n=talkAll[i],name=i?S[i-1].name:n.t,wc=words_(n);
- el('smeta').innerHTML='<b>'+pad(i)+' / '+pad(N)+'</b><div class="sname">'+name+'</div><div class="nmeta">'+[...new Set(n.say.map(x=>x[0]))].map(who).join('')+'</div><div class="nmeta"><span>'+mmss(starts[i])+'–'+mmss(starts[i+1])+'</span><span>'+wc+' reči · '+Math.round(wc/n.min)+'/min</span>'+(n.dorada?'<span>Darina tačka '+n.dorada.join(' i ')+'</span>':'')+'</div><button id="sdetail" class="sbtn">'+icon('info')+w[cover?3:4]+'</button>';el('sdetail').onclick=()=>el('detail').click();
+ el('smeta').innerHTML='<b>'+pad(i)+' / '+pad(N)+'</b><div class="sname">'+name+'</div>'+(cover?'<div class="shead">'+front.sr[1].replace('|',' ')+'</div>'+el('authors').outerHTML.replace(/ id="authors"( hidden="")?/,' class="sauth"'):'<div class="shead">'+S[slide].h.replace('|',' ')+(S[slide].q?'?':'')+'</div>')+'<div class="nmeta">'+[...new Set(n.say.map(x=>x[0]))].map(who).join('')+'</div><div class="nmeta"><span>'+mmss(starts[i])+'–'+mmss(starts[i+1])+'</span><span>'+wc+' reči · '+Math.round(wc/n.min)+'/min</span>'+(n.dorada?'<span>Darina tačka '+n.dorada.join(' i ')+'</span>':'')+'</div><button id="sdetail" class="sbtn">'+icon('info')+w[cover?3:4]+'</button>';el('sdetail').onclick=()=>el('detail').click();
  el('ssay').innerHTML='<h3>Šta govorimo</h3>'+n.say.map(([k,t])=>'<p>'+who(k)+t+'</p>').join('');
  el('sside').innerHTML='<h3>Na ekranu</h3><p>'+n.see+'</p><h3>Ograda</h3><p class="guard">'+n.guard+'</p>'+(n.click?'<h3>Klik</h3><p>'+n.click+'</p>':'')+'<h3>Predaja reči</h3><p>'+n.hand+'</p>';
  el('ssay').scrollTop=el('sside').scrollTop=0
@@ -249,7 +249,7 @@ function frame(ms){
  let changed=dirty;dirty=false;
  view=view.map((v,i)=>{const d=target[i]-v;if(Math.abs(d)>.00008){changed=true;return v+d*f}return target[i]});
  if(!changed&&(reduced||panel.open||body.dataset.ready==='simple')){requestAnimationFrame(frame);return}
- let x=innerWidth,y=innerHeight,beside=false,under=scriptOpen&&!speaker&&!mobile(),sh=under?el('script').offsetHeight:0,off=free?[0,under?-.12:.055]:mobile()?[-.022,-.18]:under?[.16,-.5*sh/y]:[.16,0];
+ let x=innerWidth,y=innerHeight,beside=false,under=scriptOpen&&!speaker&&!mobile(),sh=under?el('script').offsetHeight:0,phoneText=scriptOpen&&!speaker&&mobile(),off=free?[0,under?-.12:.055]:phoneText?[-.022,-.29]:mobile()?[-.022,-.18]:under?[.16,-.5*sh/y]:[.16,0];
  const project=renderScene(view,reduced?0:ms/1000,x,y,off,layer,light);
  needle.style.transform='rotate('+(-view[2])+'rad)';
  let taken=free?[[0,0,x,y*.15+88],[x-(mobile()?62:120),y*(mobile()?.65:.5)-100,x,y*(mobile()?.65:.5)+100]]:[];

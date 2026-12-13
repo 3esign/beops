@@ -4,7 +4,7 @@
 // D = Dara, S = Semir. min = planirano trajanje. dorada = Darina tačka iz dogovora.
 const prica={
 cover:{t:'Naslov',min:.75,dorada:[1],
- see:'Zvanični naslov. Ispod njega je pet polja: postojeći podaci, povezivanje, analiza, verifikacija, nova vrednost. U pozadini je stilizovan Beograd.',
+ see:'Zvanični naslov, a ispod njega autori i fakultet: prof. dr Darinka Golubović Matić i doc. dr Semir Poturak, Univerzitet Union – Nikola Tesla, Fakultet za graditeljski menadžment. Ispod je pet polja: postojeći podaci, povezivanje, analiza, verifikacija, nova vrednost. U pozadini je stilizovan Beograd.',
  say:[['D','Dobar dan. Ovo izlaganje držimo zajedno, Semir Poturak i ja. Naslov je „BEOPS – od ponovne upotrebe urbanih podataka do redizajna grada“. BEOPS je istraživački prototip koji razvijamo od septembra. Danas želimo da pokažemo dve stvari. Prva je kako grad može da opaža, pamti, sumnja u sopstvene zaključke i uči. Druga je važnija za nas na ovom fakultetu: šta to menja u načinu na koji planiramo i projektujemo. Priču smo nazvali „Grad koji misli“.']],
  guard:'Istraživački prototip, ne gotov gradski servis. Svi brojevi su iz preseka 12.12.2026. u 12.36 UTC.',
  hand:'Dara nastavlja: „Počnimo od reči ponovna upotreba.“'},

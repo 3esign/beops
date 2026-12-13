@@ -138,3 +138,27 @@ input{accent-color:var(--mint);width:100%;margin:14px 0}output{display:block;min
 #ssay p{font-size:clamp(15px,1.12vw,20px)}
 .script.cover h1{font-size:clamp(30px,3vw,56px)}#script{grid-template-columns:minmax(215px,16vw) 1fr minmax(300px,27vw)}.sbtn{white-space:nowrap}
 @media(max-width:1024px) and (orientation:portrait){#script{height:52vh;grid-template-columns:1fr;grid-auto-rows:max-content;overflow:auto}#script>div,#script>#sside{overflow:visible;border:0;padding:14px 18px}#script>#smeta{padding-right:64px}}
+
+/* v4.1 (13.12.2026): autori i fakultet na naslovnoj; ?tekst na telefonu — prikaz gore, tekst ispod, navigacija dole */
+#authors,.sauth{margin:1.4vh 0 2.2vh;padding-left:14px;border-left:2px solid var(--mint);font-size:clamp(16px,1.25vw,24px);line-height:1.45;color:var(--ink)}
+#authors[hidden]{display:none}#authors i,.sauth i{font-style:normal;color:var(--mint);margin:0 .55em}
+#authors span,.sauth span{display:block;color:var(--muted);font-size:.86em;margin-top:.15em}
+.script #authors{margin:.8vh 0 1.2vh;font-size:clamp(13px,.95vw,17px)}
+.shead,.sauth{display:none}
+@media(max-height:820px){#authors{margin:1vh 0 1.6vh}}
+@media(max-width:1024px) and (orientation:portrait){
+ #authors{font-size:13px;margin:.4vh 0 1.4vh;padding-left:11px}#authors i{display:none}#authors b{display:block}
+ .script main,.script #maptools,.script #stamp,.script #mode{display:none}
+ .script #script{top:43vh;height:auto;bottom:0;padding-bottom:calc(66px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+ .script #script>div{padding:12px 18px}.script #script>#smeta{padding-top:16px}
+ .script #ssay p{font-size:17px;line-height:1.55}.script #sside p{font-size:15px;line-height:1.5}
+ .script footer{left:0;right:0;bottom:0;z-index:6;padding:9px var(--edge) max(9px,env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line)}
+ .script footer .step{flex:1}.script #rail{flex:1}.script #rail button{flex:1;width:auto}
+ .script .shead{display:block;font-size:22px;line-height:1.15;font-weight:bold;letter-spacing:-.02em;margin:6px 0 8px;color:var(--ink)}
+ .script .sauth{display:block;margin:0 0 10px;font-size:14px}.sauth i{display:none}.sauth b{display:block}
+}
+@media(orientation:landscape){.cover main{width:min(56vw,940px)}.cover h1{font-size:min(3.45vw,6.6vh,62px)}.cover #intro{max-width:34em}.cover #chain{max-width:none}.script.cover h1{font-size:min(3vw,5.6vh,56px)}}
+@media(orientation:landscape) and (max-height:820px){.cover h1{margin:.35em 0 .3em}.cover #chain{margin-top:1.6vh}.cover #actions{margin-top:2vh}}
+@media(max-height:600px) and (orientation:landscape){#authors{font-size:12px;margin:.6vh 0 1vh}.cover #intro{display:none}}
+@media(max-width:1024px) and (orientation:portrait){.cover #maptools{display:none}}
+@media(max-width:440px) and (orientation:portrait){#mode{font-size:0;gap:0}}
