@@ -179,7 +179,7 @@ const extra={
   "notes": "Beleške govornika",
   "table": "12 uzoraka · leto 2024–2026 · temperatura površine i NDVI",
   "reviews": "aktivnih javnih uvida u ovom preseku",
-  "check": ["Senzori građana / SEPA", "0,62 i 1,02"],
+  "check": ["Senzori građana prema SEPA", "−38 % i +2 %"],
   "dnPin": ["Razlika dan / noć", "9,14 / 1,01 °C"],
   "airPin": ["Vazduh · opština", "25 dana · EU: 18"],
   "dn": {"cap": "Leto 2024–2026 · isti uzorci · razlika temperature površine", "day": "Dan · Landsat", "night": "Noć · MODIS", "thr": "Isprekidana linija: prag nalaza od 2 °C. Ispod njega razlika nije nalaz. Noćni piksel ima oko 1 km, uzorak 400 m.", "pairs": [["Belvil − Blok 33", "43 preleta", "33 noći"], ["Belvil − Košutnjak", "41 prelet", "31 noć"]]},

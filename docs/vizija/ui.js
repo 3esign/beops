@@ -139,7 +139,7 @@ function paint(){
  }
  el('intro').textContent=cover?cv[2]:p;el('authors').hidden=!cover;
  el('facts').innerHTML=cover||free?'':cur.facts.map(([a,b])=>'<li><b>'+a+'</b><span>'+b+'</span></li>').join('');
- const kind=cover?0:!free&&cur.chain!=null?cur.chain:-1,C=el('chain');C.hidden=kind<0;
+ const kind=cover?0:!free&&cur.chain!=null?cur.chain:-1,C=el('chain');C.hidden=kind<0;C.className=kind===0?'row':'';
  if(kind>=0)C.innerHTML=chain[lang][kind].map((t,i)=>'<b class="'+(kind===0||i<2?'on':'')+'">'+t+'</b>').join('<i>→</i>')+(kind?'<small>'+extra[lang].legend+'</small>':'');
  el('go').innerHTML=(cover?cv[3]:w[slide===N-1?2:1])+icon('right');
  el('detail').innerHTML=icon('info')+w[cover?3:4];el('num').textContent=cover?'00':pad(slide+1);el('total').textContent=pad(N);
