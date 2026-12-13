@@ -1,4 +1,4 @@
-// NACRT v4 (13.12.2026): priča u 16 prikaza + naslov, sa tekstom izlaganja ispod svakog prikaza.
+// v4 (13.12.2026), izdanje za izlaganje 14.12.: priča u 16 prikaza + naslov. Tekst izlaganja ispod prikaza otvara se sa ?tekst ili tasterom N; govornički prozor je ?govornik.
 // Samo srpski. Brojevi su iz zamrznutog preseka 12.12.2026. 12.36 UTC (izdanje 97e8c88e7) i iz proverenih nalaza sesije.
 // scene = koja postojeća 3D scena se koristi (kamera, sloj, oznake); id = posebne oznake za taj prikaz.
 // D = Dara, S = Semir. min = planirano trajanje. dorada = Darina tačka iz dogovora.
