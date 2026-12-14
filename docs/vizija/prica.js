@@ -11,7 +11,7 @@ const prica={
     ],
     "see": "Naslov, autori i fakultet. U pozadini je stilizovan Beograd.",
     "guard": "BEOPS je istraživački prototip, star sto dana. Brojevi su sa preseka 13. decembra 2026. u 19.37 UTC. Položaji stanica na 3D karti su sa preseka od 12. decembra.",
-    "hand": "Darinka · 01 / Grad kao podatak"
+    "hand": "01 / Grad kao podatak"
   },
   "slides": [
     {
@@ -32,7 +32,7 @@ const prica={
         ],
         "see": "34 izvora, istraživačko pitanje i pet koraka od postojećih podataka do nove vrednosti.",
         "guard": "Od 34 izvora aktivno se čitaju 33; jedan je pauziran. Lukovi na karti su ilustracija veza.",
-        "hand": "Semir · 02 / Mozak grada"
+        "hand": "02 / Mozak grada"
       }
     },
     {
@@ -47,13 +47,13 @@ const prica={
         "sec": 71,
         "say": [
           [
-            "S",
+            "D",
             "Kao što čovek svojim čulima prima informacije iz okruženja, tako i grad preko različitih sistema i senzora neprekidno prikuplja podatke o sebi. Međutim, sama čula nisu dovoljna. Potreban je sistem koji te informacije povezuje, tumači i kritički preispituje.<br>Upravo na toj analogiji zasniva se ideja mozga grada.<br>U ovom radu to je radna analogija za program koji javne podatke čita zajedno i neprekidno. BEOPS je njen prvi prototip za Beograd, u radu od 5. septembra 2026. godine.<br>BEOPS ne upravlja gradom i ne donosi odluke. Njegov izlaz su uočene pojave i pretpostavke, koje stručnjak dalje proverava.<br>Na ekranu je devet stepenica te zamisli, od čula do učenja. Uz svaku je navedeno dokle je prototip stigao. Tim redom ide i izlaganje."
           ]
         ],
         "see": "Radna analogija i devet stepenica mozga grada sa stanjem svake od njih.",
         "guard": "„Mozak grada“ je radna analogija. Stepenice su okvir izlaganja, a stanje uz njih opisna ocena autora, ne nalaz. Prvi zapis u programu je od 5. septembra 2026.",
-        "hand": "Semir · 03 / Pametni gradovi: iskustva"
+        "hand": "03 / Pametni gradovi: iskustva"
       }
     },
     {
@@ -68,13 +68,13 @@ const prica={
         "sec": 63,
         "say": [
           [
-            "S",
+            "D",
             "Ovo nije prva ideja te vrste. Hangdžou je 2016. godine sa kompanijom Alibaba pokrenuo City Brain, sistem za upravljanje saobraćajem.<br>U Torontu je projekat kompanije Sidewalk Labs otkazan 2020. godine, posle dugog javnog spora o privatnosti i o tome ko upravlja podacima.<br>Šenon Matern je 2017. godine u eseju „Grad nije računar“ upozorila da se grad ne može svesti na obradu podataka.<br>Zato pitanje nije samo šta tehnologija omogućava, već ko čita grad, na osnovu kojih podataka i po kojim pravilima.<br>Mi istražujemo drugačiji pristup: kako postojeće javne podatke koristiti za bolje razumevanje grada i kvalitetnije urbanističko odlučivanje. BEOPS je opservatorijum, a ne kontrolna soba."
           ]
         ],
         "see": "Tri prethodna iskustva i pitanje koje iz njih sledi.",
         "guard": "Zvanično obrazloženje otkazivanja u Torontu bila je ekonomska neizvesnost. Brojeve o uspehu City Brain-a objavio je sam operater, pa ih ne navodimo.",
-        "hand": "Semir · 04 / Senzori kao živa čula"
+        "hand": "04 / Senzori kao živa čula"
       }
     },
     {
@@ -89,13 +89,13 @@ const prica={
         "sec": 61,
         "say": [
           [
-            "S",
+            "D",
             "Čula ovog mozga su javno dostupni izvori koje su drugi već objavili. Na preseku od 13. decembra BEOPS obuhvata 34 izvora u osam oblasti.<br>Ali čula se mogu varati. Jedan građanski senzor od 1. decembra prijavljuje temperaturu od minus 143 stepena. Drugi je u magli, po svemu sudeći, brojao kapljice kao čestice.<br>Zato ih proveravamo: sedam dana, sat po sat, poredimo građanske senzore sa najbližom državnom referentnom stanicom, na udaljenosti do jednog kilometra.<br>Senzori jednog tipa pokazuju oko 59 odsto, a drugog oko 102 odsto referentne vrednosti. Poređenje je preliminarno, na sedam parova.<br>Pre nego što poverujemo svojim čulima, proveravamo njihovu pouzdanost."
           ]
         ],
         "see": "Referentne stanice na karti. 34 izvora, kvar od −143,51 °C i poređenje dva tipa senzora sa referencom.",
         "guard": "Poređenje je preliminarno: sedam parova na najviše 1 km, sedam dana. Uzrok odstupanja nije utvrđen. Za kalibraciju su potrebna dodatna merenja.",
-        "hand": "Semir · 05 / Slika grada"
+        "hand": "05 / Slika grada"
       }
     },
     {
@@ -111,13 +111,13 @@ const prica={
         "sec": 83,
         "say": [
           [
-            "S",
+            "D",
             "Svakog sata u BEOPS stigne oko hiljadu i osamsto novih zapisa. Zato sistem na svakih 30 minuta izdvaja ono što je u tom trenutku najvažnije. U urbanističkom planiranju to zovemo sintezom stanja, a u BEOPS-u slikom grada.<br>Šta ulazi u sliku, odlučuje pet pitanja. Koliko je podatak pouzdan? Koliko je svež? Koliko odstupa od uobičajenog za to doba dana? Koliko je važan za odluku? Na koliko ljudi se odnosi?<br>Primer od 13. decembra uveče. Na Vračaru je PM2,5 bio 16 mikrograma po kubnom metru, ispod proseka za taj sat, pa je na trećem pitanju dobio nisku ocenu. Jedan građanski senzor pokazao je PM10 od 181, više od svega zabeleženog u tom satu prethodnih sedam dana, i došao je na vrh.<br>Tu sliku zatim čitaju jezički modeli, koje u BEOPS-u nazivamo umovima.<br>Da li sistem bira dobro, još nije nezavisno ocenjeno."
           ]
         ],
         "see": "Pet pitanja po kojima se bira šta je istaknuto i primer sa preseka.",
         "guard": "Primer je sa preseka 13. decembra 2026. Stavka na vrhu je sa građanskog senzora koji nije validiran. Težine pet pitanja su fiksne. Kvalitet izbora nije ocenjen. „Oko hiljadu i osamsto“ je prosek: 4,2 miliona zapisa za sto dana.",
-        "hand": "Semir · 06 / Čitanje celog grada"
+        "hand": "06 / Čitanje celog grada"
       }
     },
     {
@@ -132,13 +132,13 @@ const prica={
         "sec": 68,
         "say": [
           [
-            "S",
+            "D",
             "BEOPS ne obuhvata ceo grad, i to je prvi nalaz o samim podacima.<br>Četiri od sedamnaest beogradskih opština nemaju nijednu državnu referentnu stanicu za vazduh: Barajevo, Lazarevac, Mladenovac i Sopot.<br>Izvore koje čitamo uporedili smo i sa devetnaest tema kojima standard ISO 37120 opisuje kvalitet života u gradu. Prema dosadašnjoj analizi izvora dostupnih u okviru BEOPS-a, samo jedna od tih tema, životna sredina, može se pratiti iz javnih izvora u realnom vremenu. To je nalaz o izvorima koje smo mi obradili, a ne opšti zaključak o dostupnosti podataka.<br>Prazno mesto na karti ne znači čist vazduh. Odsustvo podataka ukazuje na praznine u našem poznavanju grada, a identifikovanje tih praznina predstavlja važnu informaciju za urbanističko planiranje."
           ]
         ],
         "see": "Referentne stanice na široj karti. Četiri opštine bez stanice i jedna od 19 tema.",
         "guard": "Pripadnost opštini je procenjena. Teme su po javnom spisku standarda ISO 37120, mapirane 9. septembra 2026; to je nalaz o izvorima obrađenim u BEOPS-u, a ne tvrdnja o usklađenosti.",
-        "hand": "Semir · 07 / Uočavanje i pretpostavka"
+        "hand": "07 / Uočavanje i pretpostavka"
       }
     },
     {
@@ -152,13 +152,13 @@ const prica={
         "sec": 82,
         "say": [
           [
-            "S",
+            "D",
             "Jezički model ume da napiše ubedljivu rečenicu i kada za nju nema pokrića u podacima. Zato u BEOPS-u nijedna rečenica ne izlazi bez provere.<br>Posao smo podelili na tri uloge. Posmatrač kaže šta vidi u podacima. Povezivač predlaže šta bi moglo biti povezano. Sumnjalo traži drugo objašnjenje za isto.<br>Svaku rečenicu zatim proverava program sa unapred napisanim pravilima. Na primer: da li se svaki broj zaista nalazi u podacima, i da li rečenica tvrdi uzrok koji podaci ne pokazuju. To je običan program, a ne još jedan model.<br>Od 6. do 13. decembra pravila su propustila 198 rečenica, a odbila 165. Najviše odbijenih, 67, napisalo je Sumnjalo.<br>Prolazak kroz pravila ne znači da je rečenica tačna, nego da je zadovoljila ta pravila. Odbijene rečenice ne brišemo; ostaju zapisane, sa razlogom. Koliko su sama pravila dobra, pokazujemo pred kraj."
           ]
         ],
         "see": "Tri uloge i provera po pravilima. 198 propuštenih i 165 odbijenih rečenica.",
         "guard": "Brojevi važe za prozor 6–13. decembra 2026. Pravila izvršava program, a ne model. Odbijeno ne znači netačno, propušteno ne znači tačno. Test samih pravila je na prikazu 15; nezavisno još nije ocenjen.",
-        "hand": "Darinka · 08 / Od snimka do obrasca"
+        "hand": "08 / Od snimka do obrasca"
       }
     },
     {
@@ -171,20 +171,16 @@ const prica={
       "more": "Novi Beograd, dva od dvanaest uzoraka od 400 × 400 m. Landsat 8 u istom prepodnevnom preletu 20. juna 2024. beleži 43,71 °C za uzorak Belvila i 37,74 °C za Blok 33; razlika od 5,97 °C najveća je u nizu. Letnjih preleta (jun–avgust 2024–2026, Landsat 8 i 9) ima 52; u 43 je najmanje 95 % oba uzorka bilo vedro, i samo oni ulaze u niz. Ni u jednom od 43 površina Bloka 33 nije bila toplija. Godišnji proseci razlike su 3,96, 3,63 i 3,60 °C, a prosek svih preleta 3,72 °C; najmanja razlika je 2,06 °C. Belvil ima najviši letnji prosek od svih dvanaest uzoraka, a Blok 33 najniži među izgrađenim, pa je ovaj par krajnost, a ne tipičan slučaj. Satelit vidi površine, a ne vazduh na visini pešaka.",
       "talk": {
         "t": "Od snimka do obrasca",
-        "sec": 94,
+        "sec": 95,
         "say": [
           [
             "D",
-            "Pogledajmo sada konkretan primer dve urbane celine Novog Beograda – Belvil i Blok 33.<br>Isti satelit, Landsat 8, isti prelet, isti dan – 20. jun 2024. godine.<br>Procenjena temperatura površine analiziranog područja Belvila iznosila je 43,71 stepen Celzijusa, dok je u Bloku 33 iznosila 37,74 stepena.<br>Razlika je gotovo šest stepeni.<br>Važno je naglasiti da govorimo o temperaturi površine, a ne o temperaturi vazduha.<br>Međutim, jedan satelitski snimak nije dovoljan za donošenje pouzdanih zaključaka."
-          ],
-          [
-            "S",
-            "Zato posmatramo sve letnje prelete od 2024. do 2026. godine u kojima je nebo nad obe lokacije bilo vedro. Takvih je 43 od 52.<br>Svaki stub predstavlja jedan prelet, a narandžasti upravo taj junski dan, koji je ujedno najveća razlika u nizu.<br>Ni u jednom od 43 preleta površina analiziranog područja Bloka 33 nije bila toplija. Razlika se kretala od 2,06 do 5,97 stepeni, a u proseku je iznosila 3,72 stepena.<br>Uočavanje je postalo obrazac. Moguća objašnjenja tog obrasca su urbanistička, i o njima govori Darinka."
+            "Pogledajmo sada konkretan primer dve urbane celine Novog Beograda – Belvil i Blok 33.<br>Isti satelit, Landsat 8, isti prelet, isti dan – 20. jun 2024. godine.<br>Procenjena temperatura površine analiziranog područja Belvila iznosila je 43,71 stepen Celzijusa, dok je u Bloku 33 iznosila 37,74 stepena.<br>Razlika je gotovo šest stepeni.<br>Važno je naglasiti da govorimo o temperaturi površine, a ne o temperaturi vazduha.<br>Međutim, jedan satelitski snimak nije dovoljan za donošenje pouzdanih zaključaka.<br>Zato posmatramo sve letnje prelete od 2024. do 2026. godine u kojima je nebo nad obe lokacije bilo vedro. Takvih je 43 od 52.<br>Svaki stub predstavlja jedan prelet, a narandžasti upravo taj junski dan, koji je ujedno najveća razlika u nizu.<br>Ni u jednom od 43 preleta površina analiziranog područja Bloka 33 nije bila toplija. Razlika se kretala od 2,06 do 5,97 stepeni, a u proseku je iznosila 3,72 stepena.<br>Uočavanje je postalo obrazac. Moguća objašnjenja tog obrasca su urbanistička, i o njima govorimo u nastavku."
           ]
         ],
         "see": "Narandžasti stub je 20. jun 2024. Isprekidana linija je prosek.",
         "guard": "Rezultat važi za ova dva uzorka od 400 × 400 m i za 43 vedra preleta od 52. Par je krajnost među dvanaest uzoraka. 20. jun 2024. je najveća razlika u nizu, ne tipičan dan.",
-        "hand": "Darinka · 09 / Šta pravi razliku?",
+        "hand": "09 / Šta pravi razliku?",
         "click": "Dodirni stub ili prevuci preko niza za datum i obe temperature."
       }
     },
@@ -206,7 +202,7 @@ const prica={
         ],
         "see": "Vegetacijski indeks za iste uzorke u Belvilu i Bloku 33 i poređenje sa Košutnjakom.",
         "guard": "NDVI utiče i na procenu emisivnosti. Uticaj samih krošnji tek treba izmeriti.",
-        "hand": "Darinka · 10 / Šta možemo da zaključimo?"
+        "hand": "10 / Šta možemo da zaključimo?"
       }
     },
     {
@@ -228,7 +224,7 @@ const prica={
         ],
         "see": "Isti parovi lokacija danju i noću.",
         "guard": "Dnevni i noćni snimci razlikuju se po rezoluciji i datumima. Uzročnost se ne tvrdi.",
-        "hand": "Semir · 11 / Praćenje i povezanosti"
+        "hand": "11 / Praćenje i povezanosti"
       }
     },
     {
@@ -244,13 +240,13 @@ const prica={
         "sec": 69,
         "say": [
           [
-            "S",
+            "D",
             "Od pojedinačnog bloka prelazimo na nivo celog grada.<br>BEOPS prati broj dana u kojima srednja dnevna koncentracija PM2,5 prelazi graničnu vrednost koju Evropska unija uvodi od 2030. godine. Predviđeno je najviše 18 prekoračenja godišnje.<br>Od 9. septembra do 13. decembra, u devet od trinaest opština koje imaju referentne stanice taj broj je već premašen na najmanje jednoj stanici. Najviše prekoračenja zabeleženo je u Leštanima – 32 dana.<br>Istovremeno, umovi veštačke inteligencije beleže pravilnosti. Od 60 zabeleženih pravilnosti, tri se ponavljaju, a jedna od njih izdvaja upravo Leštane.<br>Dva različita analitička postupka ukazuju na istu lokaciju. Međutim, oba koriste iste podatke, pa njihovo slaganje ne predstavlja nezavisnu potvrdu.<br>To su za sada potencijalne povezanosti koje zahtevaju dalje istraživanje."
           ]
         ],
         "see": "Brojač prema graničnoj vrednosti za 2030. i pravilnosti koje umovi beleže.",
         "guard": "Granična vrednost važi od 2030. i nije ocena današnje usklađenosti. Brojke su donja granica: 75 dana sa podacima od 96. Slaganje dva postupka nije nezavisna potvrda.",
-        "hand": "Semir · 12 / Predviđanje"
+        "hand": "12 / Predviđanje"
       }
     },
     {
@@ -265,13 +261,13 @@ const prica={
         "sec": 62,
         "say": [
           [
-            "S",
+            "D",
             "Može li ovaj mozak da predvidi?<br>Od novembra umovi veštačke inteligencije daju prognoze sa procenjenom verovatnoćom, a sistem naknadno proverava njihove ishode.<br>Od 800 ocenjenih prognoza, 601 je označena kao tačna. To je približno 75 odsto.<br>Međutim, kada rezultate uporedimo sa jednostavnim referentnim modelom koji koristi konstantnu verovatnoću, prednost izostaje.<br>Pokazatelj prognostičke uspešnosti je negativan.<br>Slično je i sa prognozom koncentracije čestica u vazduhu za naredni dan. U dosadašnjem testiranju ona je manje uspešna od jednostavne pretpostavke „sutra kao danas“, zbog čega je ne objavljujemo.<br>Pouzdano predviđanje je stepenica do koje još nismo stigli. Važno je da to možemo da izmerimo i otvoreno kažemo."
           ]
         ],
         "see": "Udeo tačnih prognoza pored pokazatelja uspešnosti. Prognoza čestica se ne objavljuje.",
         "guard": "Poređenje je retrospektivno. Od 800 prognoza 763 je napisao jedan model. Prognoza vazduha je ocenjena na 16 zimskih dana.",
-        "hand": "Semir · 13 / Izazov količine"
+        "hand": "13 / Izazov količine"
       }
     },
     {
@@ -286,13 +282,13 @@ const prica={
         "sec": 73,
         "say": [
           [
-            "S",
+            "D",
             "Prvi izazov je količina podataka. Za sto dana BEOPS je prikupio 4,2 miliona zapisa. Sve to funkcioniše na jednom stonom računaru.<br>Međutim, velika količina podataka ne znači i dobru prostornu i tematsku pokrivenost grada.<br>Čak 91 odsto zapisa dolazi iz samo dve merne mreže: građanskih senzora i državnih stanica za praćenje kvaliteta vazduha. One javljaju svakih nekoliko minuta ili svakog sata, pa broj zapisa govori koliko često izvor javlja, a ne koliki deo grada pokriva.<br>Količina podataka zahteva i definisanje pravila njihovog čuvanja. Merenja čuvamo trajno, sirove zapise vesti brišemo nakon 90 dana, a tekstove članaka ne prikupljamo.<br>Sa aspekta urbanističkog planiranja, ovo je pitanje institucionalne memorije grada: šta grad pamti o sebi, koliko dugo i ko je odgovoran za održavanje te memorije?"
           ]
         ],
         "see": "4,2 miliona zapisa i udeo dve najveće merne mreže.",
         "guard": "Broj zapisa je brojan 13. decembra 2026. Dve merne mreže su građanski senzori (68 %) i državne stanice za vazduh (23 %); to su mreže, a ne dva merna mesta. Ne reći da je 91 % zapisa o vazduhu: kvalitet vazduha je oko 55 % zapisa.",
-        "hand": "Darinka · 14 / Izazov poverenja"
+        "hand": "14 / Izazov poverenja"
       }
     },
     {
@@ -313,7 +309,7 @@ const prica={
         ],
         "see": "Četiri oslonca poverenja i naredni korak.",
         "guard": "Na pitanje da li je pravnik pregledao okvir, tačan odgovor je: još nije, to je naredni korak. Javni su rezultati, registar izvora, knjiga dozvola, pravni okvir i kod objave; sakupljači, umovi i pravila provere još nisu. Otvorena licenca važi za naš kod i naše dokumente, a ne za preuzete podatke.",
-        "hand": "Semir · 15 / Makete uma"
+        "hand": "15 / Makete uma"
       }
     },
     {
@@ -328,13 +324,13 @@ const prica={
         "sec": 95,
         "say": [
           [
-            "S",
+            "D",
             "Kako znamo da li ovaj sistem napreduje? Ispitujemo ga, kao što se materijal ispituje pre ugradnje. U veštačkoj inteligenciji to se zove benčmark: isti zadaci, unapred poznati tačni odgovori i prebrojan rezultat.<br>Za sto dana napravili smo sedam radnih maketa uma. Dva testa govore najviše.<br>Prvi proverava pravila. Napisali smo 36 rečenica sa namerno ugrađenom greškom: izmišljen broj, izmišljen uzrok, izvor koji ćuti pročitan kao nula. Ranija verzija pravila propustila je 17 takvih rečenica. Sadašnja propušta dve.<br>Drugi proverava predviđanje. Više jezičkih modela dobilo je iste podatke i iste događaje da proceni. Najbolji je dobio ocenu greške 0,202, a prosto brojanje koliko se često nešto ranije dešavalo 0,207. Manji broj je bolji, ali ova razlika je premala da bi bila dokaz.<br>Proveru smo, dakle, popravili, i to pokazujemo brojem. Predviđanje nismo. Oba testa sastavili smo sami, pa treba da ih ponovi neko drugi.<br>Uči li ovaj mozak? Za sada pouzdano znamo samo da učimo mi, kako se on gradi."
           ]
         ],
         "see": "Šta je benčmark, sedam maketa na vremenskoj liniji i dva testa.",
         "guard": "Oba testa sastavili su autori; skup za proveru pravila i sama pravila pisao je isti autor. Među 36 rečenica ima i formalnih grešaka, ne samo činjeničnih. Razlika 0,202 prema 0,207 nije dokazana prednost (Brierova ocena, 69 događaja). Brojevi za arenu preuzeti su iz ranijih zapisa. Da sistem uči, nije pokazano.",
-        "hand": "Semir · 16 / Mozak grada koji raste i uči"
+        "hand": "16 / Mozak grada koji raste i uči"
       }
     },
     {
@@ -348,17 +344,13 @@ const prica={
         "sec": 96,
         "say": [
           [
-            "S",
-            "Devet stepenica sa početka nismo prešli do kraja. Čula rade, slika grada se sastavlja, a uočavanja prolaze proveru po pravilima. Povezanosti i predviđanje su u ranoj fazi.<br>Lakši život ima tek prvi korak: BEOPS svakog dana, na osnovu dostupnih merenja, daje pet saveta za svakodnevni život. Da li to nekome zaista pomaže, još nismo merili.<br>Zato su naredni koraci provere, a ne nove funkcije: nezavisna ocena pravila, duže poređenje senzora sa referentnim stanicama, puna godina zapisa i merenje koristi za građane."
-          ],
-          [
             "D",
-            "Krajnji cilj nije digitalni model grada. Krajnji cilj je unapređenje kvaliteta života njegovih stanovnika.<br>Na početku smo pitali da li grad koji meri sebe istovremeno i razume sebe. Posle sto dana odgovor je: još ne. Ali već možemo da pokažemo šta grad o sebi zna, koliko su ti podaci pouzdani i gde su praznine.<br>Grad koji misli nije grad koji samo prikuplja podatke, već grad koji ih povezuje, tumači i kritički preispituje. BEOPS je prvi korak ka tome.<br>Hvala na pažnji."
+            "Devet stepenica sa početka nismo prešli do kraja. Čula rade, slika grada se sastavlja, a uočavanja prolaze proveru po pravilima. Povezanosti i predviđanje su u ranoj fazi.<br>Lakši život ima tek prvi korak: BEOPS svakog dana, na osnovu dostupnih merenja, daje pet saveta za svakodnevni život. Da li to nekome zaista pomaže, još nismo merili.<br>Zato su naredni koraci provere, a ne nove funkcije: nezavisna ocena pravila, duže poređenje senzora sa referentnim stanicama, puna godina zapisa i merenje koristi za građane.<br>Krajnji cilj nije digitalni model grada. Krajnji cilj je unapređenje kvaliteta života njegovih stanovnika.<br>Na početku smo pitali da li grad koji meri sebe istovremeno i razume sebe. Posle sto dana odgovor je: još ne. Ali već možemo da pokažemo šta grad o sebi zna, koliko su ti podaci pouzdani i gde su praznine.<br>Grad koji misli nije grad koji samo prikuplja podatke, već grad koji ih povezuje, tumači i kritički preispituje. BEOPS je prvi korak ka tome.<br>Hvala na pažnji."
           ]
         ],
         "see": "Četiri naredna koraka i istraživačko pitanje sa početka.",
         "guard": "Naredni koraci su predlog autora, izveden iz ograda u izlaganju. Korist saveta nije merena. Istraživačko pitanje ostaje na platnu i tokom pitanja publike.",
-        "hand": "Semir → Darinka · Pitanja publike"
+        "hand": "Pitanja publike"
       }
     }
   ]

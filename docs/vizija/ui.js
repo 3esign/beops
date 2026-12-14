@@ -136,13 +136,12 @@ function paint(){
 const starts=talkAll.reduce((a,n)=>[...a,a.at(-1)+n.sec],[0]);
 const mmss=s=>pad(Math.floor(s/60))+':'+pad(Math.floor(s%60));
 const elapsed=()=>(clock.acc+(clock.run?Date.now()-clock.t0:0))/1000;
-const who=k=>'<i class="who '+k+'">'+(k==='D'?'DARINKA':'SEMIR')+'</i>';
 const words_=t=>t.say.reduce((a,x)=>a+x[1].split(/<br>|\s+/).filter(s=>/[\p{L}\p{N}]/u.test(s)).length,0);
 function speech(n){
- return n.say.map(([k,t])=>t.split('<br>').map((p,j)=>'<p class="say">'+(!j?who(k):'')+'<span>'+p+'</span></p>').join('')).join('')+'<h3>'+(n===talkAll.at(-1)?'Završnica':'Sledi')+'</h3><p class="hand">'+n.hand+'</p>'
+ return n.say.map(([k,t])=>t.split('<br>').map((p,j)=>'<p class="say"><span>'+p+'</span></p>').join('')).join('')+'<h3>'+(n===talkAll.at(-1)?'Završnica':'Sledi')+'</h3><p class="hand">'+n.hand+'</p>'
 }
 function guide(n){
- return '<h3>Na ekranu</h3><p>'+n.see+'</p><h3>Za govornike</h3><p class="guard">'+n.guard+'</p>'+(n.click?'<p>'+n.click+'</p>':'')
+ return '<h3>Na ekranu</h3><p>'+n.see+'</p><h3>Napomene za izlaganje</h3><p class="guard">'+n.guard+'</p>'+(n.click?'<p>'+n.click+'</p>':'')
 }
 function paintNotes(){
  const N=el('notes');N.hidden=!notesOpen;if(!notesOpen)return;
