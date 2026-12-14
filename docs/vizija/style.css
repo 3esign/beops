@@ -383,3 +383,13 @@ main ol{list-style:none;padding:0}
  .script .bench{font-size:.68em;gap:3%}
  .inline>div br{display:none}
 }
+/* GUL26 · v8.1: završni prikaz, četiri numerisane provere, svaka sa jednim kratkim redom */
+[data-scene=learn] .quad{font-size:.8em;gap:0 5%;counter-reset:korak}
+[data-scene=learn] .quad>div{counter-increment:korak;position:relative;padding:.6em 0 .7em 2.2em;line-height:1.24}
+[data-scene=learn] .quad>div:before{content:counter(korak);position:absolute;left:0;top:.34em;font-size:2em;font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--mint)}
+[data-scene=learn] .quad b{font-size:1.3em;margin-bottom:.16em}
+@media(max-width:1024px) and (orientation:portrait){
+ [data-scene=learn] .quad{font-size:.78em}
+ [data-scene=learn] .quad>div{padding:.46em 0 .52em 2.1em}
+ .script[data-scene=learn] .quad{font-size:.68em}
+}

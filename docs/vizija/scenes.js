@@ -61,8 +61,8 @@ const frames=[
 <ol class="makete"><li><b>9. 9.</b>Tri uma <br>u razgovoru</li><li><b>9. 9.</b>Beležnica <br>grešaka</li><li><b>sept.–dec.</b>Pravila koja <br>se mere</li><li><b>27. 10.</b>Čitači <br>i urednik</li><li><b>11. 11.</b>Prognoze sa <br>verovatnoćom</li><li><b>1. 12.</b>Um vidi <br>svoj rezultat</li><li><b>1. 12.</b>Arena <br>umova</li></ol>
 <div class="duo bench"><div><label>Test 1 · provera rečenica</label><strong class="mid">17 → 2</strong>od 36 rečenica sa namerno ugrađenom <br>greškom prolazi proveru.</div><div><label>Test 2 · predviđanje</label><strong class="mid hot">0,202 : 0,207</strong>greška najboljeg modela prema prostom brojanju. <br>Manje je bolje; prednost nije dokazana.</div></div>`],
 ['V   /   Šta sledi','Darinka Golubović Matić   /   Semir Poturak     •     BEOPS    /    3esign.github.io/beops/vizija/',
-`<div class="muted">Naredni koraci su provere onoga što još nije izmereno.</div>
-<div class="quad"><div><b>Nezavisna ocena pravila</b>Proveru rečenica treba da oceni drugi ocenjivač.</div><div><b>Pouzdanost čula</b>Duže poređenje građanskih senzora sa referentnim stanicama.</div><div><b>Puna godina zapisa</b>Godišnji pokazatelji traže dvanaest meseci podataka.</div><div><b>Korist za građane</b>Pet dnevnih saveta postoji. Da li pomažu, još nije mereno.</div></div>
+`<div class="muted">Šta sledi: četiri provere.</div>
+<div class="quad"><div><b>Nezavisna ocena pravila</b>Da ih proveri neko ko ih nije pisao.</div><div><b>Pouzdanost senzora</b>Duže poređenje sa državnim stanicama.</div><div><b>Puna godina podataka</b>Danas imamo sto dana.</div><div><b>Korist za građane</b>Da li dnevni saveti zaista pomažu?</div></div>
 <div class="final">Da li grad koji meri sebe <br>istovremeno i razume sebe?</div>`]
 ];
 function readPair(i){
