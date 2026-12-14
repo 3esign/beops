@@ -19,19 +19,19 @@ const frames=[
 `<div class="inline"><strong>34</strong>javna izvora podataka su čula. <br>Nijedan novi senzor.</div>
 <div class="inline"><strong class="hot mid">−143,51 °C</strong>prijavljuje jedan građanski senzor <br>od 1. decembra. Čula se mogu varati.</div>
 <div>Građanski senzori prema državnoj referentnoj stanici, PM2,5: <br>jedan tip pokazuje <em>59 %</em> (5 parova), a drugi <em>102 %</em> (2 para).</div>`],
-['II   /   Kako mozak čita grad','BEOPS  /  istaknuto, presek 13. 12. 2026. Težine kriterijuma: 15, 25, 25, 20 i 15 %. Kvalitet izbora nije nezavisno ocenjen.',
-`<div class="muted">Sinteza stanja: izbor onoga što je u datom trenutku relevantno. <br>Dopunjuje se na svakih 30 minuta, prema pet kriterijuma.</div>
-<ol class="five"><li>Pouzdanost <br>podatka</li><li>Aktuelnost</li><li>Odstupanje od <br>uobičajenog za taj sat</li><li>Značaj za <br>odluku</li><li>Broj ljudi na <br>koje se odnosi</li></ol>
-<div>13. 12. uveče: PM10 od <em>181 µg/m³</em> na jednom građanskom senzoru je na vrhu. <br>PM2,5 od 16 µg/m³ na Vračaru je ispod proseka za taj sat: niska ocena odstupanja.</div>`],
+['II   /   Kako mozak čita grad','BEOPS  /  istaknuto, presek 13. 12. 2026. Težine pet pitanja: 15, 25, 25, 20 i 15 %. Kvalitet izbora nije nezavisno ocenjen.',
+`<div class="muted">Šta je u gradu sada najvažnije? Slika grada se dopunjuje <br>na svakih 30 minuta, a o izboru odlučuje pet pitanja.</div>
+<ol class="five"><li>Koliko je <br>pouzdano?</li><li>Koliko je <br>sveže?</li><li>Koliko odstupa od <br>uobičajenog za taj sat?</li><li>Koliko je važno <br>za odluku?</li><li>Na koliko ljudi <br>se odnosi?</li></ol>
+<div>13. 12. uveče: PM10 od <em>181 µg/m³</em> na jednom građanskom senzoru je na vrhu. <br>PM2,5 od 16 µg/m³ na Vračaru je ispod proseka za taj sat: niska ocena na trećem pitanju.</div>`],
 ['II   /   Kako mozak čita grad','BEOPS  /  ne-zna i rizik-opstine. Pripadnost opštini je procenjena. Teme prema javnom spisku ISO 37120, analiza od 9. 9. 2026.',
 `<div class="inline"><strong class="hot mid">4 od 17</strong>beogradskih opština nema nijednu <br>državnu referentnu stanicu za vazduh</div>
 <div class="places">Barajevo &nbsp; / &nbsp; Lazarevac &nbsp; / &nbsp; Mladenovac &nbsp; / &nbsp; Sopot</div>
 <div class="inline"><strong class="mid">1 od 19</strong>tema standarda ISO 37120 može da se prati u realnom <br>vremenu iz izvora obrađenih u BEOPS-u</div>
 <div class="muted">Prazno mesto na karti ne znači čist vazduh.</div>`],
-['II   /   Kako mozak čita grad','BEOPS  /  misli-7d. Od 6. do 13. 12. 2026, 363 iskaza, po 121 na ulogu. Pravila su programska; iskaze ne ocenjuje drugi model.',
-`<div class="voices short"><div><b>Posmatrač</b>uočava pojavu.</div><div><b>Povezivač</b>traži moguće veze.</div><div class="cool"><b>Sumnjalo</b>traži alternativna objašnjenja za iste dokaze.</div></div>
-<div>Pravila su propustila <em>198</em> iskaza, a odbila <em class="hot">165</em>, od toga 67 Sumnjalovih. <br>Prolazak kroz pravila nije potvrda tačnosti.</div>`],
-['III   /   Primer: Belvil i Blok 33','BEOPS  /  Landsat 8 i 9, jun–avgust 2024–2026. Svaki stub je jedan prelet; 43 od 52 imaju vedro nebo nad oba uzorka od 400 × 400 m.',
+['II   /   Kako mozak čita grad','BEOPS  /  misli-7d. Od 6. do 13. 12. 2026, 363 rečenice, po 121 na ulogu; 67 odbijenih napisalo je Sumnjalo. Pravila izvršava program, a ne drugi model.',
+`<div class="voices short"><div><b>Posmatrač</b>kaže šta vidi u podacima.</div><div><b>Povezivač</b>predlaže šta bi moglo biti povezano.</div><div class="cool"><b>Sumnjalo</b>traži drugo objašnjenje za isto.</div></div>
+<div>Svaku rečenicu proverava program sa unapred napisanim pravilima: <br>propušteno <em>198</em>, odbijeno <em class="hot">165</em>. Propušteno ne znači tačno.</div>`],
+['III   /   Primer: Belvil i Blok 33','BEOPS  /  Landsat 8 i 9, jun–avgust 2024–2026. Svaki stub je jedan prelet: prosek temperature površine u kvadratu 400 × 400 m nad Belvilom minus isto nad Blokom 33, iz istog snimka. Vedrih preleta je 43 od 52.',
 `<div class="avg"><strong>+3,72 °C</strong>prosečna razlika</div><div>U sva 43 vedra preleta površina Belvila bila je toplija, za 2,06 do 5,97 °C.</div>
 <div id="plot"></div><div id="readout" role="status"></div>`],
 ['III   /   Primer: Belvil i Blok 33','BEOPS  /  NDVI: normalizovani vegetacijski indeks, spektralni pokazatelj, ne procenat zelenih površina. Košutnjak: 41 prelet, NDVI 0,706.',
@@ -49,19 +49,20 @@ const frames=[
 ['IV   /   Dokle smo stigli','BEOPS  /  ocenjene prognoze do 13. 12. 2026. Brierova ocena 0,190 prema 0,187 za konstantnu verovatnoću. Poređenje je retrospektivno.',
 `<div class="duo"><div><strong class="mid">601 od 800</strong>ocenjenih prognoza označeno je <br>kao tačno. To je približno 75 %.</div><div><strong class="hot mid">−0,017</strong>pokazatelj uspešnosti prema konstantnoj <br>verovatnoći. Ispod nule: bez prednosti.</div></div>
 <div class="ruled">Prognoza čestica u vazduhu za naredni dan se ne objavljuje.<small>Manje je uspešna od pretpostavke „sutra kao danas“: −0,32 u 16 dana.</small></div>`],
-['IV   /   Dokle smo stigli','BEOPS  /  zapis merenja, brojano 13. 12. 2026. Pravilo čuvanja doneto 11. 9. 2026.',
+['IV   /   Dokle smo stigli','BEOPS  /  zapis merenja, brojano 13. 12. 2026: građanski senzori 2.858.410, državne stanice 985.026, ukupno 4.226.702. Pravilo čuvanja doneto 11. 9. 2026.',
 `<div class="inline"><strong>4,2 mil.</strong>zapisa za sto dana, <br>na jednom stonom računaru</div>
-<div class="inline"><strong class="hot mid">91 %</strong>zapisa dolazi iz dva izvora. Količina ne znači <br>prostornu i tematsku pokrivenost.</div>
+<div class="inline"><strong class="hot mid">91 %</strong><div>zapisa dolazi iz dve merne mreže: <br>građanski senzori 68 %, državne stanice 23 %.<small>Broj zapisa govori koliko često izvor javlja, <br>a ne koliki deo grada pokriva.</small></div></div>
 <div class="muted">Merenja se čuvaju trajno. Sirovi zapisi vesti 90 dana. <br>Tekstovi članaka se ne prikupljaju.</div>`],
-['IV   /   Dokle smo stigli','BEOPS  /  registar izvora, ne-zna i licenca. Kod MIT, dokumenti CC BY 4.0.',
-`<div class="quad"><div><b>Pravila pristupa</b>229 izvora u registru. Petnaest ne dozvoljava automatsko čitanje i ne čitaju se na taj način.</div><div><b>Zabeležena odbijanja</b>Svaki odbijen iskaz ostaje zabeležen, sa razlogom odbijanja.</div><div><b>Javno neznanje</b>Ono što sistem ne zna objavljeno je uz podatke. Sadržaj veštačke inteligencije je označen.</div><div><b>Otvorena licenca</b>Deo programskog koda je javan. Celokupan sistem još nije.</div></div>
-<div class="hot">Pravna usklađenost još nije nezavisno ocenjena.</div>`],
-['IV   /   Dokle smo stigli','BEOPS  /  zapisi ogleda od 9. 9. do 13. 12. 2026. Proba pravila ponovljena 13. 12; brojevi za arenu preuzeti su iz ranijih zapisa.',
-`<ol class="makete"><li><b>9. 9.</b>Tri uma <br>u razgovoru</li><li><b>9. 9.</b>Beležnica <br>grešaka</li><li><b>sept.–dec.</b>Pravila koja <br>se mere</li><li><b>27. 10.</b>Čitači <br>i urednik</li><li><b>11. 11.</b>Prognoze sa <br>verovatnoćom</li><li><b>1. 12.</b>Um vidi <br>svoj rezultat</li><li><b>1. 12.</b>Arena <br>umova</li></ol>
-<div class="trio"><div><strong class="mid">17 → 2</strong>od 36 neodrživih iskaza <br>prolazi proveru. Nije <br>nezavisno potvrđeno.</div><div><strong class="mid hot">0,202 : 0,207</strong>najbolji um prema prostom brojanju, <br>69 događaja. Prednost nije dokazana.</div><div><strong class="mid">3 od 60</strong>pravilnosti <br>se ponavlja</div></div>`],
+['IV   /   Dokle smo stigli','BEOPS  /  registar izvora, knjiga dozvola (1.735 zapisa za 202 izvora, brojano 14. 12. 2026) i pravni okvir. Kod MIT, dokumenti i registri CC BY 4.0; preuzeti podaci zadržavaju licencu izvora.',
+`<div class="quad"><div><b>Pravila od prvog dana</b>Pravni okvir je napisan 5. 9. 2026. Knjiga dozvola ima više od 1.700 zapisa.</div><div><b>Poštovanje izvora</b>Od 229 izvora u registru, 15 ne dozvoljava automatsko čitanje. Njih ne čitamo.</div><div><b>Sve ostaje zapisano</b>Odbijene rečenice sa razlogom, spisak onoga što sistem ne zna i oznaka na sadržaju veštačke inteligencije.</div><div><b>Otvoreno i javno</b>Rezultati, registar izvora, pravni okvir i kod objave. Svako može da ih otvori, preuzme i proveri.</div></div>
+<div>Sistem ne prati pojedince. <span class="cool">Naredni korak: nezavisna pravna ocena.</span></div>`],
+['IV   /   Dokle smo stigli','BEOPS  /  zapisi ogleda od 9. 9. do 13. 12. 2026. Oba testa sastavili su autori. Test 1 ponovljen 13. 12; test 2 ima 69 događaja, brojevi su iz ranijih zapisa.',
+`<div class="muted">Benčmark: isti zadaci, unapred poznati tačni odgovori, prebrojan rezultat.</div>
+<ol class="makete"><li><b>9. 9.</b>Tri uma <br>u razgovoru</li><li><b>9. 9.</b>Beležnica <br>grešaka</li><li><b>sept.–dec.</b>Pravila koja <br>se mere</li><li><b>27. 10.</b>Čitači <br>i urednik</li><li><b>11. 11.</b>Prognoze sa <br>verovatnoćom</li><li><b>1. 12.</b>Um vidi <br>svoj rezultat</li><li><b>1. 12.</b>Arena <br>umova</li></ol>
+<div class="duo bench"><div><label>Test 1 · provera rečenica</label><strong class="mid">17 → 2</strong>od 36 rečenica sa namerno ugrađenom <br>greškom prolazi proveru.</div><div><label>Test 2 · predviđanje</label><strong class="mid hot">0,202 : 0,207</strong>greška najboljeg modela prema prostom brojanju. <br>Manje je bolje; prednost nije dokazana.</div></div>`],
 ['V   /   Šta sledi','Darinka Golubović Matić   /   Semir Poturak     •     BEOPS    /    3esign.github.io/beops/vizija/',
 `<div class="muted">Naredni koraci su provere onoga što još nije izmereno.</div>
-<div class="quad"><div><b>Nezavisna ocena pravila</b>Proveru iskaza treba da oceni drugi ocenjivač.</div><div><b>Pouzdanost čula</b>Duže poređenje građanskih senzora sa referentnim stanicama.</div><div><b>Puna godina zapisa</b>Godišnji pokazatelji traže dvanaest meseci podataka.</div><div><b>Korist za građane</b>Pet dnevnih saveta postoji. Da li pomažu, još nije mereno.</div></div>
+<div class="quad"><div><b>Nezavisna ocena pravila</b>Proveru rečenica treba da oceni drugi ocenjivač.</div><div><b>Pouzdanost čula</b>Duže poređenje građanskih senzora sa referentnim stanicama.</div><div><b>Puna godina zapisa</b>Godišnji pokazatelji traže dvanaest meseci podataka.</div><div><b>Korist za građane</b>Pet dnevnih saveta postoji. Da li pomažu, još nije mereno.</div></div>
 <div class="final">Da li grad koji meri sebe <br>istovremeno i razume sebe?</div>`]
 ];
 function readPair(i){

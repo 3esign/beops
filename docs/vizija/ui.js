@@ -14,7 +14,7 @@ const mobile=()=>innerWidth<=1024&&innerHeight>innerWidth;
 let lang='sr',w=words.sr,chapter=0,cover=true,dateIndex=1,free=false,layer=0,light=false,target,view,pins=[],renderScene,frameTime=0,dirty=true;
 let scriptOpen=!speaker&&new URLSearchParams(location.search).has('tekst'),notesOpen=speaker,quiet=false,clock={run:false,t0:0,acc:0},sayStep=0;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const bus=self.BroadcastChannel?new BroadcastChannel('beops-vizija-v7'):null;
+const bus=self.BroadcastChannel?new BroadcastChannel('beops-vizija-v8'):null;
 function tell(){if(bus&&!quiet)bus.postMessage({cover,slide,dateIndex,clock})}
 function number(x,n=2){return x.toFixed(n).replace('.',lang==='sr'||lang==='de'?',':'.')}
 const temp=x=>number(x)+' °C',fmt=s=>new Date(s+'T12:00Z').toLocaleDateString(lang==='sr'?'sr-Latn':lang,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});

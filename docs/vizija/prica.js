@@ -1,4 +1,4 @@
-// GUL26 · BEOPS v7 · presek stanja 13.12.2026. 19.37 UTC
+// GUL26 · BEOPS v8 · presek stanja 13.12.2026. 19.37 UTC
 const prica={
   "cover": {
     "t": "BEOPS",
@@ -108,15 +108,15 @@ const prica={
       "more": "Slika grada je tekstualna sinteza stanja koju umovi čitaju pri svakom koraku; dopunjuje se na 30 minuta. Šta je istaknuto, računa se iz pet kriterijuma: pouzdanost podatka (težina 15 %), aktuelnost (25 %), odstupanje od proseka istog sata u poslednjih sedam dana (25 %), značaj za donošenje odluka (20 %) i broj ljudi na koje se pojava odnosi (15 %). Ocene se sabiraju, pa niska pouzdanost spušta stavku, ali je ne briše. Primer sa preseka 13. decembra 2026. u 19.27 UTC: PM10 od 181 µg/m³ na građanskom senzoru 87688 bio je iznad opsega tog sata u prethodnih sedam dana (3,3–167,5) i dobio je najvišu ukupnu ocenu, 0,87. PM2,5 od 16,05 µg/m³ na Vračaru bio je ispod proseka za taj sat i dobio je ocenu odstupanja 0,06. Stavka na vrhu potiče sa građanskog senzora koji nije validiran. Težine su fiksne i ne uče iz ocena. Kvalitet izbora nije nezavisno ocenjen.",
       "talk": {
         "t": "Slika grada",
-        "sec": 80,
+        "sec": 83,
         "say": [
           [
             "S",
-            "Iz hiljada zapisa koji pristižu svakog sata potrebno je izdvojiti ono što je u datom trenutku relevantno.<br>U urbanističkom planiranju to nazivamo sintezom stanja, a u BEOPS-u slikom grada.<br>BEOPS ovu sliku dopunjuje na svakih 30 minuta, izdvajajući informacije prema pet kriterijuma: pouzdanosti, aktuelnosti, odstupanju od uobičajenih vrednosti, značaju za donošenje odluka i broju ljudi na koje se pojava odnosi.<br>Na primer, 13. decembra uveče koncentracija PM2,5 od 16 mikrograma po kubnom metru na Vračaru bila je ispod proseka za taj sat i dobila je nisku ocenu odstupanja. Vrednost PM10 od 181 na jednom građanskom senzoru bila je iznad svega zabeleženog u tom satu tokom prethodnih sedam dana i našla se na vrhu.<br>Ovako formiranu sliku grada zatim analiziraju jezički modeli, koje u BEOPS-u nazivamo umovima.<br>Kvalitet izbora relevantnih informacija još nije nezavisno ocenjen."
+            "Svakog sata u BEOPS stigne oko hiljadu i osamsto novih zapisa. Zato sistem na svakih 30 minuta izdvaja ono što je u tom trenutku najvažnije. U urbanističkom planiranju to zovemo sintezom stanja, a u BEOPS-u slikom grada.<br>Šta ulazi u sliku, odlučuje pet pitanja. Koliko je podatak pouzdan? Koliko je svež? Koliko odstupa od uobičajenog za to doba dana? Koliko je važan za odluku? Na koliko ljudi se odnosi?<br>Primer od 13. decembra uveče. Na Vračaru je PM2,5 bio 16 mikrograma po kubnom metru, ispod proseka za taj sat, pa je na trećem pitanju dobio nisku ocenu. Jedan građanski senzor pokazao je PM10 od 181, više od svega zabeleženog u tom satu prethodnih sedam dana, i došao je na vrh.<br>Tu sliku zatim čitaju jezički modeli, koje u BEOPS-u nazivamo umovima.<br>Da li sistem bira dobro, još nije nezavisno ocenjeno."
           ]
         ],
-        "see": "Pet kriterijuma po kojima se bira šta je istaknuto i primer sa preseka.",
-        "guard": "Primer je sa preseka 13. decembra 2026. Stavka na vrhu je sa građanskog senzora koji nije validiran. Težine su fiksne. Kvalitet izbora nije ocenjen.",
+        "see": "Pet pitanja po kojima se bira šta je istaknuto i primer sa preseka.",
+        "guard": "Primer je sa preseka 13. decembra 2026. Stavka na vrhu je sa građanskog senzora koji nije validiran. Težine pet pitanja su fiksne. Kvalitet izbora nije ocenjen. „Oko hiljadu i osamsto“ je prosek: 4,2 miliona zapisa za sto dana.",
         "hand": "Semir · 06 / Čitanje celog grada"
       }
     },
@@ -146,18 +146,18 @@ const prica={
       "scene": 4,
       "src": "misli-7d · tok_7d",
       "name": "Uočavanje i pretpostavka",
-      "more": "Posmatrač uočava pojavu. Povezivač traži moguće veze. Sumnjalo traži alternativna objašnjenja za iste dokaze. Pravila zatim proveravaju svaki iskaz; pravila su programska (brojanje i obrasci nad tekstom i navedenim činjenicama), a iskaze ne ocenjuje drugi model. Od 6. do 13. decembra 2026. napisana su 363 iskaza, po 121 na ulogu. Pravila su propustila 198, a odbila 165: Sumnjalo 67, Povezivač 53, Posmatrač 45. Najčešći razlog odbijanja je broj pripisan pogrešnoj veličini (126 od 165 odbijenih); jedan iskaz može imati više razloga. Od septembra je prihvaćeno 3.410, a odbijeno 2.990 iskaza. Odbijeno ne znači netačno: deo pravila odbija i održive rečenice. Na probnom skupu od 44 ručno označena iskaza sadašnja pravila propuštaju 2 od 36 neodrživih i odbijaju 1 od 8 održivih; skup i pravila pisao je isti autor. Pouzdanost postupka tek treba nezavisno oceniti.",
+      "more": "Posmatrač kaže šta vidi u podacima. Povezivač predlaže šta bi moglo biti povezano. Sumnjalo traži drugo objašnjenje za iste podatke. Svaku rečenicu zatim proverava program sa unapred napisanim pravilima (brojanje i obrasci nad tekstom i navedenim činjenicama); rečenice ne ocenjuje drugi model. Dva primera pravila: svaki broj u rečenici mora da postoji u podacima, i rečenica ne sme da tvrdi uzrok koji podaci ne pokazuju. Od 6. do 13. decembra 2026. napisane su 363 rečenice, po 121 na ulogu. Pravila su propustila 198, a odbila 165: Sumnjalo 67, Povezivač 53, Posmatrač 45. Najčešći razlog odbijanja je broj pripisan pogrešnoj veličini (126 od 165 odbijenih); jedna rečenica može imati više razloga. Od septembra je propušteno 3.410, a odbijeno 2.990 rečenica. Odbijeno ne znači netačno: deo pravila odbija i ispravne rečenice. Na probnom skupu od 44 ručno označene rečenice sadašnja pravila propuštaju 2 od 36 neispravnih i odbijaju 1 od 8 ispravnih; skup i pravila pisao je isti autor. U zapisima BEOPS-a ove rečenice se zovu iskazi. Pouzdanost postupka tek treba nezavisno oceniti.",
       "talk": {
         "t": "Uočavanje i pretpostavka",
-        "sec": 71,
+        "sec": 82,
         "say": [
           [
             "S",
-            "Kako um sme da govori o gradu? Podelili smo ga na tri uloge. Posmatrač uočava pojavu, Povezivač traži moguće veze, a Sumnjalo traži alternativna objašnjenja za iste dokaze.<br>Iznad njih su pravila koja proveravaju da li iskazi ostaju u granicama onoga što podaci dopuštaju. Pravila su programska; iskaze ne ocenjuje drugi model.<br>Od 6. do 13. decembra pravila su propustila 198 iskaza, a odbila 165. Najviše odbijenih iskaza, njih 67, napisalo je Sumnjalo. I sama sumnja prolazi proveru.<br>Odbijen iskaz nije nužno netačan, kao što ni prihvaćen iskaz nije nužno tačan. Prolazak kroz pravila znači da iskaz zadovoljava definisane kriterijume provere.<br>Odbijene iskaze ne brišemo. Oni ostaju zapisani zajedno sa razlozima odbijanja. Pouzdanost ovog postupka tek treba nezavisno oceniti."
+            "Jezički model ume da napiše ubedljivu rečenicu i kada za nju nema pokrića u podacima. Zato u BEOPS-u nijedna rečenica ne izlazi bez provere.<br>Posao smo podelili na tri uloge. Posmatrač kaže šta vidi u podacima. Povezivač predlaže šta bi moglo biti povezano. Sumnjalo traži drugo objašnjenje za isto.<br>Svaku rečenicu zatim proverava program sa unapred napisanim pravilima. Na primer: da li se svaki broj zaista nalazi u podacima, i da li rečenica tvrdi uzrok koji podaci ne pokazuju. To je običan program, a ne još jedan model.<br>Od 6. do 13. decembra pravila su propustila 198 rečenica, a odbila 165. Najviše odbijenih, 67, napisalo je Sumnjalo.<br>Prolazak kroz pravila ne znači da je rečenica tačna, nego da je zadovoljila ta pravila. Odbijene rečenice ne brišemo; ostaju zapisane, sa razlogom. Koliko su sama pravila dobra, pokazujemo pred kraj."
           ]
         ],
-        "see": "Tri uloge uma i pravila iznad njih. 198 propuštenih i 165 odbijenih iskaza.",
-        "guard": "Brojevi važe za prozor 6–13. decembra 2026. Pravila su programska. Odbijeno ne znači netačno, prihvaćeno ne znači tačno. Postupak nije nezavisno ocenjen.",
+        "see": "Tri uloge i provera po pravilima. 198 propuštenih i 165 odbijenih rečenica.",
+        "guard": "Brojevi važe za prozor 6–13. decembra 2026. Pravila izvršava program, a ne model. Odbijeno ne znači netačno, propušteno ne znači tačno. Test samih pravila je na prikazu 15; nezavisno još nije ocenjen.",
         "hand": "Darinka · 08 / Od snimka do obrasca"
       }
     },
@@ -280,18 +280,18 @@ const prica={
       "layer": 2,
       "src": "zapis merenja · pravilo čuvanja",
       "name": "Izazov količine",
-      "more": "U zapisu je 4.226.702 reda, ukupno 3,98 GB (brojano 13. decembra 2026). Građanski senzori daju 2.858.410 zapisa, a stanice SEPA 985.026; ta dva izvora nose 91 % svih zapisa. Sistem radi na jednom stonom računaru sa 8 GB radne memorije. Pravilo čuvanja je doneto 11. septembra 2026: merenja se čuvaju trajno, sirovi zapisi tokova vesti brišu se posle 90 dana, a ostaje njihov otisak; naslovi vesti se čuvaju, a tekstovi članaka se ne prikupljaju.",
+      "more": "U zapisu je 4.226.702 reda, ukupno 3,98 GB (brojano 13. decembra 2026). Dve merne mreže nose 91 % svih zapisa: građanski senzori (Sensor.Community, 61 senzor na 36 lokacija) 2.858.410 zapisa ili 67,6 %, a državne stanice za vazduh (SEPA) 985.026 ili 23,3 %. Svi ostali izvori zajedno daju 9,1 %. Razlog je učestalost: građanski senzor se čita na 10 minuta, državna stanica javlja svakog sata, a plan ili vest se objave jednom. Broj zapisa zato govori koliko često izvor javlja, a ne koliki deo grada ili koliko tema pokriva. Nisu svi ti zapisi o vazduhu: oko polovine zapisa građanskih senzora su temperatura, vlažnost i pritisak, pa je kvalitet vazduha oko 55 % svih zapisa. Sistem radi na jednom stonom računaru sa 8 GB radne memorije. Pravilo čuvanja je doneto 11. septembra 2026: merenja se čuvaju trajno, sirovi zapisi tokova vesti brišu se posle 90 dana, a ostaje njihov otisak; naslovi vesti se čuvaju, a tekstovi članaka se ne prikupljaju.",
       "talk": {
         "t": "Izazov količine",
-        "sec": 60,
+        "sec": 73,
         "say": [
           [
             "S",
-            "Prvi izazov je količina podataka. Za sto dana BEOPS je prikupio 4,2 miliona zapisa. Sve to funkcioniše na jednom stonom računaru.<br>Međutim, velika količina podataka ne znači i dobru prostornu i tematsku pokrivenost grada.<br>Čak 91 odsto zapisa dolazi iz samo dva izvora – građanskih senzora i državnih stanica za praćenje kvaliteta vazduha.<br>Količina podataka zahteva i definisanje pravila njihovog čuvanja. Merenja čuvamo trajno, sirove zapise vesti brišemo nakon 90 dana, a tekstove članaka ne prikupljamo.<br>Sa aspekta urbanističkog planiranja, ovo je pitanje institucionalne memorije grada: šta grad pamti o sebi, koliko dugo i ko je odgovoran za održavanje te memorije?"
+            "Prvi izazov je količina podataka. Za sto dana BEOPS je prikupio 4,2 miliona zapisa. Sve to funkcioniše na jednom stonom računaru.<br>Međutim, velika količina podataka ne znači i dobru prostornu i tematsku pokrivenost grada.<br>Čak 91 odsto zapisa dolazi iz samo dve merne mreže: građanskih senzora i državnih stanica za praćenje kvaliteta vazduha. One javljaju svakih nekoliko minuta ili svakog sata, pa broj zapisa govori koliko često izvor javlja, a ne koliki deo grada pokriva.<br>Količina podataka zahteva i definisanje pravila njihovog čuvanja. Merenja čuvamo trajno, sirove zapise vesti brišemo nakon 90 dana, a tekstove članaka ne prikupljamo.<br>Sa aspekta urbanističkog planiranja, ovo je pitanje institucionalne memorije grada: šta grad pamti o sebi, koliko dugo i ko je odgovoran za održavanje te memorije?"
           ]
         ],
-        "see": "4,2 miliona zapisa i udeo dva najveća izvora.",
-        "guard": "Broj zapisa je brojan 13. decembra 2026. Količina ne govori o prostornoj i tematskoj pokrivenosti grada.",
+        "see": "4,2 miliona zapisa i udeo dve najveće merne mreže.",
+        "guard": "Broj zapisa je brojan 13. decembra 2026. Dve merne mreže su građanski senzori (68 %) i državne stanice za vazduh (23 %); to su mreže, a ne dva merna mesta. Ne reći da je 91 % zapisa o vazduhu: kvalitet vazduha je oko 55 % zapisa.",
         "hand": "Darinka · 14 / Izazov poverenja"
       }
     },
@@ -299,20 +299,20 @@ const prica={
       "id": "trust",
       "scene": 6,
       "chart": 1,
-      "src": "registar izvora · ne-zna · licenca",
+      "src": "registar izvora · knjiga dozvola · pravni okvir · licenca",
       "name": "Izazov poverenja",
-      "more": "U registru je 229 izvora. Petnaest ne dozvoljava automatsko čitanje i BEOPS ih ne čita na taj način. Svaki odbijen iskaz uma ostaje zabeležen, sa razlogom. Spisak onoga što sistem ne zna objavljuje se uz ostale podatke. Sadržaj koji je napisala veštačka inteligencija nosi oznaku, u skladu sa članom 50 Uredbe (EU) 2024/1689. Kod je pod licencom MIT, a dokumenti pod CC BY 4.0; u javnom skladištu je deo programa koji gradi objavu, a ne ceo sistem. Modeli koji pišu su imenovani, uključujući to da paketi dokaza idu udaljenim modelima. Pravna usklađenost nije nezavisno ocenjena.",
+      "more": "Pravni okvir sakupljanja napisan je 5. septembra 2026, istog dana kada je nastao prvi zapis u programu; evidencija radnji obrade je od 9. septembra, a pravilo čuvanja od 11. septembra. Pre čitanja izvora beleži se šta izvor dozvoljava: knjiga dozvola ima 1.735 zapisa za 202 izvora (brojano 14. decembra 2026). U registru je 229 izvora; petnaest ne dozvoljava automatsko čitanje i BEOPS ih ne čita. Evidencija obrade isključuje profilisanje, ciljanje i odluke o pojedincima; od vesti se čuvaju naslov, veza i vreme. Svaka odbijena rečenica uma ostaje zabeležena, sa razlogom. Spisak onoga što sistem ne zna objavljuje se uz ostale podatke. Sadržaj koji je napisala veštačka inteligencija nosi oznaku, u skladu sa članom 50 Uredbe (EU) 2024/1689. Modeli koji pišu su imenovani, uključujući to da paketi dokaza idu udaljenim modelima. Javni su: sajt i objavljeni rezultati, registar izvora, knjiga dozvola, pravni okvir i kod koji gradi objavu. Kod je pod licencom MIT, a dokumenti i registri pod CC BY 4.0; vrednosti preuzete iz izvora zadržavaju licencu izvora. Sakupljači, umovi, pravila provere i probni skup još nisu u javnom skladištu. Pravni okvir su napisali autori i nije mišljenje advokata; nezavisna pravna ocena je naredni korak.",
       "talk": {
         "t": "Izazov poverenja",
-        "sec": 65,
+        "sec": 93,
         "say": [
           [
             "D",
-            "Drugi izazov je poverenje. Sistem koji čita grad mora i sam da bude čitljiv i transparentan.<br>Zato poštujemo pravila pristupa izvorima podataka. Od 229 izvora evidentiranih u registru, 15 ne dozvoljava automatsko čitanje i njih ne koristimo na taj način.<br>Svaki odbijen iskaz ostaje zabeležen, zajedno sa razlogom odbijanja. Javno objavljujemo i ono što sistem ne zna, a sadržaj generisan veštačkom inteligencijom jasno je označen.<br>Deo programskog koda dostupan je pod otvorenom licencom, ali celokupan sistem još nije javno dostupan.<br>Međutim, pravna usklađenost sistema još nije nezavisno ocenjena.<br>Poverenje se ne podrazumeva. Ono se gradi kroz transparentnost, proverljivost i odgovornost.<br>Upravo zato ovo pitanje otvaramo i pred stručnom javnošću."
+            "Drugi izazov je poverenje. Sistem koji čita grad mora i sam da bude čitljiv i transparentan.<br>Zato su pravila postavljena prvog dana, a ne naknadno. Pre čitanja beležimo šta izvor dozvoljava; ta knjiga dozvola danas ima više od 1.700 zapisa. Od 229 izvora u registru, 15 ne dozvoljava automatsko čitanje, i njih ne čitamo.<br>Sistem ne prati pojedince: nema profilisanja i nema odluka o ljudima.<br>Svaka odbijena rečenica ostaje zabeležena, sa razlogom. Javno objavljujemo i ono što sistem ne zna, a sadržaj koji je napisala veštačka inteligencija jasno je označen.<br>Objavljeni rezultati, registar izvora, pravni okvir i kod kojim se objava gradi javni su: svako može da ih otvori, preuzme i proveri. Naš kod i naši dokumenti imaju otvorenu licencu, a preuzeti podaci zadržavaju licencu svog izvora.<br>Naredni korak je da pravni okvir oceni nezavisni pravnik.<br>Poverenje se ne podrazumeva. Ono se gradi kroz transparentnost, proverljivost i odgovornost. Zato ovo pitanje otvaramo i pred stručnom javnošću."
           ]
         ],
-        "see": "Četiri oslonca poverenja i ono što još nedostaje.",
-        "guard": "Pravna usklađenost nije nezavisno ocenjena. Javan je deo programa, ne ceo sistem.",
+        "see": "Četiri oslonca poverenja i naredni korak.",
+        "guard": "Na pitanje da li je pravnik pregledao okvir, tačan odgovor je: još nije, to je naredni korak. Javni su rezultati, registar izvora, knjiga dozvola, pravni okvir i kod objave; sakupljači, umovi i pravila provere još nisu. Otvorena licenca važi za naš kod i naše dokumente, a ne za preuzete podatke.",
         "hand": "Semir · 15 / Makete uma"
       }
     },
@@ -322,18 +322,18 @@ const prica={
       "chart": 1,
       "src": "zapisi ogleda · pravilnosti",
       "name": "Makete uma",
-      "more": "Sedam radnih maketa i šta je svaka pokazala. 1) Tri mala uma u razgovoru (9. 9.): um je pamtio samo šest poslednjih iskaza, a 131 od 500 koraka je padalo. 2) Beležnica grešaka (9. 9.): udeo odbijenih pao je sa 59 % u septembru na 41–46 % kasnije, ali se pad ne može pripisati beležnici. 3) Pravila koja se mere (od septembra): na 36 namerno neodrživih iskaza stara verzija je propustila 17, a sadašnja dva; sadašnja odbija i jedan od osam održivih iskaza. Proba je ponovljena 13. decembra 2026; skup i pravila pisao je isti autor, a drugi ocenjivač još nije uradio svoj deo. 4) Čitači i urednik (27. 10.): model je ponovio tvrdnju bez izvora; od tada umovi dobijaju samo izvorne podatke. 5) Prognoze sa procenom verovatnoće (11. 11.): 800 ocenjenih prognoza bez prednosti. 6) Um vidi svoj rezultat (1. 12.): pokazatelj uspešnosti pre −0,032, posle +0,016; razlika se ne razlikuje od slučaja. 7) Arena (1. 12.): Brierova ocena najboljeg modela 0,202 prema 0,207 za prosto brojanje, na 69 događaja; to je mala numerička razlika, a ne dokazana prednost. Prosek svih modela bio je lošiji od najboljeg. Brojevi za makete 1 i 7 preuzeti su iz ranijih zapisa i nisu ponovo računati.",
+      "more": "Benčmark je ispitivanje na istim zadacima, sa unapred poznatim tačnim odgovorima i prebrojanim rezultatom. Sedam radnih maketa i šta je svaka pokazala. 1) Tri mala uma u razgovoru (9. 9.): um je pamtio samo šest poslednjih rečenica, a 131 od 500 koraka je padalo. 2) Beležnica grešaka (9. 9.): udeo odbijenih pao je sa 59 % u septembru na 41–46 % kasnije, ali se pad ne može pripisati beležnici. 3) Pravila koja se mere (od septembra), test 1: na 36 rečenica sa namerno ugrađenom greškom ranija verzija pravila propustila je 17, a sadašnja dve; sadašnja odbija i jednu od osam ispravnih rečenica. Među 36 su i formalne greške (prekratko, pogrešan jezik), ne samo činjenične. Proba je ponovljena 13. decembra 2026; skup i pravila pisao je isti autor, a drugi ocenjivač još nije uradio svoj deo. 4) Čitači i urednik (27. 10.): model je ponovio tvrdnju bez izvora; od tada umovi dobijaju samo izvorne podatke. 5) Prognoze sa procenom verovatnoće (11. 11.): 800 ocenjenih prognoza bez prednosti. 6) Um vidi svoj rezultat (1. 12.): pokazatelj uspešnosti pre −0,032, posle +0,016; razlika se ne razlikuje od slučaja. 7) Arena (1. 12.), test 2: modeli iz pet porodica, 24 kruga, 69 događaja. Ocena je Brierova (srednja kvadratna greška prognoze; nula je savršeno): najbolji model 0,202 prema 0,207 za prosto brojanje. Razlika od 0,005 ima interval od −0,052 do +0,054, pa prednost nije dokazana. Događaje je birao jedan od modela. Prosek svih modela bio je lošiji od najboljeg. Brojevi za makete 1 i 7 preuzeti su iz ranijih zapisa i nisu ponovo računati.",
       "talk": {
         "t": "Makete uma",
-        "sec": 70,
+        "sec": 95,
         "say": [
           [
             "S",
-            "Mozak grada ne nastaje iz jednog crteža. Za sto dana razvili smo sedam eksperimentalnih prototipova, odnosno radnih maketa.<br>Tri uma u razgovoru. Beležnicu u kojoj um čita svoje greške. Čitače sa urednikom, kao u redakciji. Um koji daje prognoze sa procenom verovatnoće. Arenu u kojoj isti grad čita više umova.<br>Najveći napredak ostvaren je u proveri iskaza. Stara pravila propustila su 17 od 36 namerno neodrživih iskaza, a sadašnja dva. Ovaj rezultat tek treba nezavisno potvrditi.<br>Kod predviđanja još nismo dokazali pouzdanu prednost u odnosu na jednostavne referentne modele.<br>Pokazalo se i da veći broj umova ne garantuje kvalitetniji rezultat.<br>Uči li, dakle, ovaj mozak?<br>Za sada pouzdano znamo samo da učimo mi, kako se on gradi."
+            "Kako znamo da li ovaj sistem napreduje? Ispitujemo ga, kao što se materijal ispituje pre ugradnje. U veštačkoj inteligenciji to se zove benčmark: isti zadaci, unapred poznati tačni odgovori i prebrojan rezultat.<br>Za sto dana napravili smo sedam radnih maketa uma. Dva testa govore najviše.<br>Prvi proverava pravila. Napisali smo 36 rečenica sa namerno ugrađenom greškom: izmišljen broj, izmišljen uzrok, izvor koji ćuti pročitan kao nula. Ranija verzija pravila propustila je 17 takvih rečenica. Sadašnja propušta dve.<br>Drugi proverava predviđanje. Više jezičkih modela dobilo je iste podatke i iste događaje da proceni. Najbolji je dobio ocenu greške 0,202, a prosto brojanje koliko se često nešto ranije dešavalo 0,207. Manji broj je bolji, ali ova razlika je premala da bi bila dokaz.<br>Proveru smo, dakle, popravili, i to pokazujemo brojem. Predviđanje nismo. Oba testa sastavili smo sami, pa treba da ih ponovi neko drugi.<br>Uči li ovaj mozak? Za sada pouzdano znamo samo da učimo mi, kako se on gradi."
           ]
         ],
-        "see": "Sedam maketa na vremenskoj liniji i tri broja.",
-        "guard": "Skup za proveru pravila i sama pravila pisao je isti autor. Razlika 0,202 prema 0,207 nije dokazana prednost. Brojevi za makete 1 i 7 preuzeti su iz ranijih zapisa. Da sistem uči, nije pokazano.",
+        "see": "Šta je benčmark, sedam maketa na vremenskoj liniji i dva testa.",
+        "guard": "Oba testa sastavili su autori; skup za proveru pravila i sama pravila pisao je isti autor. Među 36 rečenica ima i formalnih grešaka, ne samo činjeničnih. Razlika 0,202 prema 0,207 nije dokazana prednost (Brierova ocena, 69 događaja). Brojevi za arenu preuzeti su iz ranijih zapisa. Da sistem uči, nije pokazano.",
         "hand": "Semir · 16 / Mozak grada koji raste i uči"
       }
     },
@@ -342,7 +342,7 @@ const prica={
       "scene": 9,
       "src": "puls · dnevni saveti · ograde iz izlaganja",
       "name": "Mozak grada koji raste i uči",
-      "more": "Dokle je prototip stigao posle sto dana: čula rade, slika grada se sastavlja, a uočavanja i pretpostavke prolaze proveru po pravilima; povezanosti i predviđanje su u ranoj fazi. Prvi korak ka lakšem životu: sajt svakog dana daje pet saveta iz merenja (deca napolju, trčanje, provetravanje, bicikl, veš na terasi), svaki sa izvorom. Da li saveti nekome pomažu, nije mereno; beležnica ocena građana ima nula glasova. Naredni koraci proističu iz ograda izrečenih u izlaganju: nezavisna ocena pravila za proveru iskaza, duže poređenje građanskih senzora sa referentnim stanicama, puna godina zapisa za godišnje pokazatelje i merenje koristi dnevnih saveta. Da sistem uči, nije pokazano; za sada raste program i uče oni koji ga grade.",
+      "more": "Dokle je prototip stigao posle sto dana: čula rade, slika grada se sastavlja, a uočavanja i pretpostavke prolaze proveru po pravilima; povezanosti i predviđanje su u ranoj fazi. Prvi korak ka lakšem životu: sajt svakog dana daje pet saveta iz merenja (deca napolju, trčanje, provetravanje, bicikl, veš na terasi), svaki sa izvorom. Da li saveti nekome pomažu, nije mereno; beležnica ocena građana ima nula glasova. Naredni koraci proističu iz ograda izrečenih u izlaganju: nezavisna ocena pravila za proveru rečenica, duže poređenje građanskih senzora sa referentnim stanicama, puna godina zapisa za godišnje pokazatelje i merenje koristi dnevnih saveta. Da sistem uči, nije pokazano; za sada raste program i uče oni koji ga grade.",
       "talk": {
         "t": "Mozak grada koji raste i uči",
         "sec": 96,
