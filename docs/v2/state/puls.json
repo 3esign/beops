@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-12-14T11:16:25.809561+00:00",
-  "as_of": "2026-12-14T11:07:37.547601Z",
+  "generated_at": "2026-12-14T11:26:25.730572+00:00",
+  "as_of": "2026-12-14T11:17:25.295422Z",
   "city_status": {
     "aqi_us": 52,
     "aqi_us_category": "umeren",
@@ -67,20 +67,20 @@
       "network": "reference"
     },
     "meteo": {
-      "temperature": 11.2,
-      "humidity": 73.7,
-      "pressure": 1003.6,
+      "temperature": 11.1,
+      "humidity": 73.8,
+      "pressure": 1003.5,
       "wind_speed": 4.3,
       "wind_direction": "280.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
-      "pm25_mean": 6.3,
-      "pm25_median": 4.7,
-      "pm10_mean": 9.2,
+      "pm25_mean": 6.6,
+      "pm25_median": 4.8,
+      "pm10_mean": 9.3,
       "sensors_count": 27,
       "high_humidity_flag": false,
-      "humidity_pct": 73.7,
+      "humidity_pct": 73.8,
       "note_sr": "Građanski optički senzori (5 min) prikazani su odvojeno od referentne državne mreže SEPA (1 h)."
     }
   },
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "NO2",
-        "as_of": "2026-12-14T11:07:37.547601Z"
+        "as_of": "2026-12-14T11:17:25.295422Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "NO2",
-        "as_of": "2026-12-14T11:07:37.547601Z"
+        "as_of": "2026-12-14T11:17:25.295422Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "NO2",
-        "as_of": "2026-12-14T11:07:37.547601Z"
+        "as_of": "2026-12-14T11:17:25.295422Z"
       }
     },
     {
@@ -122,7 +122,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "NO2",
-        "as_of": "2026-12-14T11:07:37.547601Z"
+        "as_of": "2026-12-14T11:17:25.295422Z"
       }
     },
     {
@@ -132,26 +132,40 @@
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "NO2+vlaga",
-        "as_of": "2026-12-14T11:07:37.547601Z"
+        "as_of": "2026-12-14T11:17:25.295422Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261214110924-0",
-    "at": "2026-12-14T11:09:24.615594Z",
-    "speaker": "Organela",
-    "speaker_role": "organelle",
-    "text_sr": "Mali model je ocenio iznenađenje veza: F12 4/5, F7 2/5, F5 1/5, F9 1/5. Procena, ne merenje.",
-    "text_en": "A small model rated the connections by surprise: F12 4/5, F7 2/5, F5 1/5, F9 1/5. An estimate, not a measurement.",
-    "hypotheses_sr": [],
-    "questions_sr": [],
-    "cites": []
+    "id": "mind-20261214112524-0",
+    "at": "2026-12-14T11:25:24.717464Z",
+    "speaker": "Sumnjalo",
+    "speaker_role": "skeptic",
+    "text_sr": "Obe ranije slike su zastarele: činjenice sada stavljaju maksimum PM10 u Zemun Ugrinovačku, 20 µg/m³, a maksimum PM2.5 na istu stanicu, 19, a ne u Borču ili Leštane. Sva tri maksimuma su pala između označenih sati 10:00 i 11:00, PM10 sa 23 na 20, PM2.5 sa 21 na 19 i NO2 sa 81 na 75. Mali model je ove promene ocenio sa 1/5 i 2/5 po iznenađenju, a sa 0 dana zapisa ništa ne govori da li su neuobičajene. [F4][F8][F5][F9][F7][F50][F49]",
+    "text_en": "Both earlier pictures are stale: the facts now put the PM10 maximum at Zemun Ugrinovačka, 20 µg/m³ [F4], and the PM2.5 maximum at the same station, 19 [F8], not at Borča or Leštane. All three maxima fell between the labelled hours 10:00 and 11:00, PM10 from 23 to 20 [F5], PM2.5 from 21 to 19 [F9] and NO2 from 81 to 75 [F7]. The small model rated these changes 1/5 and 2/5 for surprise [F50], and with 0 days of record [F49] nothing says whether they are unusual.",
+    "hypotheses_sr": [
+      "Vrhovi čestica su na Zemun Ugrinovačkoj [F4][F8], dok je vrh NO2 na Bulevaru despota Stefana [F6], pa ne upućuju na jedan zajednički izvor. Zajednički gradski pomak maksimuma čestica je podjednako moguć, ali činjenice ne odlučuju između ta dva objašnjenja.",
+      "Maksimum NO2 je pao sa 81 na 75 [F7], a činjenice ne kažu koja je stanica držala 81, pa ne mogu da tvrdim da je to slabljenje jedne stanice. Moguće je i da je samo promenjen vođa."
+    ],
+    "questions_sr": [
+      "Koja je stanica držala maksimum NO2 od 81 u ranijem označenom satu, kada F7 daje samo vrednosti?",
+      "Da li razlika između oznake sata iz izvora i naše procene stvarnog UTC-a [F3] pomera poređenje između sati u F5, F7 i F9?"
+    ],
+    "cites": [
+      "F4",
+      "F49",
+      "F5",
+      "F50",
+      "F7",
+      "F8",
+      "F9"
+    ]
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-12-14T11:09:24.615594Z",
+    "last_mind_step": "2026-12-14T11:25:24.717464Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-12-14T11:07:37.547601Z"
+    "sensors_as_of": "2026-12-14T11:17:25.295422Z"
   }
 }
