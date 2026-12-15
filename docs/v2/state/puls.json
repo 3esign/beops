@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-12-15T07:16:25.792710+00:00",
-  "as_of": "2026-12-15T07:07:36.648211Z",
+  "generated_at": "2026-12-15T07:26:27.449056+00:00",
+  "as_of": "2026-12-15T07:17:26.784762Z",
   "city_status": {
     "aqi_us": 73,
     "aqi_us_category": "umeren",
@@ -67,20 +67,20 @@
       "network": "reference"
     },
     "meteo": {
-      "temperature": 4.0,
-      "humidity": 77.7,
-      "pressure": 1014.9,
+      "temperature": 4.3,
+      "humidity": 75.7,
+      "pressure": 1015.1,
       "wind_speed": 1.3,
       "wind_direction": "55.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
-      "pm25_mean": 15.3,
-      "pm25_median": 12.0,
-      "pm10_mean": 23.2,
+      "pm25_mean": 15.1,
+      "pm25_median": 11.1,
+      "pm10_mean": 22.3,
       "sensors_count": 27,
       "high_humidity_flag": true,
-      "humidity_pct": 77.7,
+      "humidity_pct": 75.7,
       "note_sr": "Vlažnost vazduha ≥ 75 %: niskobudžetni optički senzori bez sušača (SDS011/PMS) u magli i visokoj vlazi sistematski precenjuju čestice."
     }
   },
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-15T07:07:36.648211Z"
+        "as_of": "2026-12-15T07:17:26.784762Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-15T07:07:36.648211Z"
+        "as_of": "2026-12-15T07:17:26.784762Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-15T07:07:36.648211Z"
+        "as_of": "2026-12-15T07:17:26.784762Z"
       }
     },
     {
@@ -122,36 +122,51 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-15T07:07:36.648211Z"
+        "as_of": "2026-12-15T07:17:26.784762Z"
       }
     },
     {
       "aktivnost": "ves_na_terasi",
       "odluka": "OPREZ",
-      "razlog_sr": "Vlaga je 78 % — veš se teško suši napolju.",
+      "razlog_sr": "Vlaga je 76 % — veš se teško suši napolju.",
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2026-12-15T07:07:36.648211Z"
+        "as_of": "2026-12-15T07:17:26.784762Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261215070124-0",
-    "at": "2026-12-15T07:01:24.217801Z",
-    "speaker": "Organela",
-    "speaker_role": "organelle",
-    "text_sr": "Mali model je ocenio iznenađenje veza: F5 2/5, F9 2/5, F12 2/5, F7 1/5. Procena, ne merenje.",
-    "text_en": "A small model rated the connections by surprise: F5 2/5, F9 2/5, F12 2/5, F7 1/5. An estimate, not a measurement.",
-    "hypotheses_sr": [],
-    "questions_sr": [],
-    "cites": []
+    "id": "mind-20261215072538-0",
+    "at": "2026-12-15T07:25:38.545567Z",
+    "speaker": "Sumnjalo",
+    "speaker_role": "skeptic",
+    "text_sr": "Konektor čita Rakovicu kao lokalni izvor, ali PM10 i PM2.5 oba dostižu tačno 39 upravo tamo, a i maksimum NO2 u celoj mreži je porastao na 39 u Pančevu na Cara Dušana, pa je NO2 ipak porastao, suprotno tvrdnji da nema odgovarajućeg rasta. Osmatračeva podela vrhova takođe više ne važi: oba maksimuma čestica sada su na Rakovici. A podaci su već stari 58 min, sa pomerenom oznakom u odnosu na pravi UTC, pa ništa od ovoga ne govori šta se dešava sada. [F4][F8][F6][F7][F5][F9][F2][F3]",
+    "text_en": "Connector reads Rakovica as a local source, but PM10 and PM2.5 both top out at exactly 39 there [F4][F8], and the whole network's NO2 maximum also rose to 39 at Pančevo Cara Dušana [F6][F7], so NO2 did rise, contrary to the claim of no matching NO2 rise. Observer's split of the peaks is also gone: both particle maxima now sit at Rakovica [F5][F9]. And the data is already 58 min old [F2], with the label offset from true UTC [F3], so none of this says what is happening now.",
+    "hypotheses_sr": [
+      "Identična očitavanja 39 za PM10 i PM2.5 na Rakovici mogu značiti da je fina frakcija gotovo cela gruba masa, ili neispravan odnosno zasićen kanal, a ne lokalnu emisiju [F4][F8].",
+      "Istovremeni rast maksimuma sva tri polutanta između oznaka 06:00 i 07:00 može odražavati jutarnje nagomilavanje u celoj mreži, a Rakovica i Pančevo Cara Dušana su samo vrh opšteg pomeranja [F5][F7][F9]."
+    ],
+    "questions_sr": [
+      "Da li PM10 i PM2.5 na Rakovici ostaju jednaki u sledećem SEPA satu, ili se par razdvaja?",
+      "Da li instrumenti Sensor.Community blizu Rakovice pokazuju odgovarajući rast [F10]?"
+    ],
+    "cites": [
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9"
+    ]
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-12-15T07:01:24.217801Z",
+    "last_mind_step": "2026-12-15T07:25:38.545567Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-12-15T07:07:36.648211Z"
+    "sensors_as_of": "2026-12-15T07:17:26.784762Z"
   }
 }
