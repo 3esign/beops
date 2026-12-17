@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-12-17T02:16:31.262409+00:00",
-  "as_of": "2026-12-17T02:08:08.025605Z",
+  "generated_at": "2026-12-17T02:26:29.858010+00:00",
+  "as_of": "2026-12-17T02:17:42.341130Z",
   "city_status": {
     "aqi_us": 126,
     "aqi_us_category": "nezdrav_za_osetljive",
@@ -69,15 +69,15 @@
     "meteo": {
       "temperature": 5.6,
       "humidity": 78.3,
-      "pressure": 1010.2,
+      "pressure": 1010.1,
       "wind_speed": 1.9,
       "wind_direction": "60.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
-      "pm25_mean": 27.0,
-      "pm25_median": 22.2,
-      "pm10_mean": 39.2,
+      "pm25_mean": 25.7,
+      "pm25_median": 21.7,
+      "pm10_mean": 37.1,
       "sensors_count": 28,
       "high_humidity_flag": true,
       "humidity_pct": 78.3,
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-17T02:08:08.025605Z"
+        "as_of": "2026-12-17T02:17:42.341130Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-17T02:08:08.025605Z"
+        "as_of": "2026-12-17T02:17:42.341130Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-17T02:08:08.025605Z"
+        "as_of": "2026-12-17T02:17:42.341130Z"
       }
     },
     {
@@ -122,7 +122,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-17T02:08:08.025605Z"
+        "as_of": "2026-12-17T02:17:42.341130Z"
       }
     },
     {
@@ -132,26 +132,42 @@
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2026-12-17T02:08:08.025605Z"
+        "as_of": "2026-12-17T02:17:42.341130Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261217020632-0",
-    "at": "2026-12-17T02:06:32.581909Z",
-    "speaker": "Organela",
-    "speaker_role": "organelle",
-    "text_sr": "Mali model je ocenio iznenađenje veza: F12 5/5, F5 2/5, F9 2/5, F7 1/5. Procena, ne merenje.",
-    "text_en": "A small model rated the connections by surprise: F12 5/5, F5 2/5, F9 2/5, F7 1/5. An estimate, not a measurement.",
-    "hypotheses_sr": [],
-    "questions_sr": [],
-    "cites": []
+    "id": "mind-20261217022233-0",
+    "at": "2026-12-17T02:22:33.286902Z",
+    "speaker": "Sumnjalo",
+    "speaker_role": "skeptic",
+    "text_sr": "Observerovi brojevi sada stoje: maksimum PM10 102 i PM2.5 95 na Obrenovac Centru, ali sam sat je klizav - oznaka se završava u 02:00 UTC dok je naša procena pravog UTC 01:00, pa 'koji sat je porastao' zavisi od časovnika u koji ne verujemo. Skokove je mali model ocenio samo sa 2/5 iznenađenja, a zapis ima 0 dana, pa je 'pomerio se' sve što podaci nose. Connectorova cifra za garažu je zastarela: displej je otišao sa 34 na 446 na Obilićevom vencu, a bez vremena merenja taj skok se ne može ni poređati u odnosu na SEPA sat; u međuvremenu Blic je isporučio 0 od 96 očekivanih slotova za 24 h, što liči na mrtav fid, ne na tih grad. [F4][F8][F3][F50][F49][F12][F11][F31]",
+    "text_en": "Observer's numbers now hold: PM10 peak 102 and PM2.5 peak 95 at Obrenovac Centar [F4][F8], but the hour itself is slippery - the label ends 02:00 UTC while our estimate of true UTC is 01:00 [F3], so 'which hour rose' depends on a clock we distrust. The jumps were rated only 2/5 surprise by a small model [F50] and the record has 0 days [F49], so 'moved' is all the data carries. Connector's garage figure is stale: the display went from 34 to 446 at Obilićev venac [F12], and with no measurement time [F11] that swing cannot even be ordered against the SEPA hour; meanwhile Blic has delivered 0 of 96 expected slots in 24 h [F31], which looks like a dead feed, not a quiet city.",
+    "hypotheses_sr": [
+      "Istovremeni maksimumi PM10 i PM2.5 na Obrenovac Centru [F4][F8] dok je maksimum NO2 pao sa 51 na 45 drugde [F7][F6] uklapali bi se u lokalni ne-saobraćajni izvor sagorevanja kod Obrenovca pre nego u gradski događaj - proverljivo kad stigne sledeći označeni sat.",
+      "Skok na Obilićevom vencu sa 34 na 446 slobodnih mesta [F12] bez vremenskih oznaka [F11] mogao bi biti reset brojača ili artefakt održavanja pre nego stvarno noćno pražnjenje; masovni izlazak u ovaj sat [F1] je manje verovatno čitanje."
+    ],
+    "questions_sr": [
+      "Da li je pomak oznake od jednog sata [F3] stabilan, ili pluta - da li F5 i F9 možda porede delimično popunjen sat sa potpunim?",
+      "Da li je Blicovih 0 od 96 [F31] pokvarena tačka na našoj ili njihovoj strani, s obzirom da i drugi fidovi sa punim očekivanim slotovima ćute [F24][F32]?",
+      "Da li su Sensor.Community instrumenti kod Obrenovca, sveži pre 5 min [F10], videli isti rast čestica kao SEPA-in označeni sat?"
+    ],
+    "cites": [
+      "F11",
+      "F12",
+      "F3",
+      "F31",
+      "F4",
+      "F49",
+      "F50",
+      "F8"
+    ]
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-12-17T02:06:32.581909Z",
+    "last_mind_step": "2026-12-17T02:22:33.286902Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-12-17T02:08:08.025605Z"
+    "sensors_as_of": "2026-12-17T02:17:42.341130Z"
   }
 }
