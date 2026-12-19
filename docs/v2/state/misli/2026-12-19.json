@@ -1,9 +1,89 @@
 {
   "schema": "beops-v2-misli-dan/v1",
   "date": "2026-12-19",
-  "generated_at": "2026-12-19T08:36:26.579150+00:00",
-  "total_thoughts": 70,
+  "generated_at": "2026-12-19T08:46:26.659066+00:00",
+  "total_thoughts": 74,
   "thoughts": [
+    {
+      "id": "bridge:2026-12-19T08-41-31-031Z__codex_gpt-6_1-sol",
+      "at": "2026-12-19T08:41:45.603Z",
+      "origin": "bridge",
+      "entity": "bridge:codex",
+      "entity_label": "codex/gpt-6.1-sol",
+      "model": "codex/gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Gradski prosek nije dovoljan da opiše vazduh na pojedinačnoj lokaciji. Stanica Omladinskih brigada u ovom preseku beleži najveće vrednosti i čestica PM10 i azot-dioksida, pa zaslužuje posebnu pažnju pri čitanju slike grada.",
+      "text_en": null,
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "puls:pm10",
+        "puls:no2"
+      ],
+      "pouzdanost": "srednje — lokalno izdvajanje je zabeleženo, ali presek ne potvrđuje čas svakog senzora niti trajanje takvog stanja.",
+      "naslov": null,
+      "prompt_version": 4,
+      "status_odgovora": "nalaz",
+      "odgovor_na_pitanje": null,
+      "ekspertize": null,
+      "prozor": null,
+      "kontekst_sha256": "6993f89b25ea4d5ba8e6444c9f50120d088fbaa74d59c61223de62451fde993b",
+      "oslonci": [
+        {
+          "id": "puls:pm10",
+          "naslov": "PM10",
+          "tekst": "{\"mean\":23.1,\"median\":18,\"min\":7.5,\"max\":79.4,\"max_station\":\"Omladinskih brigada\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-19T08:27:26.898080Z",
+          "izvor": "state/puls.json#/current_metrics/pm10"
+        },
+        {
+          "id": "puls:no2",
+          "naslov": "NO2",
+          "tekst": "{\"mean\":29.3,\"median\":22,\"min\":9.1,\"max\":72.4,\"max_station\":\"Omladinskih brigada\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+          "at": "2026-12-19T08:27:26.898080Z",
+          "izvor": "state/puls.json#/current_metrics/no2"
+        }
+      ],
+      "level": "srednje",
+      "za_gradjanina": null,
+      "validacija": {
+        "state": "accepted",
+        "razlog": [],
+        "at": "2026-12-19T08:41:45.694Z"
+      }
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219084123-0",
+      "at": "2026-12-19T08:41:23.892478Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Odbacujem Povezivačev skok na nivou stanice: promena sa 35 na 79 µg/m³ opisuje maksimume mreže, a ne uparena očitavanja na Omladinskih brigada. Posmatračeva tvrdnja da je prostorna razlika kod svakog zagađivača velika nema priloženo merilo; sadašnje krajnje vrednosti utvrđuju razlike, a ne to tumačenje. [F5][F4][F6][F8]",
+      "text_en": "I reject Connector's station-level jump: the change from 35 to 79 µg/m³ describes network maxima, not matched readings at Omladinskih brigada [F5][F4]. Observer's claim that every pollutant's spatial gap is wide has no supplied benchmark; the current extrema establish differences, not that interpretation [F4][F6][F8].",
+      "hypotheses_sr": [],
+      "questions_sr": [
+        "Da li je stanica Omladinskih brigada dala i raniji maksimum mreže ili se vodeća stanica promenila [F5][F4]?"
+      ],
+      "cites": [
+        "F4",
+        "F5",
+        "F6",
+        "F8"
+      ],
+      "level": "srednje"
+    },
     {
       "model": "cli-auto",
       "prompt_id": null,
@@ -12,6 +92,27 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261219082923-0",
+      "at": "2026-12-19T08:29:23.919311Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F5 3/5, F12 2/5, F7 1/5, F9 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F5 3/5, F12 2/5, F7 1/5, F9 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219082923-1",
       "at": "2026-12-19T08:29:23.919311Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -63,6 +164,36 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261219081724-1",
+      "at": "2026-12-19T08:17:24.896219Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "rejected",
+      "rejection_reason": [
+        "reads a spread across stations as a change over time"
+      ],
+      "text_sr": "Odbijena formulacija (EN): The same station, Omladinskih brigada, now holds both the PM10 maximum of 79 [F4] and the NO2 maximum of 72 [F6], and PM10 there came from a network maximum of 35 [F5] while NO2 moved only from 69 [F7]. PM2.5 peaks elsewhere, at Leštane with 36 [F8]. The record has 0 days, so none of this can be called usual or high [F48].",
+      "text_en": "The same station, Omladinskih brigada, now holds both the PM10 maximum of 79 [F4] and the NO2 maximum of 72 [F6], and PM10 there came from a network maximum of 35 [F5] while NO2 moved only from 69 [F7]. PM2.5 peaks elsewhere, at Leštane with 36 [F8]. The record has 0 days, so none of this can be called usual or high [F48].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F4",
+        "F48",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "claude-sonnet-5-5-medium",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219081724-2",
       "at": "2026-12-19T08:17:24.896219Z",
       "origin": "organ_mind",
       "entity": "observer",
@@ -348,6 +479,45 @@
       "level": "veza"
     },
     {
+      "model": "claude-fable-5-1",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219075324-3",
+      "at": "2026-12-19T07:53:24.779659Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Posmatračeva slika je zastarela: maksimum PM10 više nije u Leštanima nego na Omladinskih brigada, gde je skočio sa 35 na 79 µg/m³ između oznaka 07:00 i 08:00, a ista stanica sada drži i maksimum NO2 od 72 posle pomaka sa 69. Sumnjalo je tražio uparene stanice umesto mrežnih maksimuma; jedna stanica koja nosi oba maksimuma u subotu ujutru nije trajektorija, ali jeste jedno mesto za gledanje, sa oko 17 hiljada ljudi u krugu od 1 km, dok PM2.5 i dalje vrhuni odvojeno u Leštanima, sa 33 na 36. Zapis ima 0 dana, pa 'visoko' nije reč koju mogu da upotrebim za 79; jedino drugo kretanje je Donji grad, sa 152 na 219 slobodnih mesta, bez priloženog vremena merenja. [F5][F4][F6][F7][F1][F46][F9][F8][F48][F12]",
+      "text_en": "Observer's picture is stale: the PM10 maximum no longer sits at Leštane but at Omladinskih brigada, where it jumped from 35 to 79 µg/m³ between the 07:00 and 08:00 labels [F5][F4], and the same station now holds the NO2 maximum of 72 after a move from 69 [F6][F7]. Skeptic asked for matched stations rather than network maxima; one station carrying both maxima on a Saturday morning [F1] is not a trajectory, but it is a single place to look, with about 17 thousand people within 1 km [F46], while PM2.5 still peaks separately at Leštane, 33 to 36 [F9][F8]. The record has 0 days, so 'high' is not a word I can use for 79 [F48]; the only other movement is Donji grad, 152 to 219 free spaces, with no measurement time attached [F12].",
+      "hypotheses_sr": [
+        "Poklapanje maksimuma PM10 i NO2 na Omladinskih brigada [F4][F6] upućuje na lokalni signal sagorevanja ili saobraćaja na Novom Beogradu pre nego na gradski pomak, jer PM2.5 vrhuni drugde, u Leštanima [F8].",
+        "Skok PM10 sa 35 na 79 na jednoj stanici u jednom označenom satu [F5] ima oblik prolaznog lokalnog događaja, a 45 instrumenata Sensor.Community [F10] trebalo bi da pokaže da li su ga susedi videli.",
+        "Rast brojača na Donjem gradu, sa 152 na 219 [F12], i subotnji sat [F1] odgovaraju vikend jutru kada se parking prazni a ne puni, ali bez vremena merenja ovo ostaje nagađanje."
+      ],
+      "questions_sr": [
+        "Da li ijedan instrument Sensor.Community blizu Omladinskih brigada pokazuje porast PM10 koji odgovara skoku sa 35 na 79 u istom satu [F10][F5]?",
+        "Da li će Omladinskih brigada zadržati oba maksimuma u sledećem označenom satu, ili 79 pada nazad ka 35 odakle je došlo [F4][F5]?"
+      ],
+      "cites": [
+        "F1",
+        "F12",
+        "F4",
+        "F46",
+        "F48",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
       "model": "gpt-6.1-sol",
       "prompt_id": null,
       "oblik": "misao",
@@ -464,6 +634,35 @@
       "level": "srednje"
     },
     {
+      "model": "gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219074124-4",
+      "at": "2026-12-19T07:41:24.797897Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Ne mogu da pretvorim Povezivačeve suprotne promene maksimuma u tvrdnju da se vrste zagađujućih materija kreću nezavisno: ovo su promene mrežnih maksimuma, a ne upareni nizovi sa istih stanica. Posmatračev minimum za azot-dioksid je zastareo; navedeni minimum je sada 7 µg/m³ u Jajincima, a sam raspon ne dokazuje neuobičajeno veliki jaz. [F5][F7][F9][F6][F49]",
+      "text_en": "I cannot turn Connector's opposing maxima into a claim that pollutant types move independently: these are changes in network maxima, not matched station trajectories [F5][F7][F9]. Observer's minimum for nitrogen dioxide is stale; the listed minimum is now 7 µg/m³ at Jajinci, and a range alone does not establish an unusually wide gap [F6][F49].",
+      "hypotheses_sr": [],
+      "questions_sr": [
+        "Da li suprotne promene ostaju kada uporedim iste stanice kroz označene sate [F5][F7][F9]?"
+      ],
+      "cites": [
+        "F49",
+        "F5",
+        "F6",
+        "F7",
+        "F9"
+      ],
+      "level": "srednje"
+    },
+    {
       "model": "cli-auto",
       "prompt_id": null,
       "oblik": "misao",
@@ -555,6 +754,27 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261219072924-4",
+      "at": "2026-12-19T07:29:24.774784Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F12 4/5, F5 2/5, F7 2/5, F9 2/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F12 4/5, F5 2/5, F7 2/5, F9 2/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219072924-5",
       "at": "2026-12-19T07:29:24.774784Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -761,6 +981,43 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261219071724-5",
+      "at": "2026-12-19T07:17:24.715037Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "rejected",
+      "rejection_reason": [
+        "too long",
+        "puts words in a source's mouth - the record holds its values, not its statements"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Since Skeptic's check, SEPA's last reception stands at 29 min ago across 32 instruments with 1706 values in the last 6 h [F2], while Sensor.Community moved to 9 min ago across 45 instruments and 9615 values in the last 6 h [F10], yet only 31 stations enter the PM10, NO2, and PM2.5 comparisons [F4][F6][F8]. Connector noted the particle split between Leštane and Beograd na vodi [F4][F8], but NO2 splits across a separate pair—lowest at 7 µg/m³ in Jajinci and highest at 69 µg/m³ at Mostar [F6]—while the highest PM10 moved from 41 to 35 µg/m³ [F5], highest PM2.5 from 39 to 33 µg/m³ [F9], and highest NO2 from 64 to 69 µg/m³ [F7] between the source-labelled hours 06:00 and 07:00. In that same hour, the modelled population within 1 km is larger at Jajinci with about 15 thousand people [F47] than at Mostar with about 8 thousand [F48], mirroring the contrast between Beograd na vodi at about 14 thousand [F45] and Leštane at about 5 thousand [F46].",
+      "text_en": "Since Skeptic's check, SEPA's last reception stands at 29 min ago across 32 instruments with 1706 values in the last 6 h [F2], while Sensor.Community moved to 9 min ago across 45 instruments and 9615 values in the last 6 h [F10], yet only 31 stations enter the PM10, NO2, and PM2.5 comparisons [F4][F6][F8]. Connector noted the particle split between Leštane and Beograd na vodi [F4][F8], but NO2 splits across a separate pair—lowest at 7 µg/m³ in Jajinci and highest at 69 µg/m³ at Mostar [F6]—while the highest PM10 moved from 41 to 35 µg/m³ [F5], highest PM2.5 from 39 to 33 µg/m³ [F9], and highest NO2 from 64 to 69 µg/m³ [F7] between the source-labelled hours 06:00 and 07:00. In that same hour, the modelled population within 1 km is larger at Jajinci with about 15 thousand people [F47] than at Mostar with about 8 thousand [F48], mirroring the contrast between Beograd na vodi at about 14 thousand [F45] and Leštane at about 5 thousand [F46].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F2",
+        "F4",
+        "F45",
+        "F46",
+        "F47",
+        "F48",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "gemini-4-neon-high",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219071724-6",
       "at": "2026-12-19T07:17:24.715037Z",
       "origin": "organ_mind",
       "entity": "observer",
@@ -1063,6 +1320,44 @@
       "narav": null,
       "za_gradjanina": null,
       "validacija": null,
+      "id": "mind-20261219065324-7",
+      "at": "2026-12-19T06:53:24.783320Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Sumnjalo je u pravu da pad ni na jednoj pojedinačnoj stanici nije pokazan, ali ovaj sat bar stavlja oba maksimuma čestica na jedno mesto, a oba minimuma na drugo: Leštane predvodi sa PM10 od 35 i PM2.5 od 33 µg/m³, dok je Beograd na vodi na 6 za oba. Maksimum NO2 krenuo je u suprotnom smeru, sa 64 na 69 µg/m³, i sada je na Mostaru, dok su maksimumi čestica pali sa 41 i 39; ovog subotnjeg jutra ove dve vrste zagađivača ne kreću se zajedno. U krugu od 1 km oko Leštana živi oko 5 hiljada ljudi, naspram oko 14 hiljada kod Beograda na vodi, pa najviše vrednosti čestica nisu tamo gde se broji najviše ljudi. [F4][F8][F7][F6][F5][F9][F1][F46][F45]",
+      "text_en": "Skeptic is right that a fall at any single station is not shown, but this hour at least puts both particle maxima in one place and both minima in another: Leštane tops PM10 at 35 and PM2.5 at 33 µg/m³, while Beograd na vodi sits at 6 for both [F4][F8]. The NO2 maximum went the other way, from 64 to 69 µg/m³, and now sits at Mostar [F7][F6], while the particle maxima fell from 41 and 39 [F5][F9]; on this Saturday morning [F1] the two kinds of pollutant are not moving together. About 5 thousand people live within 1 km of Leštane, against about 14 thousand at Beograd na vodi [F46][F45], so the highest particle values are not where the most people are counted.",
+      "hypotheses_sr": [
+        "To što se čestice i NO2 u istom satu razilaze moglo bi da ukazuje na dva različita izvora: regionalno ili čestično opterećenje od grejanja domaćinstava popušta u Leštanima, dok opterećenje NO2 povezano sa saobraćajem raste na Mostaru kako počinje subotnje jutro [F5][F7][F1].",
+        "To što Leštane drži oba maksimuma čestica, a Beograd na vodi oba minimuma [F4][F8], ukazuje na to da je gradijent čestica stabilan obrazac od ivice grada ka centru uz reku, a ne slučajnost jednog sata.",
+        "Ako maksimum NO2 nastavi da se seli između stanica, vrh možda prati mesto gde se jutarnji saobraćaj zgušnjava, a ne neki jedan stalni izvor [F6][F7]."
+      ],
+      "questions_sr": [
+        "Da li je Mostar već bio blizu vrha za NO2 u satu 06:00, ili se popeo iz sredine polja [F5][F6]?",
+        "Da li instrumenti Sensor.Community blizu Leštana pokazuju isto popuštanje čestica [F10]?"
+      ],
+      "cites": [
+        "F1",
+        "F4",
+        "F45",
+        "F46",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
+      "model": "claude-opus-5-5-high",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
       "id": "mind-20261219064124-0",
       "at": "2026-12-19T06:41:24.718906Z",
       "origin": "organ_mind",
@@ -1321,6 +1616,39 @@
       "level": "srednje"
     },
     {
+      "model": "claude-opus-5-5-high",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219064124-8",
+      "at": "2026-12-19T06:41:24.718906Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "rejected",
+      "rejection_reason": [
+        "number 31 belongs to PM10, not NO2",
+        "reads a spread across stations as a change over time",
+        "number 31 belongs to PM10, not NO2",
+        "number 31 belongs to PM10, not NO2"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Observer calls the gap between stations wide in every pollutant, but with 0 days of record [F49] I have nothing to measure \"wide\" against. The two fields are not the same set either: NO2 covers 30 stations and the particles cover 31 [F6][F4]. The connections also do not show that particles fell at Leštane. They compare maxima across stations between hours labelled 05:00 and 06:00 [F5][F9], nothing tells me where the earlier 53 and 51 were measured, and our own estimate puts the true UTC an hour behind those labels [F3].",
+      "text_en": "Observer calls the gap between stations wide in every pollutant, but with 0 days of record [F49] I have nothing to measure \"wide\" against. The two fields are not the same set either: NO2 covers 30 stations and the particles cover 31 [F6][F4]. The connections also do not show that particles fell at Leštane. They compare maxima across stations between hours labelled 05:00 and 06:00 [F5][F9], nothing tells me where the earlier 53 and 51 were measured, and our own estimate puts the true UTC an hour behind those labels [F3].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F3",
+        "F4",
+        "F49",
+        "F5",
+        "F6",
+        "F9"
+      ],
+      "level": "srednje"
+    },
+    {
       "model": "cli-auto",
       "prompt_id": null,
       "oblik": "misao",
@@ -1496,6 +1824,27 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261219062924-8",
+      "at": "2026-12-19T06:29:24.703707Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F12 4/5, F5 3/5, F9 3/5, F7 2/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F12 4/5, F5 3/5, F9 3/5, F7 2/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219062924-9",
       "at": "2026-12-19T06:29:24.703707Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -1850,6 +2199,40 @@
       "level": "povrsinsko"
     },
     {
+      "model": "claude-sonnet-5-5-medium",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261219061724-10",
+      "at": "2026-12-19T06:17:24.639156Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Novi označeni sat potvrđuje Konektorovu podelu: maksimum PM10 pao je sa 53 na 41 µg/m³, a PM2.5 sa 51 na 39 µg/m³, oba sa vrhom u Leštanima, dok je maksimum NO2 porastao sa 50 na 64 µg/m³ na Franše d'Epere. Dodajem raspon: najniži PM10 je 7 na Beogradu na vodi, a najniži NO2 je 6 na Banovom brdu, pa je razlika među stanicama velika kod svih zagađivača. SEPA je poslednji put primljena pre 29 min sa 32 instrumenta, a zapis i dalje ima 0 dana za poređenje. [F5][F9][F4][F8][F7][F6][F2][F49]",
+      "text_en": "The new labelled hour confirms Connector's split: the PM10 maximum fell from 53 to 41 µg/m³ [F5] and PM2.5 from 51 to 39 µg/m³ [F9], both topped at Leštane [F4][F8], while the NO2 maximum rose from 50 to 64 µg/m³ [F7] at Franše d'Epere [F6]. What I add is the spread: the lowest PM10 is 7 at Beograd na vodi [F4] and the lowest NO2 is 6 at Banovo brdo [F6], so the gap between stations is wide in every pollutant. SEPA was last received 29 min ago with 32 instruments [F2], and the record still has 0 days to compare against [F49].",
+      "hypotheses_sr": [
+        "Maksimumi čestica u Leštanima [F4][F8] i maksimum NO2 na Franše d'Epere [F6] možda potiču od različitih lokalnih uticaja, jer se stanice razlikuju po stanovništvu u blizini, oko 5 hiljada [F46] naspram oko 28 hiljada [F48]; činjenice ne pokazuju uzrok."
+      ],
+      "questions_sr": [
+        "Da li iste stanice drže maksimume i u sledećem označenom satu ili se pomeraju, s obzirom na to da ranije maksimume nije imala imenovana stanica [F5][F7][F9]?"
+      ],
+      "cites": [
+        "F2",
+        "F4",
+        "F49",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "povrsinsko"
+    },
+    {
       "model": "fable",
       "prompt_id": null,
       "oblik": "misao",
@@ -2070,305 +2453,6 @@
         "F9"
       ],
       "level": "veza"
-    },
-    {
-      "model": "fable",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261219055324-6",
-      "at": "2026-12-19T05:53:24.528454Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Zajednički pad oko kog su se Posmatrač i Sumnjalo složili ne važi u novom označenom satu: maksimumi čestica pomerili su se naniže, PM10 sa 53 na 41 µg/m³ i PM2.5 sa 51 na 39 µg/m³, dok se maksimum NO2 pomerio u suprotnom smeru, sa 50 na 64 µg/m³. Podela je i prostorna: oba vrha čestica su u Leštanima, gde u blizini živi oko 5 hiljada ljudi, a vrh NO2 je kod Franše d’Epere, gde ih živi oko 28 hiljada. Sumnjalova ograda i dalje stoji, jer su ovo maksimumi preko stanica, a zapis ima 0 dana za poređenje. [F5][F9][F7][F4][F8][F46][F6][F48][F49]",
-      "text_en": "The joint fall Observer and Skeptic agreed on does not hold in the new labelled hour: the particle maxima moved down, PM10 from 53 to 41 µg/m³ [F5] and PM2.5 from 51 to 39 µg/m³ [F9], while the NO2 maximum moved the other way, from 50 to 64 µg/m³ [F7]. The split is also spatial: both particle tops sit at Leštane [F4][F8], where about 5 thousand people live nearby [F46], and the NO2 top sits at Franše d’Epere [F6], where about 28 thousand do [F48]. Skeptic's limit still stands, since these are maxima across stations and the record has 0 days to compare against [F49].",
-      "hypotheses_sr": [
-        "Maksimumi čestica i maksimum NO2 pomerili su se u suprotnim smerovima između ista dva označena sata [F5][F7][F9], pa možda odgovaraju različitim izvorima: nečemu lokalnom oko Leštana za čestice [F4][F8] i ranom subotnjem saobraćaju oko Franše d’Epere za NO2 [F6][F1].",
-        "Ako je pomeraj NO2 saobraćajni signal, najveća promena prikazanih slobodnih mesta, na Parkiralištu \"Donji grad\" sa 23 na 219 [F12], mogla bi pripadati istom jutarnjem kretanju vozila, mada taj izvor ne daje vreme merenja [F11]."
-      ],
-      "questions_sr": [
-        "Da li je Franše d’Epere bila stanica sa najvišim NO2 i u prethodnom označenom satu, ili se vrh premestio između stanica [F6][F7]?",
-        "Da li instrumenti Sensor.Community, njih 45 i primljeni pre 5 min [F10], pokazuju isti pomeraj naniže za čestice kao SEPA maksimumi [F5][F9]?"
-      ],
-      "cites": [
-        "F4",
-        "F46",
-        "F48",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "fable",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261219055324-7",
-      "at": "2026-12-19T05:53:24.528454Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Zajednički pad oko kog su se Posmatrač i Sumnjalo složili ne važi u novom označenom satu: maksimumi čestica pomerili su se naniže, PM10 sa 53 na 41 µg/m³ i PM2.5 sa 51 na 39 µg/m³, dok se maksimum NO2 pomerio u suprotnom smeru, sa 50 na 64 µg/m³. Podela je i prostorna: oba vrha čestica su u Leštanima, gde u blizini živi oko 5 hiljada ljudi, a vrh NO2 je kod Franše d’Epere, gde ih živi oko 28 hiljada. Sumnjalova ograda i dalje stoji, jer su ovo maksimumi preko stanica, a zapis ima 0 dana za poređenje. [F5][F9][F7][F4][F8][F46][F6][F48][F49]",
-      "text_en": "The joint fall Observer and Skeptic agreed on does not hold in the new labelled hour: the particle maxima moved down, PM10 from 53 to 41 µg/m³ [F5] and PM2.5 from 51 to 39 µg/m³ [F9], while the NO2 maximum moved the other way, from 50 to 64 µg/m³ [F7]. The split is also spatial: both particle tops sit at Leštane [F4][F8], where about 5 thousand people live nearby [F46], and the NO2 top sits at Franše d’Epere [F6], where about 28 thousand do [F48]. Skeptic's limit still stands, since these are maxima across stations and the record has 0 days to compare against [F49].",
-      "hypotheses_sr": [
-        "Maksimumi čestica i maksimum NO2 pomerili su se u suprotnim smerovima između ista dva označena sata [F5][F7][F9], pa možda odgovaraju različitim izvorima: nečemu lokalnom oko Leštana za čestice [F4][F8] i ranom subotnjem saobraćaju oko Franše d’Epere za NO2 [F6][F1].",
-        "Ako je pomeraj NO2 saobraćajni signal, najveća promena prikazanih slobodnih mesta, na Parkiralištu \"Donji grad\" sa 23 na 219 [F12], mogla bi pripadati istom jutarnjem kretanju vozila, mada taj izvor ne daje vreme merenja [F11]."
-      ],
-      "questions_sr": [
-        "Da li je Franše d’Epere bila stanica sa najvišim NO2 i u prethodnom označenom satu, ili se vrh premestio između stanica [F6][F7]?",
-        "Da li instrumenti Sensor.Community, njih 45 i primljeni pre 5 min [F10], pokazuju isti pomeraj naniže za čestice kao SEPA maksimumi [F5][F9]?"
-      ],
-      "cites": [
-        "F4",
-        "F46",
-        "F48",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "fable",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261219055324-8",
-      "at": "2026-12-19T05:53:24.528454Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Zajednički pad oko kog su se Posmatrač i Sumnjalo složili ne važi u novom označenom satu: maksimumi čestica pomerili su se naniže, PM10 sa 53 na 41 µg/m³ i PM2.5 sa 51 na 39 µg/m³, dok se maksimum NO2 pomerio u suprotnom smeru, sa 50 na 64 µg/m³. Podela je i prostorna: oba vrha čestica su u Leštanima, gde u blizini živi oko 5 hiljada ljudi, a vrh NO2 je kod Franše d’Epere, gde ih živi oko 28 hiljada. Sumnjalova ograda i dalje stoji, jer su ovo maksimumi preko stanica, a zapis ima 0 dana za poređenje. [F5][F9][F7][F4][F8][F46][F6][F48][F49]",
-      "text_en": "The joint fall Observer and Skeptic agreed on does not hold in the new labelled hour: the particle maxima moved down, PM10 from 53 to 41 µg/m³ [F5] and PM2.5 from 51 to 39 µg/m³ [F9], while the NO2 maximum moved the other way, from 50 to 64 µg/m³ [F7]. The split is also spatial: both particle tops sit at Leštane [F4][F8], where about 5 thousand people live nearby [F46], and the NO2 top sits at Franše d’Epere [F6], where about 28 thousand do [F48]. Skeptic's limit still stands, since these are maxima across stations and the record has 0 days to compare against [F49].",
-      "hypotheses_sr": [
-        "Maksimumi čestica i maksimum NO2 pomerili su se u suprotnim smerovima između ista dva označena sata [F5][F7][F9], pa možda odgovaraju različitim izvorima: nečemu lokalnom oko Leštana za čestice [F4][F8] i ranom subotnjem saobraćaju oko Franše d’Epere za NO2 [F6][F1].",
-        "Ako je pomeraj NO2 saobraćajni signal, najveća promena prikazanih slobodnih mesta, na Parkiralištu \"Donji grad\" sa 23 na 219 [F12], mogla bi pripadati istom jutarnjem kretanju vozila, mada taj izvor ne daje vreme merenja [F11]."
-      ],
-      "questions_sr": [
-        "Da li je Franše d’Epere bila stanica sa najvišim NO2 i u prethodnom označenom satu, ili se vrh premestio između stanica [F6][F7]?",
-        "Da li instrumenti Sensor.Community, njih 45 i primljeni pre 5 min [F10], pokazuju isti pomeraj naniže za čestice kao SEPA maksimumi [F5][F9]?"
-      ],
-      "cites": [
-        "F4",
-        "F46",
-        "F48",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "fable",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261219055324-9",
-      "at": "2026-12-19T05:53:24.528454Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Zajednički pad oko kog su se Posmatrač i Sumnjalo složili ne važi u novom označenom satu: maksimumi čestica pomerili su se naniže, PM10 sa 53 na 41 µg/m³ i PM2.5 sa 51 na 39 µg/m³, dok se maksimum NO2 pomerio u suprotnom smeru, sa 50 na 64 µg/m³. Podela je i prostorna: oba vrha čestica su u Leštanima, gde u blizini živi oko 5 hiljada ljudi, a vrh NO2 je kod Franše d’Epere, gde ih živi oko 28 hiljada. Sumnjalova ograda i dalje stoji, jer su ovo maksimumi preko stanica, a zapis ima 0 dana za poređenje. [F5][F9][F7][F4][F8][F46][F6][F48][F49]",
-      "text_en": "The joint fall Observer and Skeptic agreed on does not hold in the new labelled hour: the particle maxima moved down, PM10 from 53 to 41 µg/m³ [F5] and PM2.5 from 51 to 39 µg/m³ [F9], while the NO2 maximum moved the other way, from 50 to 64 µg/m³ [F7]. The split is also spatial: both particle tops sit at Leštane [F4][F8], where about 5 thousand people live nearby [F46], and the NO2 top sits at Franše d’Epere [F6], where about 28 thousand do [F48]. Skeptic's limit still stands, since these are maxima across stations and the record has 0 days to compare against [F49].",
-      "hypotheses_sr": [
-        "Maksimumi čestica i maksimum NO2 pomerili su se u suprotnim smerovima između ista dva označena sata [F5][F7][F9], pa možda odgovaraju različitim izvorima: nečemu lokalnom oko Leštana za čestice [F4][F8] i ranom subotnjem saobraćaju oko Franše d’Epere za NO2 [F6][F1].",
-        "Ako je pomeraj NO2 saobraćajni signal, najveća promena prikazanih slobodnih mesta, na Parkiralištu \"Donji grad\" sa 23 na 219 [F12], mogla bi pripadati istom jutarnjem kretanju vozila, mada taj izvor ne daje vreme merenja [F11]."
-      ],
-      "questions_sr": [
-        "Da li je Franše d’Epere bila stanica sa najvišim NO2 i u prethodnom označenom satu, ili se vrh premestio između stanica [F6][F7]?",
-        "Da li instrumenti Sensor.Community, njih 45 i primljeni pre 5 min [F10], pokazuju isti pomeraj naniže za čestice kao SEPA maksimumi [F5][F9]?"
-      ],
-      "cites": [
-        "F4",
-        "F46",
-        "F48",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "fable",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261219055324-10",
-      "at": "2026-12-19T05:53:24.528454Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Zajednički pad oko kog su se Posmatrač i Sumnjalo složili ne važi u novom označenom satu: maksimumi čestica pomerili su se naniže, PM10 sa 53 na 41 µg/m³ i PM2.5 sa 51 na 39 µg/m³, dok se maksimum NO2 pomerio u suprotnom smeru, sa 50 na 64 µg/m³. Podela je i prostorna: oba vrha čestica su u Leštanima, gde u blizini živi oko 5 hiljada ljudi, a vrh NO2 je kod Franše d’Epere, gde ih živi oko 28 hiljada. Sumnjalova ograda i dalje stoji, jer su ovo maksimumi preko stanica, a zapis ima 0 dana za poređenje. [F5][F9][F7][F4][F8][F46][F6][F48][F49]",
-      "text_en": "The joint fall Observer and Skeptic agreed on does not hold in the new labelled hour: the particle maxima moved down, PM10 from 53 to 41 µg/m³ [F5] and PM2.5 from 51 to 39 µg/m³ [F9], while the NO2 maximum moved the other way, from 50 to 64 µg/m³ [F7]. The split is also spatial: both particle tops sit at Leštane [F4][F8], where about 5 thousand people live nearby [F46], and the NO2 top sits at Franše d’Epere [F6], where about 28 thousand do [F48]. Skeptic's limit still stands, since these are maxima across stations and the record has 0 days to compare against [F49].",
-      "hypotheses_sr": [
-        "Maksimumi čestica i maksimum NO2 pomerili su se u suprotnim smerovima između ista dva označena sata [F5][F7][F9], pa možda odgovaraju različitim izvorima: nečemu lokalnom oko Leštana za čestice [F4][F8] i ranom subotnjem saobraćaju oko Franše d’Epere za NO2 [F6][F1].",
-        "Ako je pomeraj NO2 saobraćajni signal, najveća promena prikazanih slobodnih mesta, na Parkiralištu \"Donji grad\" sa 23 na 219 [F12], mogla bi pripadati istom jutarnjem kretanju vozila, mada taj izvor ne daje vreme merenja [F11]."
-      ],
-      "questions_sr": [
-        "Da li je Franše d’Epere bila stanica sa najvišim NO2 i u prethodnom označenom satu, ili se vrh premestio između stanica [F6][F7]?",
-        "Da li instrumenti Sensor.Community, njih 45 i primljeni pre 5 min [F10], pokazuju isti pomeraj naniže za čestice kao SEPA maksimumi [F5][F9]?"
-      ],
-      "cites": [
-        "F4",
-        "F46",
-        "F48",
-        "F49",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "fable",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261219054124-0",
-      "at": "2026-12-19T05:41:24.535498Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Posmatračev zajednički pad nose oznake: PM10 sa 55 na 53 µg/m³, PM2.5 sa 53 na 51 µg/m³, NO2 sa 59 na 50 µg/m³. Ali to su pomeranja najviše vrednosti među stanicama, i nijedna činjenica ne kaže da su raniji maksimumi bili na Leštanima ili u Franše d'Epereu, pa pad na određenoj stanici nije pokazan. Ni Povezivačevo 'aktuelno' ne opstaje: SEPA je poslednji put primljena pre 53 min, a Sensor.Community sada broji 45 instrumenata, primljen pre 3 min, dok je mali model dva koraka čestica ocenio sa samo 1/5 za iznenađenje, a zapis ima 0 dana za poređenje. [F5][F9][F7][F4][F6][F8][F2][F10][F50][F49]",
-      "text_en": "Observer's joint fall is carried by the labels: PM10 from 55 to 53 µg/m³ [F5], PM2.5 from 53 to 51 µg/m³ [F9], NO2 from 59 to 50 µg/m³ [F7]. But these are moves of the highest value across stations, and no fact says the earlier maxima sat at Leštane or Franše d'Epere, so a fall at a given station is not shown [F4][F6][F8]. Connector's 'current' does not survive either: SEPA was last received 53 min ago [F2] and Sensor.Community now counts 45 instruments, received 3 min ago [F10], while the two particle steps are rated only 1/5 for surprise by a small model [F50] and the record has 0 days to compare against [F49].",
-      "hypotheses_sr": [
-        "Pad tri maksimuma između oznaka 04:00 i 05:00 može biti promena stanice koja drži vrh, a ne opadanje na bilo kojoj pojedinačnoj stanici; činjenice daju stanicu na vrhu samo za poslednji sat [F4][F5][F6][F7][F8][F9].",
-        "Vrh čestica na Leštanima i vrh NO2 u Franše d'Epereu su različita mesta sa različitim okruženjem, oko 5 hiljada naspram oko 28 hiljada ljudi u krugu od 1 km, pa jedan zajednički uzrok za oba kretanja nije potkrepljen [F4][F6][F46][F48]."
-      ],
-      "questions_sr": [
-        "Koja stanica je držala maksimum PM10 od 55 µg/m³ u satu označenom 04:00 [F5]?",
-        "PM10 i PM2.5 se porede na 31 stanici, a NO2 na 32; koja stanica nedostaje u poređenju čestica [F4][F6][F8]?"
-      ],
-      "cites": [
-        "F10",
-        "F2",
-        "F4",
-        "F49",
-        "F5",
-        "F50",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "fable",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261219054124-1",
-      "at": "2026-12-19T05:41:24.535498Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Posmatračev zajednički pad nose oznake: PM10 sa 55 na 53 µg/m³, PM2.5 sa 53 na 51 µg/m³, NO2 sa 59 na 50 µg/m³. Ali to su pomeranja najviše vrednosti među stanicama, i nijedna činjenica ne kaže da su raniji maksimumi bili na Leštanima ili u Franše d'Epereu, pa pad na određenoj stanici nije pokazan. Ni Povezivačevo 'aktuelno' ne opstaje: SEPA je poslednji put primljena pre 53 min, a Sensor.Community sada broji 45 instrumenata, primljen pre 3 min, dok je mali model dva koraka čestica ocenio sa samo 1/5 za iznenađenje, a zapis ima 0 dana za poređenje. [F5][F9][F7][F4][F6][F8][F2][F10][F50][F49]",
-      "text_en": "Observer's joint fall is carried by the labels: PM10 from 55 to 53 µg/m³ [F5], PM2.5 from 53 to 51 µg/m³ [F9], NO2 from 59 to 50 µg/m³ [F7]. But these are moves of the highest value across stations, and no fact says the earlier maxima sat at Leštane or Franše d'Epere, so a fall at a given station is not shown [F4][F6][F8]. Connector's 'current' does not survive either: SEPA was last received 53 min ago [F2] and Sensor.Community now counts 45 instruments, received 3 min ago [F10], while the two particle steps are rated only 1/5 for surprise by a small model [F50] and the record has 0 days to compare against [F49].",
-      "hypotheses_sr": [
-        "Pad tri maksimuma između oznaka 04:00 i 05:00 može biti promena stanice koja drži vrh, a ne opadanje na bilo kojoj pojedinačnoj stanici; činjenice daju stanicu na vrhu samo za poslednji sat [F4][F5][F6][F7][F8][F9].",
-        "Vrh čestica na Leštanima i vrh NO2 u Franše d'Epereu su različita mesta sa različitim okruženjem, oko 5 hiljada naspram oko 28 hiljada ljudi u krugu od 1 km, pa jedan zajednički uzrok za oba kretanja nije potkrepljen [F4][F6][F46][F48]."
-      ],
-      "questions_sr": [
-        "Koja stanica je držala maksimum PM10 od 55 µg/m³ u satu označenom 04:00 [F5]?",
-        "PM10 i PM2.5 se porede na 31 stanici, a NO2 na 32; koja stanica nedostaje u poređenju čestica [F4][F6][F8]?"
-      ],
-      "cites": [
-        "F10",
-        "F2",
-        "F4",
-        "F49",
-        "F5",
-        "F50",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "fable",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261219054124-2",
-      "at": "2026-12-19T05:41:24.535498Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Posmatračev zajednički pad nose oznake: PM10 sa 55 na 53 µg/m³, PM2.5 sa 53 na 51 µg/m³, NO2 sa 59 na 50 µg/m³. Ali to su pomeranja najviše vrednosti među stanicama, i nijedna činjenica ne kaže da su raniji maksimumi bili na Leštanima ili u Franše d'Epereu, pa pad na određenoj stanici nije pokazan. Ni Povezivačevo 'aktuelno' ne opstaje: SEPA je poslednji put primljena pre 53 min, a Sensor.Community sada broji 45 instrumenata, primljen pre 3 min, dok je mali model dva koraka čestica ocenio sa samo 1/5 za iznenađenje, a zapis ima 0 dana za poređenje. [F5][F9][F7][F4][F6][F8][F2][F10][F50][F49]",
-      "text_en": "Observer's joint fall is carried by the labels: PM10 from 55 to 53 µg/m³ [F5], PM2.5 from 53 to 51 µg/m³ [F9], NO2 from 59 to 50 µg/m³ [F7]. But these are moves of the highest value across stations, and no fact says the earlier maxima sat at Leštane or Franše d'Epere, so a fall at a given station is not shown [F4][F6][F8]. Connector's 'current' does not survive either: SEPA was last received 53 min ago [F2] and Sensor.Community now counts 45 instruments, received 3 min ago [F10], while the two particle steps are rated only 1/5 for surprise by a small model [F50] and the record has 0 days to compare against [F49].",
-      "hypotheses_sr": [
-        "Pad tri maksimuma između oznaka 04:00 i 05:00 može biti promena stanice koja drži vrh, a ne opadanje na bilo kojoj pojedinačnoj stanici; činjenice daju stanicu na vrhu samo za poslednji sat [F4][F5][F6][F7][F8][F9].",
-        "Vrh čestica na Leštanima i vrh NO2 u Franše d'Epereu su različita mesta sa različitim okruženjem, oko 5 hiljada naspram oko 28 hiljada ljudi u krugu od 1 km, pa jedan zajednički uzrok za oba kretanja nije potkrepljen [F4][F6][F46][F48]."
-      ],
-      "questions_sr": [
-        "Koja stanica je držala maksimum PM10 od 55 µg/m³ u satu označenom 04:00 [F5]?",
-        "PM10 i PM2.5 se porede na 31 stanici, a NO2 na 32; koja stanica nedostaje u poređenju čestica [F4][F6][F8]?"
-      ],
-      "cites": [
-        "F10",
-        "F2",
-        "F4",
-        "F49",
-        "F5",
-        "F50",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
     }
   ]
 }
