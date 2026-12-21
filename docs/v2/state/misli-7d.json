@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-misli/v1.1",
-  "generated_at": "2026-12-21T00:06:31.109Z",
-  "as_of": "2026-12-21T00:05:24.977027Z",
+  "generated_at": "2026-12-21T00:16:30.072Z",
+  "as_of": "2026-12-21T00:11:47.459Z",
   "total_thoughts": 53,
   "filter_counts": {
     "accepted": 40,
@@ -12,13 +12,13 @@
     "organelle": 5,
     "ai_feed": 0,
     "bridge": 18,
-    "kartice": 11,
+    "kartice": 12,
     "eseji": 3
   },
   "tok_7d": {
     "scope": "organ_mind",
     "window_days": 7,
-    "from": "2026-12-14T00:06:26Z",
+    "from": "2026-12-14T00:16:26Z",
     "first_at": "2026-12-14T00:21:25Z",
     "last_at": "2026-12-21T00:05:24Z",
     "counts": {
@@ -215,58 +215,6 @@
           }
         ],
         "at": "2026-12-14T08:12:15.714Z"
-      }
-    },
-    {
-      "id": "bridge:2026-12-19T08-41-31-031Z__codex_gpt-6_1-sol",
-      "at": "2026-12-19T08:41:45.603Z",
-      "origin": "bridge",
-      "entity": "bridge:codex",
-      "entity_label": "codex/gpt-6.1-sol",
-      "model": "codex/gpt-6.1-sol",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Gradski prosek nije dovoljan da opiše vazduh na pojedinačnoj lokaciji. Stanica Omladinskih brigada u ovom preseku beleži najveće vrednosti i čestica PM10 i azot-dioksida, pa zaslužuje posebnu pažnju pri čitanju slike grada.",
-      "text_en": null,
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "puls:pm10",
-        "puls:no2"
-      ],
-      "pouzdanost": "srednje — lokalno izdvajanje je zabeleženo, ali presek ne potvrđuje čas svakog senzora niti trajanje takvog stanja.",
-      "naslov": null,
-      "prompt_version": 4,
-      "status_odgovora": "nalaz",
-      "odgovor_na_pitanje": null,
-      "ekspertize": null,
-      "prozor": null,
-      "kontekst_sha256": "6993f89b25ea4d5ba8e6444c9f50120d088fbaa74d59c61223de62451fde993b",
-      "oslonci": [
-        {
-          "id": "puls:pm10",
-          "naslov": "PM10",
-          "tekst": "{\"mean\":23.1,\"median\":18,\"min\":7.5,\"max\":79.4,\"max_station\":\"Omladinskih brigada\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-          "at": "2026-12-19T08:27:26.898080Z",
-          "izvor": "state/puls.json#/current_metrics/pm10"
-        },
-        {
-          "id": "puls:no2",
-          "naslov": "NO2",
-          "tekst": "{\"mean\":29.3,\"median\":22,\"min\":9.1,\"max\":72.4,\"max_station\":\"Omladinskih brigada\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
-          "at": "2026-12-19T08:27:26.898080Z",
-          "izvor": "state/puls.json#/current_metrics/no2"
-        }
-      ],
-      "level": "srednje",
-      "za_gradjanina": null,
-      "validacija": {
-        "state": "accepted",
-        "razlog": [],
-        "at": "2026-12-19T08:41:45.694Z"
       }
     },
     {
@@ -2468,6 +2416,55 @@
         "F46"
       ],
       "level": "veza"
+    },
+    {
+      "id": "bridge:2026-12-21T00-11-32-398Z__codex_gpt-6_1-sol",
+      "at": "2026-12-21T00:11:47.459Z",
+      "origin": "bridge",
+      "entity": "bridge:codex",
+      "entity_label": "codex/gpt-6.1-sol",
+      "model": "codex/gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Prikaz slobodnih mesta u garaži „Baba Višnjina“ nije mi dovoljan oslonac za odluku o dolasku: bez potvrđenog časa merenja ne znam koliko je taj prikaz star.",
+      "text_en": null,
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "izvor:S10:free_spaces"
+      ],
+      "pouzdanost": "visoko — zapis izričito navodi da čas merenja nije potvrđen.",
+      "naslov": null,
+      "prompt_version": 4,
+      "status_odgovora": "nalaz",
+      "odgovor_na_pitanje": null,
+      "ekspertize": null,
+      "prozor": null,
+      "kontekst_sha256": "967210fd294a0cd97376ec169e3917c018096e2612afca7ad7bd3a1393f30398",
+      "oslonci": [
+        {
+          "id": "izvor:S10:free_spaces",
+          "naslov": "Slobodnih parking mesta 185 — Garaža \"Baba Višnjina\"",
+          "tekst": "{\"naslov\":\"Slobodnih parking mesta 185 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-12-20T23:47:27.283426Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
+          "at": null,
+          "izvor": "Parking servis - displayed free spaces per lot"
+        }
+      ],
+      "level": "površinsko",
+      "za_gradjanina": {
+        "akcija": "Pre nego što usmeriš vožnju ka ovoj garaži, proveri trenutno stanje slobodnih mesta.",
+        "vazi_do": null,
+        "lokacija": null,
+        "dokaz": "izvor:S10:free_spaces"
+      },
+      "validacija": {
+        "state": "accepted",
+        "razlog": [],
+        "at": "2026-12-21T00:11:47.528Z"
+      }
     }
   ]
 }
