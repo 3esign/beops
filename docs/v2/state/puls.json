@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-12-21T08:16:26.116406+00:00",
-  "as_of": "2026-12-21T08:07:25.907648Z",
+  "generated_at": "2026-12-21T08:26:26.357469+00:00",
+  "as_of": "2026-12-21T08:17:52.603780Z",
   "city_status": {
     "aqi_us": 53,
     "aqi_us_category": "umeren",
@@ -68,19 +68,19 @@
     },
     "meteo": {
       "temperature": 13.8,
-      "humidity": 60.0,
-      "pressure": 994.0,
-      "wind_speed": 7.9,
+      "humidity": 59.8,
+      "pressure": 994.1,
+      "wind_speed": 8.4,
       "wind_direction": "140.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
       "pm25_mean": 5.3,
-      "pm25_median": 4.3,
-      "pm10_mean": 8.9,
+      "pm25_median": 4.5,
+      "pm10_mean": 9.6,
       "sensors_count": 27,
       "high_humidity_flag": false,
-      "humidity_pct": 60.0,
+      "humidity_pct": 59.8,
       "note_sr": "Građanski optički senzori (5 min) prikazani su odvojeno od referentne državne mreže SEPA (1 h)."
     }
   },
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-21T08:07:25.907648Z"
+        "as_of": "2026-12-21T08:17:52.603780Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-21T08:07:25.907648Z"
+        "as_of": "2026-12-21T08:17:52.603780Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-21T08:07:25.907648Z"
+        "as_of": "2026-12-21T08:17:52.603780Z"
       }
     },
     {
@@ -122,7 +122,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-21T08:07:25.907648Z"
+        "as_of": "2026-12-21T08:17:52.603780Z"
       }
     },
     {
@@ -132,33 +132,40 @@
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2026-12-21T08:07:25.907648Z"
+        "as_of": "2026-12-21T08:17:52.603780Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261221080524-0",
-    "at": "2026-12-21T08:05:24.736826Z",
-    "speaker": "Sumnjalo",
-    "speaker_role": "skeptic",
-    "text_sr": "Odbacujem Connectorove zastarele maksimume: NO2 sada dostiže 59 µg/m³ kod Franše d’Eperea, dok Mostar beleži PM10 od 33 µg/m³ i PM2.5 od 14 µg/m³. Ne mogu ovo nazvati trenutnom izloženošću: prijem je bio pre 17 min, sat izvora zahteva korekciju, a modelovani broj stanovnika u blizini ne meri šta su stanovnici udisali. [F6][F4][F8][F2][F3][F48]",
-    "text_en": "I reject Connector's stale maxima: NO2 now reaches 59 µg/m³ at Franše d’Epere, while Mostar records PM10 at 33 µg/m³ and PM2.5 at 14 µg/m³ [F6][F4][F8]. I cannot call these current exposure: reception was 17 min ago, the source clock needs correction, and nearby modelled population does not measure what residents breathed [F2][F3][F48].",
-    "hypotheses_sr": [],
-    "questions_sr": [],
+    "id": "mind-20261221081725-0",
+    "at": "2026-12-21T08:17:25.121869Z",
+    "speaker": "Povezivač",
+    "speaker_role": "connector",
+    "text_sr": "Maksimum NO2 na stanici Franše d’Epere pomerio se na 59 µg/m³ između oznaka 07:00 i 08:00, a modelovani broj stanovnika u krugu od 1 km oko te stanice iznosi oko 28 hiljada, naspram oko 8 hiljada kod Mostara. Maksimumi PM10 i PM2.5 pomerili su se znatno manje, sa 29 na 33 i sa 13 na 14 µg/m³, pa promena NO2 izgleda izolovana, a ne opšti porast. [F6][F7][F48][F46][F5][F9]",
+    "text_en": "The NO2 maximum at Franše d’Epere moved to 59 µg/m³ between the 07:00 and 08:00 labels [F6][F7], and the modelled population within 1 km of that station is about 28 thousand [F48], against about 8 thousand near Mostar [F46]. The PM10 and PM2.5 maxima shifted much less, from 29 to 33 and from 13 to 14 µg/m³ [F5][F9], so the NO2 change looks isolated rather than a general rise.",
+    "hypotheses_sr": [
+      "Maksimum NO2 na stanici Franše d’Epere [F6][F7] može biti lokalni signal, jer su se maksimumi PM10 i PM2.5 pomerili samo malo [F5][F9]; podaci ne daju raspored saobraćajnica za proveru.",
+      "Sensor.Community sa 9202 vrednosti u poslednjih 6 h [F10] mogao bi da pokaže da li je varijacija čestica prostorno šira nego što obuhvataju 31 stanica SEPA-e [F4], iako ne može da potvrdi signal NO2.",
+      "Modelovani broj stanovnika kod Franše d’Epere [F48] veći je nego kod Mostara [F46], pa bi, ako je signal NO2 stvaran, razlika u izloženosti tu bila važnija; model ne meri izloženost."
+    ],
+    "questions_sr": [
+      "Hoće li sledeći označeni sat SEPA-e zadržati NO2 na Franše d’Epere blizu 59 µg/m³ [F6][F7]?",
+      "Hoće li PM10 i PM2.5 u narednom satu ostati najviši kod Mostara [F4][F8]?"
+    ],
     "cites": [
-      "F2",
-      "F3",
-      "F4",
+      "F46",
       "F48",
+      "F5",
       "F6",
-      "F8"
+      "F7",
+      "F9"
     ]
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-12-21T08:05:24.736826Z",
+    "last_mind_step": "2026-12-21T08:17:25.121869Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-12-21T08:07:25.907648Z"
+    "sensors_as_of": "2026-12-21T08:17:52.603780Z"
   }
 }
