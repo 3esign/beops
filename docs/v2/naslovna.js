@@ -70,6 +70,9 @@
       '.nv-kvorum .bar i{display:block;height:100%}' +
       '.nv-kvorum .dom{display:flex;align-items:center;gap:8px;margin-top:4px}' +
       '.nv-kvorum .dom span:first-child{width:96px}' +
+      '.nv-baric{display:block;padding:10px 12px;margin:0 0 10px;border:1px solid var(--red,#b74732);border-left:4px solid var(--red,#b74732);border-radius:8px;background:var(--wash,#f6f8f7);color:var(--ink,#1f2925);text-decoration:none;font-size:.88rem;line-height:1.45}' +
+      '.nv-baric:hover{text-decoration:underline}' +
+      '.nv-baric b{color:var(--red,#b74732);margin-right:6px}' +
       '.naslovna-v2 .napomena{font-size:.72rem;color:#666;margin-top:10px}';
     document.head.appendChild(s);
   }
@@ -254,10 +257,22 @@
     return box;
   }
 
+  function baricVeza() {
+    const en = (typeof LANG !== 'undefined' && LANG === 'en');
+    const a = el('a', 'nv-baric');
+    a.href = 'baric/';
+    a.appendChild(el('b', null, en ? 'Crisis brief · Barič, Mala Moštanica, Mislođin' : 'Krizni presek · Barič, Mala Moštanica, Mislođin'));
+    a.appendChild(document.createTextNode(en
+      ? 'damage survey, water, Sava oil slick near Makiš, MM3 formaldehyde & upstream gauges →'
+      : 'komisija, voda, mrlja na Savi kod Makiša, formaldehid MM3 i uzvodna Sava →'));
+    return a;
+  }
+
   function napravi(view) {
     if (view.querySelector('section.naslovna-v2') || !ruta()) return; // idempotentno, samo #danas
     if (!data.puls || !data.lite) return;
     const sec = el('section', 'naslovna-v2');
+    sec.appendChild(baricVeza());
     sec.appendChild(el('h2', null, STR.naslov));
     sec.appendChild(gradSada(data.puls));
     const mq = moqliDanas(data.puls);

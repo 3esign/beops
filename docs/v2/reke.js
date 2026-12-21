@@ -26,7 +26,10 @@
       tacaka: 'tačaka',
       poslednja: 'poslednja',
       preuzmi: 'reke 14d (.json)',
-      napomena: 'Kote su u centimetrima po vodomernim letvama stanica; izvor satnih serija je S223, a dnevne temperature vode i 24h promene RHMZ S52.',
+      uzvodnoNaslov: 'Uzvodna Sava (ka Bariču, Makišu i Beogradu)',
+      uzvodnoSub: 'Stanice S52 (RHMZ, dnevno) i S223 (DanubeHIS, satno) poređane nizvodno ka Bariču i vodozahvatu Makiš.',
+      kolStanica: 'Stanica', kolVodostaj: 'Vodostaj', kolPromena: '24 h', kolProtok: 'Protok', kolVoda: 'Voda', kolIzvor: 'Mereno · izvor',
+      napomena: 'Kote su u centimetrima po vodomernim letvama stanica; izvor satnih serija je S223, a dnevne temperature vode, protoka i 24h promene RHMZ S52.',
     },
     en: {
       title: 'Rivers — water level (14 days)',
@@ -39,7 +42,10 @@
       tacaka: 'points',
       poslednja: 'latest',
       preuzmi: 'rivers 14d (.json)',
-      napomena: 'Gauge heights are in centimetres on each station staff; hourly series come from S223 and daily water temperature from RHMZ S52.',
+      uzvodnoNaslov: 'Upstream Sava (toward Barič, Makiš & Belgrade)',
+      uzvodnoSub: 'S52 (RHMZ daily) and S223 (DanubeHIS hourly) stations ordered downstream toward Barič and the Makiš water intake.',
+      kolStanica: 'Station', kolVodostaj: 'Level', kolPromena: '24h', kolProtok: 'Discharge', kolVoda: 'Water', kolIzvor: 'Measured · source',
+      napomena: 'Gauge heights are in centimetres on each station staff; hourly series come from S223 and daily water temperature, discharge and 24h change from RHMZ S52.',
     },
   };
   function L() { return TXT[typeof LANG === 'string' && LANG === 'en' ? 'en' : 'sr']; }
@@ -232,6 +238,39 @@
     });
     block.appendChild(grid);
     block.appendChild(riverChart(stations[activeIdx], chartBox.clientWidth || root.clientWidth || 1000));
+    const up = Array.isArray(data && data.upstream_sava) ? data.upstream_sava : [];
+    if (up.length) {
+      const h3 = el('h3', null, L().uzvodnoNaslov);
+      h3.style.margin = '18px 0 4px';
+      block.appendChild(h3);
+      block.appendChild(el('p', 'sub', L().uzvodnoSub));
+      const tbl = el('table', 'kv');
+      const th = el('thead'), trh = el('tr');
+      for (const h of [L().kolStanica, L().kolVodostaj, L().kolPromena, L().kolProtok, L().kolVoda, L().kolIzvor]) trh.appendChild(el('th', null, h));
+      th.appendChild(trh); tbl.appendChild(th);
+      const tb = el('tbody');
+      const tendSym = { upward: ' ↑', downward: ' ↓', steady: ' →', static: ' →' };
+      const allSava = up.concat(stations.filter(s => s.river === 'Sava'));
+      for (const s of allSava) {
+        const tr = el('tr'), lt = s.latest || {}, rh = s.rhmz || {};
+        const dc = lt.delta_24h_cm != null ? lt.delta_24h_cm : rh.change_cm;
+        const src = lt.sid ? (rh.sid && rh.sid !== lt.sid ? lt.sid + '+' + rh.sid : lt.sid) : (rh.sid || '—');
+        const cells = [
+          s.name,
+          (lt.level_cm != null ? fmtNum(lt.level_cm, 0) + ' cm' : '—') + (tendSym[lt.tendency] || ''),
+          dc != null ? (dc > 0 ? '+' : '') + fmtNum(dc, 0) + ' cm' : '—',
+          rh.discharge_m3s != null ? fmtNum(rh.discharge_m3s, 0) + ' m³/s' : '—',
+          rh.temp_c != null ? fmtNum(rh.temp_c, 1) + ' °C' : '—',
+          (lt.at ? absTime(lt.at) : '—') + ' · ' + src,
+        ];
+        for (const c of cells) tr.appendChild(el('td', null, c));
+        tb.appendChild(tr);
+      }
+      tbl.appendChild(tb);
+      const tw = el('div', 'table-wrap');
+      tw.appendChild(tbl);
+      block.appendChild(tw);
+    }
     block.appendChild(el('p', 'sub', L().napomena));
     block.appendChild(dlRow([['state/reke.json', L().preuzmi]]));
     chartBox.after(block);
