@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-12-21T21:16:26.912774+00:00",
-  "as_of": "2026-12-21T21:07:27.706231Z",
+  "generated_at": "2026-12-21T21:26:26.795248+00:00",
+  "as_of": "2026-12-21T21:17:44.561335Z",
   "city_status": {
     "aqi_us": 103,
     "aqi_us_category": "nezdrav_za_osetljive",
@@ -67,20 +67,20 @@
       "network": "reference"
     },
     "meteo": {
-      "temperature": 12.4,
-      "humidity": 77.1,
+      "temperature": 12.3,
+      "humidity": 77.9,
       "pressure": 992.3,
-      "wind_speed": 2.5,
-      "wind_direction": "134.0"
+      "wind_speed": 2.8,
+      "wind_direction": "40.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
       "pm25_mean": 16.6,
       "pm25_median": 12.8,
-      "pm10_mean": 25.0,
+      "pm10_mean": 25.1,
       "sensors_count": 28,
       "high_humidity_flag": true,
-      "humidity_pct": 77.1,
+      "humidity_pct": 77.9,
       "note_sr": "Vlažnost vazduha ≥ 75 %: niskobudžetni optički senzori bez sušača (SDS011/PMS) u magli i visokoj vlazi sistematski precenjuju čestice."
     }
   },
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-21T21:07:27.706231Z"
+        "as_of": "2026-12-21T21:17:44.561335Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-21T21:07:27.706231Z"
+        "as_of": "2026-12-21T21:17:44.561335Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-21T21:07:27.706231Z"
+        "as_of": "2026-12-21T21:17:44.561335Z"
       }
     },
     {
@@ -122,42 +122,51 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-21T21:07:27.706231Z"
+        "as_of": "2026-12-21T21:17:44.561335Z"
       }
     },
     {
       "aktivnost": "ves_na_terasi",
       "odluka": "OPREZ",
-      "razlog_sr": "Vlaga je 77 % — veš se teško suši napolju.",
+      "razlog_sr": "Vlaga je 78 % — veš se teško suši napolju.",
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2026-12-21T21:07:27.706231Z"
+        "as_of": "2026-12-21T21:17:44.561335Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261221211324-0",
-    "at": "2026-12-21T21:13:24.398337Z",
-    "speaker": "Sumnjalo",
-    "speaker_role": "skeptic",
-    "text_sr": "Odbacujem Connectorovu tvrdnju o opštem padu: maksimum PM2.5 pomerio se sa 101 na 105 µg/m³, dok su maksimumi PM10 i NO2 opali. Takođe smatram da je tvrdnja o razdvojenim maksimumima čestica zastarela: Leštane sada beleži oba maksimuma, što ne dokazuje zajednički uzrok. [F9][F5][F7][F4][F8]",
-    "text_en": "I reject Connector’s blanket decline: the PM2.5 maximum moved from 101 to 105 µg/m³, while the PM10 and NO2 maxima fell [F9][F5][F7]. I also find the claimed separation of particulate peaks obsolete: Leštane now holds both maxima, which does not establish a shared cause [F4][F8].",
-    "hypotheses_sr": [],
-    "questions_sr": [],
+    "id": "mind-20261221212524-0",
+    "at": "2026-12-21T21:25:24.344251Z",
+    "speaker": "Povezivač",
+    "speaker_role": "connector",
+    "text_sr": "Maksimum PM2.5 porastao je sa 101 na 105 µg/m³, dok je maksimum PM10 pao sa 156 na 132, a Leštane sada drži oba maksimuma. To je zajedničko mesto, ali još ne i zajednički uzrok. Beograd na vodi je najniži u oba merenja, iako oko 14 hiljada ljudi živi blizu njega prema oko 5 hiljada blizu Leštana, pa broj stanovnika u blizini ne objašnjava kontrast. Bez zapisa o tome šta je uobičajeno u ovo doba i sa malim modelom koji ove pomake ocenjuje samo sa 2/5 po iznenađenju, sve ovo tretiram kao presek stanja. [F9][F5][F4][F8][F45][F46][F49][F50]",
+    "text_en": "The PM2.5 maximum rose from 101 to 105 µg/m³ while the PM10 maximum fell from 156 to 132 [F9][F5], and Leštane now holds both maxima [F4][F8]. That is a shared place, not yet a shared cause. Beograd na vodi is lowest in both [F4][F8] although about 14 thousand people live near it against about 5 thousand near Leštane [F45][F46], so population nearby does not explain the contrast. With no record of what is usual at this hour [F49] and the small model rating these shifts only 2/5 for surprise [F50], I treat all of this as a snapshot.",
+    "hypotheses_sr": [
+      "U Leštanima je PM2.5 od 105 veliki deo PM10 od 132 [F8][F4]. To bi odgovaralo lokalnom izvoru sitnih čestica pre nego gruboj prašini, a rastući maksimum PM2.5 uz padajući maksimum PM10 ide u istom smeru [F9][F5].",
+      "Maksimum NO2 na Franše d’Eperea (71) nalazi se u mnogo naseljenijem okruženju (oko 28 hiljada ljudi) nego Leštane [F6][F48][F46]. Vrhovi NO2 i čestica zato mogu poticati iz različitih izvora, a Leštane ne nose maksimum NO2 [F6][F8]."
+    ],
+    "questions_sr": [
+      "Da li građanski senzori u blizini Leštana reprodukuju SEPA vrh čestica, sada kada su se javili pre 7 min [F10]?",
+      "Da li Leštane ostaju na vrhu po PM2.5 u sledećem označenom satu, ili se 105 vraća nadole [F8][F9]?"
+    ],
     "cites": [
       "F4",
+      "F45",
+      "F46",
+      "F49",
       "F5",
-      "F7",
+      "F50",
       "F8",
       "F9"
     ]
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-12-21T21:13:24.398337Z",
+    "last_mind_step": "2026-12-21T21:25:24.344251Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-12-21T21:07:27.706231Z"
+    "sensors_as_of": "2026-12-21T21:17:44.561335Z"
   }
 }
