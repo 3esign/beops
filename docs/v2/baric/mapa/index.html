@@ -57,6 +57,17 @@ select{appearance:none;field-sizing:content;max-width:100%;font-weight:750;font-
 .zabrana{display:block;padding:7px 14px 8px;background:var(--red);color:white;text-decoration:none;font-size:clamp(13px,3.95vw,16px)}
 .zabrana span{display:block;font-size:13px}
 .zabrana:focus-visible{outline-color:white}
+.uzivo{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 16px;padding:6px 14px;background:#fff;border-bottom:1px solid var(--line);font-size:14px;line-height:1.35}
+.uzivo .uz{display:inline-flex;align-items:center;gap:6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.uzivo .uz i{width:9px;height:9px;border-radius:50%;background:#2e7d32;animation:puls 2s ease-in-out infinite}
+.uzivo.sumnja .uz i{background:#8a8a8a;animation:none}
+@keyframes puls{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.uzivo .uz i{animation:none}}
+.uzivo small{color:var(--sub);font-size:12px}
+.uzivo .strela{width:14px;height:14px;vertical-align:-2px;margin-right:4px;fill:var(--blue)}
+.uzivo .mraz,.uzivo .staro{color:var(--red)}
+@media(max-width:819px){.uzivo{gap:1px 10px;padding:4px 12px 5px;font-size:13px;line-height:1.3}.uzivo small{font-size:11px}.uzivo>span{display:block;width:100%}.uzivo .uz{width:auto}}
+@media print{.uzivo{display:none!important}}
 .kart-wrap{flex:1;min-height:0;display:flex;flex-direction:column}
 .karta{background:#eff1e9;position:relative;overflow:hidden;touch-action:none;user-select:none;flex:1;min-height:0}
 body:not(.js) .karta{display:none}
@@ -199,6 +210,7 @@ summary:after{content:"+"}details[open]>summary:after{content:"−"}
 <nav class="jez" aria-label="Jezik"><a href="" hreflang="sr-Latn" lang="sr-Latn" aria-current="page">SR</a><a href="en/" hreflang="en" lang="en">EN</a><a href="zh/" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="de/" hreflang="de" lang="de">DE</a></nav></header>
 <a class="zabrana" href="#zabrana" data-panel="zabrana"><strong>Crvena zona u Bariču · Ulazak zabranjen</strong>
 <span>Granica nije objavljena. Objava 21.12.2026. · presek 22.12.2026. ›</span></a>
+<div id="uzivo" class="uzivo" data-b="../" aria-label="Uživo: Sava, vetar, temperatura i zvanični izvori, isto kao na Barič Live" hidden></div>
 <section class="kart-wrap" aria-label="Mapa i vodič">
 <div class="karta" id="kw">
 <svg id="karta" xmlns="http://www.w3.org/2000/svg" role="application" aria-label="Mapa Bariča i okoline">
@@ -685,6 +697,83 @@ new ResizeObserver(()=>{
  proslavel=v;
 }).observe(S);
 desktop.addEventListener('change',promeni);
+// Ugrađena u Barič Live: veze napolje (izvor, telefon, jezik, Live) otvaraju se preko cele strane, ne u okviru.
+if(window.top!==window)for(const a of D.querySelectorAll('a[href]'))if(!a.getAttribute('href').startsWith('#'))a.target='_top';
+uzivo();
+// Uživo: isti BEOPS JSON ugovori i isto pravilo izbora stanica kao Barič Live; samo lokalni relativni putevi.
+// Šta se ne učita je NEPOZNATO, nikad „u redu“.
+function uzivo(){
+ const Z=document.getElementById('uzivo');
+ if(!Z||typeof fetch!=='function'||location.protocol==='file:')return;
+ const B=Z.dataset.b,DOZ=['dezurni.json','../state/reke.json','../state/puls.json','../state/mapa.json'];
+ const OD=[t('severa'),t('severoistoka'),t('istoka'),t('jugoistoka'),t('juga'),t('jugozapada'),t('zapada'),t('severozapada')];
+ const KA=[t('jugu'),t('jugozapadu'),t('zapadu'),t('severozapadu'),t('severu'),t('severoistoku'),t('istoku'),t('jugoistoku')];
+ function jf(rel){return DOZ.includes(rel)?fetch(B+rel,{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json();}):Promise.reject('putanja');}
+ const ZAREZ=/^(sr|de)/.test(D.documentElement.lang);
+ function br(x,d){const s=d==null?String(Math.round(x)):Number(x).toFixed(d);return(ZAREZ?s.replace('.',','):s).replace('-','−');}
+ function h(at){const u=String(at||'');return u.length>=16?u.slice(11,16)+' UTC':'—';}
+ function sati(at){const s=(Date.now()-Date.parse(at))/36e5;return isNaN(s)?1e9:s;}
+ function staro(at,lim){const s=sati(at);return s>lim?' <b class="staro">'+esc(t('staro: pre {s} h').replace('{s}',s>=1e8?'?':Math.floor(s)))+'</b>':'';}
+ function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ function stavka(k,html){return '<span class="u-'+k+'">'+html+'</span>';}
+ function sava(r){
+  const sve=[].concat(r&&r.upstream_sava||[],r&&r.stations||[]),st=sve.find(x=>x&&x.name==='Beljin (Sava)'),lt=st&&st.latest;
+  if(!lt||lt.level_cm==null)return stavka('sava',esc(t('Sava kod Beljina'))+': <b>'+esc(t('nepoznato'))+'</b>');
+  const d=lt.delta_24h_cm,str=d==null?'':d>0?' ↑':d<0?' ↓':' →';
+  return stavka('sava',esc(t('Sava kod Beljina'))+': <b>'+br(lt.level_cm)+' cm'+str+'</b>'+(d!=null?' ('+(d>0?'+':'')+br(d)+' cm / 24 h)':'')
+   +' <small>'+esc(t('mereno {h}').replace('{h}',h(lt.at)))+'</small>'+staro(lt.at,12));
+ }
+ function meteo(pu,ma){
+  let temp=null,wspd=null,wdeg=null,at=null;
+  for(const st of (ma&&ma.stations)||[]){
+   if(!st||st.cls!=='meteo')continue;
+   const rm={};for(const r of st.r||[])if(r&&r.s==='observed')rm[r.p]=r;
+   const kos=st.n==='Košutnjak';if(!kos&&st.sid!=='S03')continue;
+   if(temp==null&&rm.temperature&&rm.temperature.v!=null){temp=+rm.temperature.v;at=at||rm.temperature.t;}
+   if(wdeg==null&&rm.wind_direction&&rm.wind_direction.v!=null&&(!kos||rm.wind_direction.u==='deg'))wdeg=+rm.wind_direction.v;
+   if(wspd==null&&rm.wind_speed&&rm.wind_speed.v!=null){const v=+rm.wind_speed.v;wspd=(!kos&&rm.wind_speed.u==='kt')?Math.round(v*5.144)/10:v;}
+  }
+  const pm=pu&&pu.current_metrics&&pu.current_metrics.meteo;
+  if(pm){
+   if(temp==null&&pm.temperature!=null)temp=+pm.temperature;
+   if(wspd==null&&pm.wind_speed!=null)wspd=+pm.wind_speed;
+   if(wdeg==null&&pm.wind_direction!=null&&!isNaN(+pm.wind_direction))wdeg=+pm.wind_direction;
+   at=at||pu.as_of;
+  }
+  let v;
+  if(wspd!=null&&wdeg!=null&&!isNaN(wdeg)){
+   const dg=((wdeg%360)+360)%360,ix=Math.floor((dg+22.5)/45)%8;
+   v='<svg class="strela" viewBox="-8 -8 16 16" style="transform:rotate('+Math.round(dg+180)+'deg)" aria-hidden="true"><path d="M0-7 5 5 0 2-5 5Z"/></svg>'
+    +esc(t('Vetar sa {od}, {v} m/s').replace('{od}',OD[ix]).replace('{v}',br(wspd,1)))+': '
+    +esc(t('vazduh i prašina sa šuta idu ka {ka}').replace('{ka}',KA[ix]));
+  }else v=esc(t('Vetar: pravac nije očitan'));
+  let m;
+  if(temp==null)m='<b>'+esc(t('Temperatura: nepoznato'))+'</b>';
+  else if(temp<=0)m='<b class="mraz">'+br(temp,1)+' °C · '+esc(t('MRAZ: zaštitite cisterne, rezervoare i cevi'))+'</b>';
+  else if(temp<=3)m='<b class="mraz">'+br(temp,1)+' °C · '+esc(t('blizu mraza'))+'</b>';
+  else m='<b>'+br(temp,1)+' °C</b> · '+esc(t('iznad nule'));
+  return stavka('vetar',v)+stavka('temp',m+' <small>'+esc(t('mereno {h}').replace('{h}',h(at)))+' · '+esc(t('Beograd, ~16–18 km od Bariča'))+'</small>'+staro(at,3));
+ }
+ function dezurni(j){
+  if(!j||!j.provereno_utc)return stavka('dez','<b>'+esc(t('Zvanični izvori: NEPOZNATO'))+'</b>');
+  const o=j.odgovorilo_izvora||0,u=j.ukupno_izvora||5,sv=' <small>'+esc(t('provereno {h}').replace('{h}',h(j.provereno_utc)))+'</small>'+staro(j.provereno_utc,14);
+  if(j.presuda==='bez promene')return stavka('dez',esc(t('Zvanični izvori {o}/{u}: nema nove objave').replace('{o}',o).replace('{u}',u))+sv);
+  if(j.presuda==='NOVO')return stavka('dez','<b>'+esc(t('Nova zvanična objava čeka proveru'))+'</b>'+sv);
+  return stavka('dez','<b>'+esc(t('Zvanični izvori: NEPOZNATO'))+'</b> ('+o+'/'+u+')'+sv);
+ }
+ function osvezi(){
+  Promise.allSettled(DOZ.map(jf)).then(rs=>{
+   const [dz,rk,pu,ma]=rs.map(r=>r.status==='fulfilled'?r.value:null);
+   const sat=new Date().toTimeString().slice(0,5);
+   if(!dz&&!rk&&!pu&&!ma){Z.classList.add('sumnja');Z.innerHTML='<b class="uz"><i></i>'+esc(t('Uživo'))+'</b>'+stavka('dez',esc(t('Podaci uživo se trenutno ne učitavaju. To znači nepoznato, ne „u redu“.')));Z.hidden=false;return;}
+   Z.innerHTML='<b class="uz" title="'+esc(t('osveženo {h}').replace('{h}',sat))+'"><i></i>'+esc(t('Uživo'))+'</b>'+sava(rk)+meteo(pu,ma)+dezurni(dz);
+   Z.classList.toggle('sumnja',!!Z.querySelector('.staro')||[dz,rk,pu,ma].some(x=>!x));
+   Z.hidden=false;
+  });
+ }
+ osvezi();
+ setInterval(()=>{if(document.visibilityState!=='hidden')osvezi();},300000);
+}
 })();
 </script>
 </body></html>
