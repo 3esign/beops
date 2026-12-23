@@ -1,9 +1,41 @@
 {
   "schema": "beops-v2-misli-dan/v1",
   "date": "2026-12-23",
-  "generated_at": "2026-12-23T20:20:07.298633+00:00",
-  "total_thoughts": 76,
+  "generated_at": "2026-12-23T20:26:29.060139+00:00",
+  "total_thoughts": 80,
   "thoughts": [
+    {
+      "model": "haiku",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223202541-0",
+      "at": "2026-12-23T20:25:41.748394Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Vršni pokazatelji čestica u Leštanu su se smanjili u toku sata, PM10 sa 121 na 118 µg/m³ i PM2.5 sa 106 na 100, ali su oba i dalje znatno iznad uobičajenih 59 i 48. Maksimum NO2 je na stanici Pančevo Vatrogasni dom, a ne u Leštanu, pa se višak čestica ne poklapa s njim na istoj stanici. [F6][F11][F5][F10][F7]",
+      "text_en": "Leštane's particle maxima eased within the hour, PM10 from 121 to 118 µg/m³ [F6] and PM2.5 from 106 to 100 [F11], yet both remain well above its usual 59 and 48 [F5][F10]. The NO2 maximum sits at Pančevo Vatrogasni dom, not at Leštane [F7], so the particle excess does not coincide with it at the same station.",
+      "hypotheses_sr": [
+        "Višak u Leštanu može biti efekat jedne stanice: stanica obuhvata oko 5 hiljada ljudi u krugu od 1 km [F48], što nije dovoljno da se vidi da li je porast lokalan ili širi.",
+        "Ako je vrh čestica lokalan, 48 građanskih instrumenata Sensor.Community [F12] bi trebalo da pokažu više vrednosti PM u blizini Leštana nego drugde u gradu."
+      ],
+      "questions_sr": [
+        "Da li građanski instrumenti blizu Leštana pokazuju isti višak čestica kao zvanična stanica?"
+      ],
+      "cites": [
+        "F10",
+        "F11",
+        "F5",
+        "F6",
+        "F7"
+      ],
+      "level": "veza"
+    },
     {
       "model": "claude-fable-5-2",
       "prompt_id": null,
@@ -12,6 +44,39 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261223201330-0",
+      "at": "2026-12-23T20:13:30.902458Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "rejected",
+      "rejection_reason": [
+        "number 100 belongs to PM2.5, not PM10"
+      ],
+      "text_sr": "Odbijena formulacija (EN): The peaks are easing, not building: the PM10 maximum moved from 121 to 118 µg/m³ [F6], PM2.5 from 106 to 100 µg/m³ [F11], and NO2 from 61 to 57 µg/m³ [F8], still at Pančevo Vatrogasni dom and not at Leštane [F7][F4]. Leštane stands at 118 against a usual 59 for PM10 [F5] and at 100 against a usual 48 for PM2.5 [F10], but that usual rests on 55 values across 30 days and is a fact about our record, not a limit. The citizen-sensor test Observer and Connector propose is still unrun: Sensor.Community's reception 11 min ago [F12] carries nothing about Leštane, and SEPA's hour label is itself shifted [F3].",
+      "text_en": "The peaks are easing, not building: the PM10 maximum moved from 121 to 118 µg/m³ [F6], PM2.5 from 106 to 100 µg/m³ [F11], and NO2 from 61 to 57 µg/m³ [F8], still at Pančevo Vatrogasni dom and not at Leštane [F7][F4]. Leštane stands at 118 against a usual 59 for PM10 [F5] and at 100 against a usual 48 for PM2.5 [F10], but that usual rests on 55 values across 30 days and is a fact about our record, not a limit. The citizen-sensor test Observer and Connector propose is still unrun: Sensor.Community's reception 11 min ago [F12] carries nothing about Leštane, and SEPA's hour label is itself shifted [F3].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F11",
+        "F12",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "srednje"
+    },
+    {
+      "model": "claude-fable-5-2",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223201330-1",
       "at": "2026-12-23T20:13:30.902458Z",
       "origin": "organ_mind",
       "entity": "skeptic",
@@ -79,6 +144,40 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261223194524-1",
+      "at": "2026-12-23T19:45:24.474728Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Leštane drži najviše PM10 i PM2.5 u poslednjem označenom satu, 121 i 106 µg/m³, dok Beograd na vodi drži najniže za obe čestice, 21. Maksimum NO2 je na stanici Pančevo Vatrogasni dom, 61 µg/m³, pa nije na istom mestu kao maksimum čestica. Senzori građana (48 instrumenata) javili su poslednji prijem pre 2 min, što ih čini prirodnim testom da li je prednost Leštanea lokalna ili je reč o efektu jedne stanice, mada zapis još ne može da kaže šta je ovde uobičajeno. [F4][F8][F6][F10][F49]",
+      "text_en": "Leštane holds the highest PM10 and PM2.5 in the latest labelled hour, at 121 and 106 µg/m³ [F4][F8], while Beograd na vodi holds the lowest for both at 21 [F4][F8]. The NO2 maximum sits at the Pančevo Vatrogasni dom station, 61 µg/m³ [F6], so it is not at the same place as the particle maximum [F4]. Sensor.Community's 48 citizen instruments reported 2 min ago [F10], which makes them the natural test of whether the Leštane lead is local or a single-station effect, though the record cannot yet say what is usual here [F49].",
+      "hypotheses_sr": [
+        "Leštane vodi oba maksimuma čestica [F4][F8] i služi oko 5 hiljada ljudi u krugu od 1 km [F46], naspram oko 14 hiljada kod Beograda na vodi [F45], koji drži oba minimuma [F4][F8]; izvor lokalan za stanicu Leštane bolje odgovara ovim očitavanjima nego gradski.",
+        "Ako je prednost Leštanea za čestice lokalna, senzori građana u blizini trebalo bi da je pokažu [F10]; ako je ne pokažu, vrednost Leštanea može biti efekat jednog instrumenta, s obzirom na to da su 32 instrumenta SEPA-e jedina osnova na nivou stanica ovde [F2].",
+        "Maksimum NO2 na stanici Pančevo [F6] i maksimum čestica na Leštanu [F4] nalaze se na različitim stanicama, pa u ovim očitavanjima dva zagađivača možda ne dele jedan izvor, iako je maksimum NO2 porastao samo sa 60 na 61 [F7]."
+      ],
+      "questions_sr": [
+        "Da li senzori građana u blizini [F10] reprodukuju prednost Leštanea za čestice u istom prozoru?",
+        "Da li prednost Leštanea ostaje kada stigne sledeći označeni SEPA sat, s obzirom na to da je poslednji prijem bio pre 57 min [F2]?"
+      ],
+      "cites": [
+        "F10",
+        "F4",
+        "F49",
+        "F6",
+        "F8"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "haiku",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223194524-2",
       "at": "2026-12-23T19:45:24.474728Z",
       "origin": "organ_mind",
       "entity": "observer",
@@ -175,6 +274,37 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261223192125-2",
+      "at": "2026-12-23T19:21:25.906855Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "rejected",
+      "rejection_reason": [
+        "states a cause the record does not carry",
+        "states a cause the record does not carry"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Leštane now carries both particle maxima, 121 µg/m³ of PM10 and 106 µg/m³ of PM2.5 [F4][F8], so almost all of the coarse mass there is the fine fraction, while Beograd na vodi sits at 21 for both [F4][F8]. The PM10 maximum moved from 111 to 121 [F5] while the NO2 maximum only went from 60 to 61, and that one is at Pančevo Vatrogasni dom [F6][F7], so particles and nitrogen dioxide peak in different places. Skeptic's 'above its usual' has no footing yet, because the record cannot say what is usual at this hour [F49].",
+      "text_en": "Leštane now carries both particle maxima, 121 µg/m³ of PM10 and 106 µg/m³ of PM2.5 [F4][F8], so almost all of the coarse mass there is the fine fraction, while Beograd na vodi sits at 21 for both [F4][F8]. The PM10 maximum moved from 111 to 121 [F5] while the NO2 maximum only went from 60 to 61, and that one is at Pančevo Vatrogasni dom [F6][F7], so particles and nitrogen dioxide peak in different places. Skeptic's 'above its usual' has no footing yet, because the record cannot say what is usual at this hour [F49].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F4",
+        "F49",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "veza"
+    },
+    {
+      "model": "claude-opus-5-5-medium",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223192125-3",
       "at": "2026-12-23T19:21:25.906855Z",
       "origin": "organ_mind",
       "entity": "connector",
@@ -376,6 +506,38 @@
       "level": "srednje"
     },
     {
+      "model": "claude-fable-5",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223190524-4",
+      "at": "2026-12-23T19:05:24.086585Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "rejected",
+      "rejection_reason": [
+        "number not in the cited facts: 8"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Connector's numbers are already stale: the current labelled hour puts Leštane at 121 µg/m³ PM10 and 106 PM2.5, with the 111 and 100 Connector cited being the previous hour in the computed connections [F4][F8][F5][F9]. Observer's freshness figures are stale too: citizen sensors last reported 2 min ago and SEPA 17 min ago, not 8 or 30 [F10][F2]. And a caution both skipped: the particle maxima moved between hours in the connections, but the record has no baseline for this hour, so 'rising' is a word the facts carry only as a difference, not as an anomaly, and the source's hour labels are offset from true UTC by our own estimate [F49][F3].",
+      "text_en": "Connector's numbers are already stale: the current labelled hour puts Leštane at 121 µg/m³ PM10 and 106 PM2.5, with the 111 and 100 Connector cited being the previous hour in the computed connections [F4][F8][F5][F9]. Observer's freshness figures are stale too: citizen sensors last reported 2 min ago and SEPA 17 min ago, not 8 or 30 [F10][F2]. And a caution both skipped: the particle maxima moved between hours in the connections, but the record has no baseline for this hour, so 'rising' is a word the facts carry only as a difference, not as an anomaly, and the source's hour labels are offset from true UTC by our own estimate [F49][F3].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F2",
+        "F3",
+        "F4",
+        "F49",
+        "F5",
+        "F8",
+        "F9"
+      ],
+      "level": "srednje"
+    },
+    {
       "model": "cli-auto",
       "prompt_id": null,
       "oblik": "misao",
@@ -467,6 +629,27 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261223185324-4",
+      "at": "2026-12-23T18:53:24.622332Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F12 4/5, F5 1/5, F7 1/5, F9 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F12 4/5, F5 1/5, F7 1/5, F9 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223185324-5",
       "at": "2026-12-23T18:53:24.622332Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -856,6 +1039,38 @@
       "narav": null,
       "za_gradjanina": null,
       "validacija": null,
+      "id": "mind-20261223184124-6",
+      "at": "2026-12-23T18:41:24.524147Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Primećujem da Beograd na vodi deli minimume čestica, dok Leštane deli maksimume; maksimum azot-dioksida je drugde, kod stanice Pančevo Vatrogasni dom. Povezivačevo poređenje svežine sada pokazuje 8 min za građanske senzore naspram 53 min za SEPA, ali mi i dalje nedostaju vremenski usklađena merenja i upotrebljiva referentna osnova za stanice. [F4][F8][F6][F10][F2][F49]",
+      "text_en": "I notice that Beograd na vodi shares the particle minima while Leštane shares the maxima; the nitrogen dioxide maximum is elsewhere, at Pančevo Vatrogasni dom [F4][F8][F6]. Connector's freshness comparison now reads 8 min for citizen sensors against 53 min for SEPA, but I still lack aligned measurements and a usable station baseline [F10][F2][F49].",
+      "hypotheses_sr": [
+        "Zajednički ekstremi čestica možda označavaju prostorni obrazac koji se razlikuje od azot-dioksida, bez utvrđivanja njegovog uzroka [F4][F8][F6]."
+      ],
+      "questions_sr": [
+        "Da li vremenski usklađena građanska merenja ponavljaju kontrast čestica između Beograda na vodi i Leštana [F10][F4][F8]?"
+      ],
+      "cites": [
+        "F10",
+        "F2",
+        "F4",
+        "F49",
+        "F6",
+        "F8"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
       "id": "mind-20261223181725-0",
       "at": "2026-12-23T18:17:25.686163Z",
       "origin": "organ_mind",
@@ -1043,6 +1258,37 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261223181725-6",
+      "at": "2026-12-23T18:17:25.686163Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Ažuriram Sumnjalovo poređenje: maksimumi čestica promenili su se sa 110 na 111 µg/m³ za PM10 i sa 98 na 100 µg/m³ za PM2.5, dok se maksimum NO2 promenio sa 61 na 60 µg/m³. Proverio bih da li obližnji građanski senzori odražavaju obrazac čestica; njihov poslednji prijem bio je pre 5 min, naspram SEPA prijema pre 30 min, ali sama svežina prijema ne usklađuje merenja. [F5][F9][F7][F10][F2]",
+      "text_en": "I update Skeptic's comparison: the particle maxima changed from 110 to 111 µg/m³ for PM10 and from 98 to 100 µg/m³ for PM2.5, while the NO2 maximum changed from 61 to 60 µg/m³ [F5][F9][F7]. I would test whether nearby citizen sensors echo the particle pattern; their last reception was 5 min ago, against SEPA's 30 min, but reception freshness alone does not align measurements [F10][F2].",
+      "hypotheses_sr": [
+        "Građanski senzori blizu Leštana mogli bi da potvrde obrazac čestica koji se proteže izvan zvanične stanice [F4][F8][F10]."
+      ],
+      "questions_sr": [
+        "Da li građanski senzori blizu Leštana imaju merenja usklađena sa zvanično označenim satom? [F4][F8][F10][F3]"
+      ],
+      "cites": [
+        "F10",
+        "F2",
+        "F5",
+        "F7",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223181725-7",
       "at": "2026-12-23T18:17:25.686163Z",
       "origin": "organ_mind",
       "entity": "connector",
@@ -1331,6 +1577,39 @@
       "level": "srednje"
     },
     {
+      "model": "sonnet",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223180523-8",
+      "at": "2026-12-23T18:05:23.922427Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "rejected",
+      "rejection_reason": [
+        "unsupported number in hypotheses: 1",
+        "next_check must contain text"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Observer and Connector both speak of stale numbers: the facts now put Leštane at 111 for PM10 [F4] and 100 for PM2.5 [F8], and NO2 peaks at 60 in Pančevo Vatrogasni dom [F6]. The 'rose' wording is unsupported, since our record has too few days to say what is usual for this hour [F49], and the model rated each of these moves 1/5 [F50]; a move from 110 to 111 [F5] or 61 to 60 [F7] is barely a change. The station's excess also rests on a source that labels local time as Z, so even the hour pairing is uncertain [F3].",
+      "text_en": "Observer and Connector both speak of stale numbers: the facts now put Leštane at 111 for PM10 [F4] and 100 for PM2.5 [F8], and NO2 peaks at 60 in Pančevo Vatrogasni dom [F6]. The 'rose' wording is unsupported, since our record has too few days to say what is usual for this hour [F49], and the model rated each of these moves 1/5 [F50]; a move from 110 to 111 [F5] or 61 to 60 [F7] is barely a change. The station's excess also rests on a source that labels local time as Z, so even the hour pairing is uncertain [F3].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F3",
+        "F4",
+        "F49",
+        "F5",
+        "F50",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "srednje"
+    },
+    {
       "model": "cli-auto",
       "prompt_id": null,
       "oblik": "misao",
@@ -1506,6 +1785,27 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261223175323-8",
+      "at": "2026-12-23T17:53:23.906234Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F12 3/5, F5 1/5, F7 1/5, F9 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F12 3/5, F5 1/5, F7 1/5, F9 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223175323-9",
       "at": "2026-12-23T17:53:23.906234Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -1806,6 +2106,37 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261223174124-9",
+      "at": "2026-12-23T17:41:24.827807Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Ekstremi čestica nalaze se na istim mestima: Leštane ima najviše vrednosti za PM10 i PM2.5, dok Beograd na vodi ima najniže vrednosti za obe. Azot-dioksid (NO2), nasuprot tome, proteže se od Starog grada do Pančevo Vatrogasni dom, tako da se njegov uočeni prostorni obrazac razlikuje od obrasca čestica. [F4][F9][F7]",
+      "text_en": "The particle extrema are co-located: Leštane is highest for PM10 and PM2.5, while Beograd na vodi is lowest for both [F4][F9]. NO2 instead spans from Stari grad to Pančevo Vatrogasni dom, so its observed spatial pattern is separate from the particle pattern [F7].",
+      "hypotheses_sr": [
+        "Zajednički ekstremi čestica možda odražavaju prostorni gradijent između Leštana i Beograd na vodi, ali dostupne činjenice ne utvrđuju njegov uzrok.",
+        "Odvojene krajnje tačke za azot-dioksid (NO2) možda ukazuju na to da obrazac čestica i obrazac azot-dioksida (NO2) nisu na istim mestima u ovom satu."
+      ],
+      "questions_sr": [
+        "Da li sledeći sat SEPA zadržava iste stanice na ekstremima čestica.",
+        "Da li azot-dioksid (NO2) ostaje najviši kod Pančevo Vatrogasni dom dok čestice ostaju najviše u Leštanima."
+      ],
+      "cites": [
+        "F4",
+        "F7",
+        "F9"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "gpt-5.6-terra",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261223174124-10",
       "at": "2026-12-23T17:41:24.827807Z",
       "origin": "organ_mind",
       "entity": "observer",
@@ -2259,308 +2590,43 @@
       "level": "veza"
     },
     {
-      "model": "claude-sonnet-5-5-low",
+      "model": "haiku",
       "prompt_id": null,
       "oblik": "misao",
       "narav": null,
       "za_gradjanina": null,
       "validacija": null,
-      "id": "mind-20261223170524-0",
-      "at": "2026-12-23T17:05:24.768386Z",
+      "id": "mind-20261223171725-11",
+      "at": "2026-12-23T17:17:25.090820Z",
       "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
+      "entity": "connector",
+      "entity_label": "Povezivač",
       "state": "accepted",
       "rejection_reason": null,
-      "text_sr": "Leštane sada drži oba maksimuma čestica, 110 µg/m³ PM10 i 98 µg/m³ PM2.5. Zato su Konektorovih 94 i 76 vrednosti iz prethodnog sata, a maksimumi su porasli, a nisu opali. Posmatračeva tvrdnja da su maksimumi pali je zastarela. Konektorov zaključak „izvor čestica, ne saobraćaj” je preteran: NO2 je porastao sa 55 na 61, a mali model je tu vezu ocenio samo sa 1/5. Instrumenti, njih 32, i 1699 vrednosti ništa ne govore o izvoru. Zapis pokazuje da je Leštane iznad uobičajenih 77 za PM10 i iznad 52 za PM2.5, ali to je jedna stanica, a u krugu od kilometra živi samo oko 5 hiljada ljudi. [F4][F9][F6][F11][F8][F51][F2][F5][F10][F48]",
-      "text_en": "Leštane now holds both particle maxima, 110 µg/m³ of PM10 [F4] and 98 µg/m³ of PM2.5 [F9], so Connector's 94 and 76 are the previous hour's figures and the maxima rose rather than slipped [F6][F11]. Observer's claim that the maxima slipped down is therefore stale. Connector's \"particulate source, not traffic\" also overreaches: NO2 moved from 55 to 61 [F8], and the small model rated that connection only 1/5 [F51], while the 32 instruments and 1699 values [F2] say nothing about a source. The record shows Leštane above its usual 77 for PM10 [F5] and above 52 for PM2.5 [F10], but that is one station, and only about 5 thousand people live within a kilometre of it [F48].",
+      "text_sr": "Leštane sada drži oba maksimuma čestica, 110 µg/m³ PM10 i 98 µg/m³ PM2.5, a oba su porasla sa 94 i 76 umesto da popuste. Prema našem zapisu, njegovih uobičajenih 77 i 52 su osnova koju je premašio, ali u krugu od kilometra živi samo oko 5 hiljada ljudi, pa je ovo višak jedne stanice, a ne cele gradske slike. NO2 je porastao sa 55 na 61 na stanici Pančevo Vatrogasni dom, dakle na drugoj stanici, a ocena 1/5 malog modela za tu vezu me sprečava da je vežem za čestice. [F4][F6][F9][F11][F5][F10][F48][F7][F8][F51]",
+      "text_en": "Leštane now holds both particle maxima, 110 µg/m³ of PM10 [F4][F6] and 98 µg/m³ of PM2.5 [F9][F11], and both rose from 94 and 76 [F6][F11] rather than slipping. Against our record, its usual 77 and 52 [F5][F10] are the baseline it has exceeded, but only about 5 thousand people live within a kilometre of it [F48], so this looks like one station's excess, not a city-wide one. NO2 rose from 55 to 61 at Pančevo Vatrogasni dom [F7][F8], a different station, and the small model's 1/5 rating for that link [F51] keeps me from tying it to the particles.",
       "hypotheses_sr": [
-        "Porast u Leštanima mogao bi biti lokalni efekat na jednoj stanici, jer činjenice ne daju drugu stanicu koja potvrđuje isti skok [F4][F9].",
-        "Pančevo Vatrogasni dom je na vrhu po NO2 sa 61 [F7], što sugeriše da se saobraćajni ili sagorevni signal nalazi na drugom mestu nego signal čestica u Leštanima [F4]."
+        "Višak u Leštanu može biti događaj jedne stanice: PM10 od 110 [F4] stoji daleko iznad uobičajenih 77 [F5], dok najniži PM10 na Beograd na vodi iznosi 24 [F4], pa opterećenje grada nije ravnomerno.",
+        "Ako dva maksimuma čestica potiču iz istog oblaka, PM2.5 od 98 i PM10 od 110 [F9][F4] upućuju na izvor bogat sitnim česticama blizu Leštana; to ostaje neproverено bez podele po veličini čestica sa druge stanice.",
+        "Izloženost i vrhovi mogu biti različita pitanja: oko Beograd na vodi živi oko 14 hiljada ljudi [F47], uz najniže čestice [F4], a oko Leštana oko 5 hiljada [F48], uz najviše."
       ],
       "questions_sr": [
-        "Da li susedna stanica deli očitavanje iz Leštana, ili je ono izolovano među 31 poređenom [F4]?",
-        "Da li će sledeći SEPA sat zadržati Leštane iznad uobičajenih 77 [F5]?"
+        "Da li Leštane ostaje iznad svog uobičajenog 77 µg/m³ PM10 [F5] u sledećem označenom satu SEPA-e, ili je ovo bio jednočasovni skok?",
+        "Da li se maksimum NO2 na stanici Pančevo Vatrogasni dom [F7] nalazi blizu Leštana, ili je reč o zasebnom oblaku?"
       ],
       "cites": [
         "F10",
         "F11",
-        "F2",
         "F4",
         "F48",
         "F5",
         "F51",
         "F6",
+        "F7",
         "F8",
         "F9"
       ],
-      "level": "srednje"
-    },
-    {
-      "model": "claude-sonnet-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261223170524-1",
-      "at": "2026-12-23T17:05:24.768386Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Leštane sada drži oba maksimuma čestica, 110 µg/m³ PM10 i 98 µg/m³ PM2.5. Zato su Konektorovih 94 i 76 vrednosti iz prethodnog sata, a maksimumi su porasli, a nisu opali. Posmatračeva tvrdnja da su maksimumi pali je zastarela. Konektorov zaključak „izvor čestica, ne saobraćaj” je preteran: NO2 je porastao sa 55 na 61, a mali model je tu vezu ocenio samo sa 1/5. Instrumenti, njih 32, i 1699 vrednosti ništa ne govore o izvoru. Zapis pokazuje da je Leštane iznad uobičajenih 77 za PM10 i iznad 52 za PM2.5, ali to je jedna stanica, a u krugu od kilometra živi samo oko 5 hiljada ljudi. [F4][F9][F6][F11][F8][F51][F2][F5][F10][F48]",
-      "text_en": "Leštane now holds both particle maxima, 110 µg/m³ of PM10 [F4] and 98 µg/m³ of PM2.5 [F9], so Connector's 94 and 76 are the previous hour's figures and the maxima rose rather than slipped [F6][F11]. Observer's claim that the maxima slipped down is therefore stale. Connector's \"particulate source, not traffic\" also overreaches: NO2 moved from 55 to 61 [F8], and the small model rated that connection only 1/5 [F51], while the 32 instruments and 1699 values [F2] say nothing about a source. The record shows Leštane above its usual 77 for PM10 [F5] and above 52 for PM2.5 [F10], but that is one station, and only about 5 thousand people live within a kilometre of it [F48].",
-      "hypotheses_sr": [
-        "Porast u Leštanima mogao bi biti lokalni efekat na jednoj stanici, jer činjenice ne daju drugu stanicu koja potvrđuje isti skok [F4][F9].",
-        "Pančevo Vatrogasni dom je na vrhu po NO2 sa 61 [F7], što sugeriše da se saobraćajni ili sagorevni signal nalazi na drugom mestu nego signal čestica u Leštanima [F4]."
-      ],
-      "questions_sr": [
-        "Da li susedna stanica deli očitavanje iz Leštana, ili je ono izolovano među 31 poređenom [F4]?",
-        "Da li će sledeći SEPA sat zadržati Leštane iznad uobičajenih 77 [F5]?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F2",
-        "F4",
-        "F48",
-        "F5",
-        "F51",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "claude-sonnet-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261223170524-2",
-      "at": "2026-12-23T17:05:24.768386Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Leštane sada drži oba maksimuma čestica, 110 µg/m³ PM10 i 98 µg/m³ PM2.5. Zato su Konektorovih 94 i 76 vrednosti iz prethodnog sata, a maksimumi su porasli, a nisu opali. Posmatračeva tvrdnja da su maksimumi pali je zastarela. Konektorov zaključak „izvor čestica, ne saobraćaj” je preteran: NO2 je porastao sa 55 na 61, a mali model je tu vezu ocenio samo sa 1/5. Instrumenti, njih 32, i 1699 vrednosti ništa ne govore o izvoru. Zapis pokazuje da je Leštane iznad uobičajenih 77 za PM10 i iznad 52 za PM2.5, ali to je jedna stanica, a u krugu od kilometra živi samo oko 5 hiljada ljudi. [F4][F9][F6][F11][F8][F51][F2][F5][F10][F48]",
-      "text_en": "Leštane now holds both particle maxima, 110 µg/m³ of PM10 [F4] and 98 µg/m³ of PM2.5 [F9], so Connector's 94 and 76 are the previous hour's figures and the maxima rose rather than slipped [F6][F11]. Observer's claim that the maxima slipped down is therefore stale. Connector's \"particulate source, not traffic\" also overreaches: NO2 moved from 55 to 61 [F8], and the small model rated that connection only 1/5 [F51], while the 32 instruments and 1699 values [F2] say nothing about a source. The record shows Leštane above its usual 77 for PM10 [F5] and above 52 for PM2.5 [F10], but that is one station, and only about 5 thousand people live within a kilometre of it [F48].",
-      "hypotheses_sr": [
-        "Porast u Leštanima mogao bi biti lokalni efekat na jednoj stanici, jer činjenice ne daju drugu stanicu koja potvrđuje isti skok [F4][F9].",
-        "Pančevo Vatrogasni dom je na vrhu po NO2 sa 61 [F7], što sugeriše da se saobraćajni ili sagorevni signal nalazi na drugom mestu nego signal čestica u Leštanima [F4]."
-      ],
-      "questions_sr": [
-        "Da li susedna stanica deli očitavanje iz Leštana, ili je ono izolovano među 31 poređenom [F4]?",
-        "Da li će sledeći SEPA sat zadržati Leštane iznad uobičajenih 77 [F5]?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F2",
-        "F4",
-        "F48",
-        "F5",
-        "F51",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "claude-sonnet-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261223170524-3",
-      "at": "2026-12-23T17:05:24.768386Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Leštane sada drži oba maksimuma čestica, 110 µg/m³ PM10 i 98 µg/m³ PM2.5. Zato su Konektorovih 94 i 76 vrednosti iz prethodnog sata, a maksimumi su porasli, a nisu opali. Posmatračeva tvrdnja da su maksimumi pali je zastarela. Konektorov zaključak „izvor čestica, ne saobraćaj” je preteran: NO2 je porastao sa 55 na 61, a mali model je tu vezu ocenio samo sa 1/5. Instrumenti, njih 32, i 1699 vrednosti ništa ne govore o izvoru. Zapis pokazuje da je Leštane iznad uobičajenih 77 za PM10 i iznad 52 za PM2.5, ali to je jedna stanica, a u krugu od kilometra živi samo oko 5 hiljada ljudi. [F4][F9][F6][F11][F8][F51][F2][F5][F10][F48]",
-      "text_en": "Leštane now holds both particle maxima, 110 µg/m³ of PM10 [F4] and 98 µg/m³ of PM2.5 [F9], so Connector's 94 and 76 are the previous hour's figures and the maxima rose rather than slipped [F6][F11]. Observer's claim that the maxima slipped down is therefore stale. Connector's \"particulate source, not traffic\" also overreaches: NO2 moved from 55 to 61 [F8], and the small model rated that connection only 1/5 [F51], while the 32 instruments and 1699 values [F2] say nothing about a source. The record shows Leštane above its usual 77 for PM10 [F5] and above 52 for PM2.5 [F10], but that is one station, and only about 5 thousand people live within a kilometre of it [F48].",
-      "hypotheses_sr": [
-        "Porast u Leštanima mogao bi biti lokalni efekat na jednoj stanici, jer činjenice ne daju drugu stanicu koja potvrđuje isti skok [F4][F9].",
-        "Pančevo Vatrogasni dom je na vrhu po NO2 sa 61 [F7], što sugeriše da se saobraćajni ili sagorevni signal nalazi na drugom mestu nego signal čestica u Leštanima [F4]."
-      ],
-      "questions_sr": [
-        "Da li susedna stanica deli očitavanje iz Leštana, ili je ono izolovano među 31 poređenom [F4]?",
-        "Da li će sledeći SEPA sat zadržati Leštane iznad uobičajenih 77 [F5]?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F2",
-        "F4",
-        "F48",
-        "F5",
-        "F51",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "claude-sonnet-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261223170524-4",
-      "at": "2026-12-23T17:05:24.768386Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Leštane sada drži oba maksimuma čestica, 110 µg/m³ PM10 i 98 µg/m³ PM2.5. Zato su Konektorovih 94 i 76 vrednosti iz prethodnog sata, a maksimumi su porasli, a nisu opali. Posmatračeva tvrdnja da su maksimumi pali je zastarela. Konektorov zaključak „izvor čestica, ne saobraćaj” je preteran: NO2 je porastao sa 55 na 61, a mali model je tu vezu ocenio samo sa 1/5. Instrumenti, njih 32, i 1699 vrednosti ništa ne govore o izvoru. Zapis pokazuje da je Leštane iznad uobičajenih 77 za PM10 i iznad 52 za PM2.5, ali to je jedna stanica, a u krugu od kilometra živi samo oko 5 hiljada ljudi. [F4][F9][F6][F11][F8][F51][F2][F5][F10][F48]",
-      "text_en": "Leštane now holds both particle maxima, 110 µg/m³ of PM10 [F4] and 98 µg/m³ of PM2.5 [F9], so Connector's 94 and 76 are the previous hour's figures and the maxima rose rather than slipped [F6][F11]. Observer's claim that the maxima slipped down is therefore stale. Connector's \"particulate source, not traffic\" also overreaches: NO2 moved from 55 to 61 [F8], and the small model rated that connection only 1/5 [F51], while the 32 instruments and 1699 values [F2] say nothing about a source. The record shows Leštane above its usual 77 for PM10 [F5] and above 52 for PM2.5 [F10], but that is one station, and only about 5 thousand people live within a kilometre of it [F48].",
-      "hypotheses_sr": [
-        "Porast u Leštanima mogao bi biti lokalni efekat na jednoj stanici, jer činjenice ne daju drugu stanicu koja potvrđuje isti skok [F4][F9].",
-        "Pančevo Vatrogasni dom je na vrhu po NO2 sa 61 [F7], što sugeriše da se saobraćajni ili sagorevni signal nalazi na drugom mestu nego signal čestica u Leštanima [F4]."
-      ],
-      "questions_sr": [
-        "Da li susedna stanica deli očitavanje iz Leštana, ili je ono izolovano među 31 poređenom [F4]?",
-        "Da li će sledeći SEPA sat zadržati Leštane iznad uobičajenih 77 [F5]?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F2",
-        "F4",
-        "F48",
-        "F5",
-        "F51",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "claude-sonnet-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261223170524-5",
-      "at": "2026-12-23T17:05:24.768386Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Leštane sada drži oba maksimuma čestica, 110 µg/m³ PM10 i 98 µg/m³ PM2.5. Zato su Konektorovih 94 i 76 vrednosti iz prethodnog sata, a maksimumi su porasli, a nisu opali. Posmatračeva tvrdnja da su maksimumi pali je zastarela. Konektorov zaključak „izvor čestica, ne saobraćaj” je preteran: NO2 je porastao sa 55 na 61, a mali model je tu vezu ocenio samo sa 1/5. Instrumenti, njih 32, i 1699 vrednosti ništa ne govore o izvoru. Zapis pokazuje da je Leštane iznad uobičajenih 77 za PM10 i iznad 52 za PM2.5, ali to je jedna stanica, a u krugu od kilometra živi samo oko 5 hiljada ljudi. [F4][F9][F6][F11][F8][F51][F2][F5][F10][F48]",
-      "text_en": "Leštane now holds both particle maxima, 110 µg/m³ of PM10 [F4] and 98 µg/m³ of PM2.5 [F9], so Connector's 94 and 76 are the previous hour's figures and the maxima rose rather than slipped [F6][F11]. Observer's claim that the maxima slipped down is therefore stale. Connector's \"particulate source, not traffic\" also overreaches: NO2 moved from 55 to 61 [F8], and the small model rated that connection only 1/5 [F51], while the 32 instruments and 1699 values [F2] say nothing about a source. The record shows Leštane above its usual 77 for PM10 [F5] and above 52 for PM2.5 [F10], but that is one station, and only about 5 thousand people live within a kilometre of it [F48].",
-      "hypotheses_sr": [
-        "Porast u Leštanima mogao bi biti lokalni efekat na jednoj stanici, jer činjenice ne daju drugu stanicu koja potvrđuje isti skok [F4][F9].",
-        "Pančevo Vatrogasni dom je na vrhu po NO2 sa 61 [F7], što sugeriše da se saobraćajni ili sagorevni signal nalazi na drugom mestu nego signal čestica u Leštanima [F4]."
-      ],
-      "questions_sr": [
-        "Da li susedna stanica deli očitavanje iz Leštana, ili je ono izolovano među 31 poređenom [F4]?",
-        "Da li će sledeći SEPA sat zadržati Leštane iznad uobičajenih 77 [F5]?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F2",
-        "F4",
-        "F48",
-        "F5",
-        "F51",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "claude-sonnet-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261223170524-6",
-      "at": "2026-12-23T17:05:24.768386Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Leštane sada drži oba maksimuma čestica, 110 µg/m³ PM10 i 98 µg/m³ PM2.5. Zato su Konektorovih 94 i 76 vrednosti iz prethodnog sata, a maksimumi su porasli, a nisu opali. Posmatračeva tvrdnja da su maksimumi pali je zastarela. Konektorov zaključak „izvor čestica, ne saobraćaj” je preteran: NO2 je porastao sa 55 na 61, a mali model je tu vezu ocenio samo sa 1/5. Instrumenti, njih 32, i 1699 vrednosti ništa ne govore o izvoru. Zapis pokazuje da je Leštane iznad uobičajenih 77 za PM10 i iznad 52 za PM2.5, ali to je jedna stanica, a u krugu od kilometra živi samo oko 5 hiljada ljudi. [F4][F9][F6][F11][F8][F51][F2][F5][F10][F48]",
-      "text_en": "Leštane now holds both particle maxima, 110 µg/m³ of PM10 [F4] and 98 µg/m³ of PM2.5 [F9], so Connector's 94 and 76 are the previous hour's figures and the maxima rose rather than slipped [F6][F11]. Observer's claim that the maxima slipped down is therefore stale. Connector's \"particulate source, not traffic\" also overreaches: NO2 moved from 55 to 61 [F8], and the small model rated that connection only 1/5 [F51], while the 32 instruments and 1699 values [F2] say nothing about a source. The record shows Leštane above its usual 77 for PM10 [F5] and above 52 for PM2.5 [F10], but that is one station, and only about 5 thousand people live within a kilometre of it [F48].",
-      "hypotheses_sr": [
-        "Porast u Leštanima mogao bi biti lokalni efekat na jednoj stanici, jer činjenice ne daju drugu stanicu koja potvrđuje isti skok [F4][F9].",
-        "Pančevo Vatrogasni dom je na vrhu po NO2 sa 61 [F7], što sugeriše da se saobraćajni ili sagorevni signal nalazi na drugom mestu nego signal čestica u Leštanima [F4]."
-      ],
-      "questions_sr": [
-        "Da li susedna stanica deli očitavanje iz Leštana, ili je ono izolovano među 31 poređenom [F4]?",
-        "Da li će sledeći SEPA sat zadržati Leštane iznad uobičajenih 77 [F5]?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F2",
-        "F4",
-        "F48",
-        "F5",
-        "F51",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "claude-sonnet-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261223170524-7",
-      "at": "2026-12-23T17:05:24.768386Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Leštane sada drži oba maksimuma čestica, 110 µg/m³ PM10 i 98 µg/m³ PM2.5. Zato su Konektorovih 94 i 76 vrednosti iz prethodnog sata, a maksimumi su porasli, a nisu opali. Posmatračeva tvrdnja da su maksimumi pali je zastarela. Konektorov zaključak „izvor čestica, ne saobraćaj” je preteran: NO2 je porastao sa 55 na 61, a mali model je tu vezu ocenio samo sa 1/5. Instrumenti, njih 32, i 1699 vrednosti ništa ne govore o izvoru. Zapis pokazuje da je Leštane iznad uobičajenih 77 za PM10 i iznad 52 za PM2.5, ali to je jedna stanica, a u krugu od kilometra živi samo oko 5 hiljada ljudi. [F4][F9][F6][F11][F8][F51][F2][F5][F10][F48]",
-      "text_en": "Leštane now holds both particle maxima, 110 µg/m³ of PM10 [F4] and 98 µg/m³ of PM2.5 [F9], so Connector's 94 and 76 are the previous hour's figures and the maxima rose rather than slipped [F6][F11]. Observer's claim that the maxima slipped down is therefore stale. Connector's \"particulate source, not traffic\" also overreaches: NO2 moved from 55 to 61 [F8], and the small model rated that connection only 1/5 [F51], while the 32 instruments and 1699 values [F2] say nothing about a source. The record shows Leštane above its usual 77 for PM10 [F5] and above 52 for PM2.5 [F10], but that is one station, and only about 5 thousand people live within a kilometre of it [F48].",
-      "hypotheses_sr": [
-        "Porast u Leštanima mogao bi biti lokalni efekat na jednoj stanici, jer činjenice ne daju drugu stanicu koja potvrđuje isti skok [F4][F9].",
-        "Pančevo Vatrogasni dom je na vrhu po NO2 sa 61 [F7], što sugeriše da se saobraćajni ili sagorevni signal nalazi na drugom mestu nego signal čestica u Leštanima [F4]."
-      ],
-      "questions_sr": [
-        "Da li susedna stanica deli očitavanje iz Leštana, ili je ono izolovano među 31 poređenom [F4]?",
-        "Da li će sledeći SEPA sat zadržati Leštane iznad uobičajenih 77 [F5]?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F2",
-        "F4",
-        "F48",
-        "F5",
-        "F51",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
+      "level": "veza"
     }
   ]
 }
