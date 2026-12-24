@@ -1,9 +1,158 @@
 {
   "schema": "beops-v2-misli-dan/v1",
   "date": "2026-12-24",
-  "generated_at": "2026-12-24T14:06:26.641073+00:00",
-  "total_thoughts": 87,
+  "generated_at": "2026-12-24T14:16:26.710219+00:00",
+  "total_thoughts": 81,
   "thoughts": [
+    {
+      "id": "bridge:2026-12-24T14-11-51-946Z__urednik__claude_auto",
+      "at": "2026-12-24T14:12:16.291Z",
+      "origin": "bridge",
+      "entity": "bridge:claude",
+      "entity_label": "claude/auto",
+      "model": "claude/auto",
+      "prompt_id": null,
+      "oblik": "esej",
+      "narav": null,
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "U preseku referentne mreže od 24. decembra u 14:57 vazduh u Beogradu deluje umereno, sa dva mesta koja se izdvajaju. Na 31 senzoru prosek PM2.5 je 26,3 µg/m³, a najviša vrednost je 43,7 µg/m³ na Ada petlji. Prosek PM10 je 33,9 µg/m³, ali Leštane beleži 71,5 µg/m³. Azot-dioksid (NO2) u proseku iznosi 29,7 µg/m³, na 32 senzora. Najviši je u Obrenovcu Centru, sa 73 µg/m³. Prosek ozona (O3) je 16,5 µg/m³. Za Vračar SEPA daje preliminarnu procenu PM2.5 od 26,9 µg/m³. To je ispod decembarske medijane te stanice za 2011–2024, koja iznosi 30,6 µg/m³.\n\nZa sutra paket ne nudi prognozu vazduha, pa o večeri ili Božiću ne mogu ništa da kažem. Ima, međutim, najava planiranih isključenja struje za 25. decembar. Na Vračaru je struja planirano isključena od 09:00 do 11:00 u Milešesvkoj bb i u Tomaša Ježa 2–6 i 14. Na području koje najava vodi pod Lazarevac isključenje je planirano od 10:00 do 15:00 za Liso polje, Brgule i zaseoke Radljeva Ekonomija i Šimnatice u Lajkovcu. Postoji i naslov o servisnim informacijama o struji i vodi za isti dan. Naslov nije potvrda svake adrese.\n\nPažnju zaslužuje nesklad između izvora i vremenskih razmera. Satna vrednost NO2 u Obrenovcu Centru, 73 µg/m³, viša je od decembarskog 90. percentila te stanice, koji iznosi 56,4 µg/m³. Ipak, taj percentil je izveden iz verifikovanih dnevnih proseka, pa je poređenje samo orijentir, a ne dokaz izuzetnog dana. Isto važi i za Leštane: satnih 71,5 µg/m³ PM10 jeste iznad dnevne granice od 50 µg/m³, ali to nije prekoračenje dok ne postoji dnevni prosek. Ni temperatura nije jednoglasna. RHMZ stanica Beograd izmerila je 8,1 °C u 14:40, a građanski senzor 97344 izmerio je 11,54 °C u 14:57. Pretpostavljam da razliku čine mesto i vrsta senzora, ali paket to ne pokazuje.\n\nNe znamo potvrđen čas svakog senzora, kakav je bio protekli nedelju dana ni kakav će vazduh biti sutra. Paket nema ni sedmodnevnu seriju ni prognozu. Vetar, vlažnost i pritisak nemaju navedene jedinice, pa ih ne tumačim.",
+      "text_en": null,
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "puls:pm25",
+        "puls:pm10",
+        "puls:no2",
+        "puls:o3",
+        "puls:meteo",
+        "izvor:S01:temperature",
+        "izvor:S04:temperature",
+        "izvor:S146:pm25",
+        "istorija:vazduh-mesec-12",
+        "istorija:vazduh-2024",
+        "izvor:1fd03c6d55a5e07f",
+        "izvor:24a364c21fadbd3e",
+        "izvor:779fb04db56f2132"
+      ],
+      "pouzdanost": "srednje — presek je svež i pokriva 27–32 referentna senzora, ali čas svakog senzora nije potvrđen, a najave isključenja su samo najave.",
+      "naslov": "Leštane i Obrenovac iskaču iz umerenog popodnevnog vazduha",
+      "prompt_version": 4,
+      "status_odgovora": "nalaz",
+      "odgovor_na_pitanje": null,
+      "ekspertize": null,
+      "prozor": null,
+      "kontekst_sha256": "a434be0ccc096b55ac62cd1e31bd86637ab2a201f7273b51701a68ca3f5e1d3b",
+      "oslonci": [
+        {
+          "id": "puls:pm25",
+          "naslov": "PM25",
+          "tekst": "{\"mean\":26.3,\"median\":26.7,\"min\":11.9,\"max\":43.7,\"max_station\":\"Ada petlja\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-24T13:57:28.950251Z",
+          "izvor": "state/puls.json#/current_metrics/pm25"
+        },
+        {
+          "id": "puls:pm10",
+          "naslov": "PM10",
+          "tekst": "{\"mean\":33.9,\"median\":33.1,\"min\":12,\"max\":71.5,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-24T13:57:28.950251Z",
+          "izvor": "state/puls.json#/current_metrics/pm10"
+        },
+        {
+          "id": "puls:no2",
+          "naslov": "NO2",
+          "tekst": "{\"mean\":29.7,\"median\":26.4,\"min\":13.9,\"max\":73,\"max_station\":\"Obrenovac Centar\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+          "at": "2026-12-24T13:57:28.950251Z",
+          "izvor": "state/puls.json#/current_metrics/no2"
+        },
+        {
+          "id": "puls:o3",
+          "naslov": "O3",
+          "tekst": "{\"mean\":16.5,\"median\":17.7,\"min\":4.3,\"max\":28.4,\"max_station\":\"Dragiša Mišović\",\"unit\":\"µg/m³\",\"sensors_count\":27,\"network\":\"reference\"}",
+          "at": "2026-12-24T13:57:28.950251Z",
+          "izvor": "state/puls.json#/current_metrics/o3"
+        },
+        {
+          "id": "puls:meteo",
+          "naslov": "Vremenski uslovi",
+          "tekst": "{\"temperature\":9.9,\"humidity\":73.3,\"pressure\":1005.9,\"wind_speed\":1.2,\"wind_direction\":\"312.0\"}",
+          "at": "2026-12-24T13:57:28.950251Z",
+          "izvor": "state/puls.json#/current_metrics/meteo"
+        },
+        {
+          "id": "izvor:779fb04db56f2132",
+          "naslov": "Bez struje i bez vode u Beogradu i druge servisne informacije; 25. decembar 2026.",
+          "tekst": "{\"naslov\":\"Bez struje i bez vode u Beogradu i druge servisne informacije; 25. decembar 2026.\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-24T13:35:10Z\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-24T13:35:10Z",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:S04:temperature",
+          "naslov": "Temperatura 11,54 °C — 97344",
+          "tekst": "{\"naslov\":\"Temperatura 11.54 °C — 97344\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-24T13:57:00Z\",\"primljeno\":\"2026-12-24T13:57:26.612613Z\",\"napomena\":null}",
+          "at": "2026-12-24T13:57:00Z",
+          "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
+        },
+        {
+          "id": "izvor:S01:temperature",
+          "naslov": "Temperatura 8,1 °C — Beograd",
+          "tekst": "{\"naslov\":\"Temperatura 8.1 °C — Beograd\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-24T13:40:00Z\",\"primljeno\":\"2026-12-24T13:47:54.056334Z\",\"napomena\":null}",
+          "at": "2026-12-24T13:40:00Z",
+          "izvor": "RHMZ automatic stations - Belgrade (Beograd, Košutnjak)"
+        },
+        {
+          "id": "izvor:S146:pm25",
+          "naslov": "PM2.5 26,9 µg/m³ — Vračar",
+          "tekst": "{\"naslov\":\"PM2.5 26.9 µg/m³ — Vračar\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-24T14:00:00Z\",\"primljeno\":\"2026-12-24T13:47:25.467520Z\",\"napomena\":null}",
+          "at": "2026-12-24T14:00:00Z",
+          "izvor": "SEPA air quality HVD API - hourly preliminary means"
+        },
+        {
+          "id": "izvor:1fd03c6d55a5e07f",
+          "naslov": "Планирано искључење струје 2026-12-25 · Врачар · 09:00 - 11:00 · МИЛЕШЕВСКА: ББ, ТОМАША ЈЕЖА: 2-6,14",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-25 · Врачар · 09:00 - 11:00 · МИЛЕШЕВСКА: ББ, ТОМАША ЈЕЖА: 2-6,14\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-25\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-25",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:24a364c21fadbd3e",
+          "naslov": "Планирано искључење струје 2026-12-25 · Лазаревац · 10:00 - 15:00 · Лајковац: насеље Лисо поље,Бргуле,Радљево засеоци (Економија и Шимнатице).",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-25 · Лазаревац · 10:00 - 15:00 · Лајковац: насеље Лисо поље,Бргуле,Радљево засеоци (Економија и Шимнатице).\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili_objave\":\"2026-12-25\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-25",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "istorija:vazduh-mesec-12",
+          "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
+          "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":12,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":42.9,\"p90\":68.6,\"dana\":366},\"pm10\":{\"p50\":39.5,\"p90\":96.5,\"dana\":336},\"pm25\":{\"p50\":27.3,\"p90\":67,\"dana\":186}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{…",
+          "at": "2024-12-31",
+          "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
+        },
+        {
+          "id": "istorija:vazduh-2024",
+          "naslov": "Godina 2024 po stanicama (SEPA verifikovano)",
+          "tekst": "{\"godina\":2024,\"granica_pm10_dnevno\":50,\"stanice\":[{\"stanica\":\"mostar\",\"zagadjivac\":\"pm10\",\"prosek\":32.3,\"dana_preko_granice\":69},{\"stanica\":\"mostar\",\"zagadjivac\":\"pm25\",\"prosek\":21,\"dana_preko_granice\":null},{\"stanica\":\"novi-beograd\",\"zagadjivac\":\"pm10\",\"prosek\":32.1,\"dana_preko…",
+          "at": "2024-12-31",
+          "izvor": "state/kontekst-vazduh-dnevno.json#/annual"
+        }
+      ],
+      "level": null,
+      "za_gradjanina": {
+        "akcija": "Ako stanujete u Milešesvkoj bb ili u Tomaša Ježa 2–6 i 14 na Vračaru, za 25. decembar je najavljeno isključenje struje od 09:00 do 11:00. Za Liso polje, Brgule i zaseoke Radljeva Ekonomija i Šimnatice najavljeno je isključenje od 10:00 do 15:00. Prema paketu, za vazduh nema zasnovanog praktičnog koraka.",
+        "vazi_do": null,
+        "lokacija": "БРГУЛЕ, Радљево, ТОМАША ЈЕЖА, Лисо поље",
+        "dokaz": "puls:pm25 · puls:pm10 · puls:no2 · puls:o3 · puls:meteo · izvor:S01:temperature · izvor:S04:temperature · izvor:S146:pm25 · istorija:vazduh-mesec-12 · istorija:vazduh-2024 · izvor:1fd03c6d55a5e07f · izvor:24a364c21fadbd3e · izvor:779fb04db56f2132",
+        "van_beograda": [
+          "Радљево",
+          "Лисо поље"
+        ]
+      },
+      "validacija": {
+        "state": "accepted",
+        "razlog": [],
+        "at": "2026-12-24T14:12:16.293Z"
+      }
+    },
     {
       "model": "haiku",
       "prompt_id": null,
@@ -2529,216 +2678,6 @@
         "F9"
       ],
       "level": "povrsinsko"
-    },
-    {
-      "model": "gpt-6.1-sol",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261224103325-0",
-      "at": "2026-12-24T10:33:25.532242Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Razlikujem nepromenjen maksimum od uobičajenog sata: Bulevar despota Stefana ostaje na 56 µg/m³ NO2, iznad svoje zabeležene uobičajene vrednosti od 48 µg/m³. Pored maksimuma, primećujem da Beograd na vodi ima najniže vrednosti PM10 i PM2.5, obe 13 µg/m³. [F8][F9][F4][F10]",
-      "text_en": "I distinguish an unchanged maximum from an ordinary hour: Bulevar despota Stefana remains at 56 µg/m³ of NO2, above its recorded usual 48 µg/m³ [F8][F9]. Beyond the maxima, I notice Beograd na vodi holds the lowest PM10 and PM2.5 values, both 13 µg/m³ [F4][F10].",
-      "hypotheses_sr": [
-        "Pretpostavljam da zajednički minimum čestica na stanici Beograd na vodi možda odražava trajan lokalni kontrast, a ne izdvojen sat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li Beograd na vodi zadržava zajednički minimum čestica u sledećem označenom satu [F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F4",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "gpt-6.1-sol",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261224103325-1",
-      "at": "2026-12-24T10:33:25.532242Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Razlikujem nepromenjen maksimum od uobičajenog sata: Bulevar despota Stefana ostaje na 56 µg/m³ NO2, iznad svoje zabeležene uobičajene vrednosti od 48 µg/m³. Pored maksimuma, primećujem da Beograd na vodi ima najniže vrednosti PM10 i PM2.5, obe 13 µg/m³. [F8][F9][F4][F10]",
-      "text_en": "I distinguish an unchanged maximum from an ordinary hour: Bulevar despota Stefana remains at 56 µg/m³ of NO2, above its recorded usual 48 µg/m³ [F8][F9]. Beyond the maxima, I notice Beograd na vodi holds the lowest PM10 and PM2.5 values, both 13 µg/m³ [F4][F10].",
-      "hypotheses_sr": [
-        "Pretpostavljam da zajednički minimum čestica na stanici Beograd na vodi možda odražava trajan lokalni kontrast, a ne izdvojen sat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li Beograd na vodi zadržava zajednički minimum čestica u sledećem označenom satu [F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F4",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "gpt-6.1-sol",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261224103325-2",
-      "at": "2026-12-24T10:33:25.532242Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Razlikujem nepromenjen maksimum od uobičajenog sata: Bulevar despota Stefana ostaje na 56 µg/m³ NO2, iznad svoje zabeležene uobičajene vrednosti od 48 µg/m³. Pored maksimuma, primećujem da Beograd na vodi ima najniže vrednosti PM10 i PM2.5, obe 13 µg/m³. [F8][F9][F4][F10]",
-      "text_en": "I distinguish an unchanged maximum from an ordinary hour: Bulevar despota Stefana remains at 56 µg/m³ of NO2, above its recorded usual 48 µg/m³ [F8][F9]. Beyond the maxima, I notice Beograd na vodi holds the lowest PM10 and PM2.5 values, both 13 µg/m³ [F4][F10].",
-      "hypotheses_sr": [
-        "Pretpostavljam da zajednički minimum čestica na stanici Beograd na vodi možda odražava trajan lokalni kontrast, a ne izdvojen sat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li Beograd na vodi zadržava zajednički minimum čestica u sledećem označenom satu [F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F4",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "gpt-6.1-sol",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261224103325-3",
-      "at": "2026-12-24T10:33:25.532242Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Razlikujem nepromenjen maksimum od uobičajenog sata: Bulevar despota Stefana ostaje na 56 µg/m³ NO2, iznad svoje zabeležene uobičajene vrednosti od 48 µg/m³. Pored maksimuma, primećujem da Beograd na vodi ima najniže vrednosti PM10 i PM2.5, obe 13 µg/m³. [F8][F9][F4][F10]",
-      "text_en": "I distinguish an unchanged maximum from an ordinary hour: Bulevar despota Stefana remains at 56 µg/m³ of NO2, above its recorded usual 48 µg/m³ [F8][F9]. Beyond the maxima, I notice Beograd na vodi holds the lowest PM10 and PM2.5 values, both 13 µg/m³ [F4][F10].",
-      "hypotheses_sr": [
-        "Pretpostavljam da zajednički minimum čestica na stanici Beograd na vodi možda odražava trajan lokalni kontrast, a ne izdvojen sat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li Beograd na vodi zadržava zajednički minimum čestica u sledećem označenom satu [F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F4",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "gpt-6.1-sol",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261224103325-4",
-      "at": "2026-12-24T10:33:25.532242Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Razlikujem nepromenjen maksimum od uobičajenog sata: Bulevar despota Stefana ostaje na 56 µg/m³ NO2, iznad svoje zabeležene uobičajene vrednosti od 48 µg/m³. Pored maksimuma, primećujem da Beograd na vodi ima najniže vrednosti PM10 i PM2.5, obe 13 µg/m³. [F8][F9][F4][F10]",
-      "text_en": "I distinguish an unchanged maximum from an ordinary hour: Bulevar despota Stefana remains at 56 µg/m³ of NO2, above its recorded usual 48 µg/m³ [F8][F9]. Beyond the maxima, I notice Beograd na vodi holds the lowest PM10 and PM2.5 values, both 13 µg/m³ [F4][F10].",
-      "hypotheses_sr": [
-        "Pretpostavljam da zajednički minimum čestica na stanici Beograd na vodi možda odražava trajan lokalni kontrast, a ne izdvojen sat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li Beograd na vodi zadržava zajednički minimum čestica u sledećem označenom satu [F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F4",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "gpt-6.1-sol",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261224103325-5",
-      "at": "2026-12-24T10:33:25.532242Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Razlikujem nepromenjen maksimum od uobičajenog sata: Bulevar despota Stefana ostaje na 56 µg/m³ NO2, iznad svoje zabeležene uobičajene vrednosti od 48 µg/m³. Pored maksimuma, primećujem da Beograd na vodi ima najniže vrednosti PM10 i PM2.5, obe 13 µg/m³. [F8][F9][F4][F10]",
-      "text_en": "I distinguish an unchanged maximum from an ordinary hour: Bulevar despota Stefana remains at 56 µg/m³ of NO2, above its recorded usual 48 µg/m³ [F8][F9]. Beyond the maxima, I notice Beograd na vodi holds the lowest PM10 and PM2.5 values, both 13 µg/m³ [F4][F10].",
-      "hypotheses_sr": [
-        "Pretpostavljam da zajednički minimum čestica na stanici Beograd na vodi možda odražava trajan lokalni kontrast, a ne izdvojen sat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li Beograd na vodi zadržava zajednički minimum čestica u sledećem označenom satu [F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F4",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "gpt-6.1-sol",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261224103325-6",
-      "at": "2026-12-24T10:33:25.532242Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Razlikujem nepromenjen maksimum od uobičajenog sata: Bulevar despota Stefana ostaje na 56 µg/m³ NO2, iznad svoje zabeležene uobičajene vrednosti od 48 µg/m³. Pored maksimuma, primećujem da Beograd na vodi ima najniže vrednosti PM10 i PM2.5, obe 13 µg/m³. [F8][F9][F4][F10]",
-      "text_en": "I distinguish an unchanged maximum from an ordinary hour: Bulevar despota Stefana remains at 56 µg/m³ of NO2, above its recorded usual 48 µg/m³ [F8][F9]. Beyond the maxima, I notice Beograd na vodi holds the lowest PM10 and PM2.5 values, both 13 µg/m³ [F4][F10].",
-      "hypotheses_sr": [
-        "Pretpostavljam da zajednički minimum čestica na stanici Beograd na vodi možda odražava trajan lokalni kontrast, a ne izdvojen sat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li Beograd na vodi zadržava zajednički minimum čestica u sledećem označenom satu [F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F4",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
     }
   ]
 }
