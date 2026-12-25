@@ -1,9 +1,154 @@
 {
   "schema": "beops-v2-misli-dan/v1",
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T08:06:26.667079+00:00",
-  "total_thoughts": 82,
+  "generated_at": "2026-12-25T08:16:26.683389+00:00",
+  "total_thoughts": 77,
   "thoughts": [
+    {
+      "id": "bridge:2026-12-25T08-11-52-731Z__urednik__claude_auto",
+      "at": "2026-12-25T08:12:18.909Z",
+      "origin": "bridge",
+      "entity": "bridge:claude",
+      "entity_label": "claude/auto",
+      "model": "claude/auto",
+      "prompt_id": null,
+      "oblik": "esej",
+      "narav": null,
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "U jutarnjem preseku referentne mreže, sa podacima zaključno s 25. decembrom u 07:57 po UTC, prosek PM2.5 u gradu je 33,1 µg/m³ na 31 senzoru. Medijana je 32,8 µg/m³, a raspon ide od 14,4 do 83,5 µg/m³. Najveću vrednost ima Rakovica, a isti vrh vidi se i kod PM10: prosek je 35 µg/m³, a u Rakovici 84,4 µg/m³. Prosek azot-dioksida (NO2) je 29,2 µg/m³. Najviši NO2 je na Bulevaru despota Stefana, 48,6 µg/m³. Ozon (O3) je nizak, sa prosekom od 4,9 µg/m³. Gradski prosek PM2.5 je blizu decembarskih medijana verifikovanih dnevnih proseka na stanicama sa istorijom, koje se kreću od 27,3 do 32,6 µg/m³. To je samo orijentir: današnji podatak je preliminarni satni presek, a ne dnevni prosek. Rakovica nema svoju istoriju u paketu, pa njen vrh ne mogu da uporedim sa uobičajenim decembrom.\n\nZa građane je najkonkretnija sutrašnja najava. Za 26. decembar najavljeno je isključenje struje na Voždovcu od 09:00 do 17:00, na adresama Jove Ilića 102, Koste Jovanovića 82 i 87 i Prilučka 4. U Boljevcima u Surčinu najavljeno je isključenje od 09:00 do 15:00 na delu ulice Braće Gavrajić. Pretpostavljam da bi ostvarenje ovih najava promenilo dan onima koji zavise od uređaja na struju. Jutros se pojavio i naslov o današnjim isključenjima u Beogradu, ali paket nema spisak uz njega, pa ne znam koja su naselja obuhvaćena.\n\nPažnju zaslužuje razlika unutar grada. Najniže i najviše očitavanje PM2.5 dele se više od pet puta, pa gradski prosek malo govori o vazduhu u pojedinim delovima grada. I vlažnost se razlikuje po izvoru: u preseku mreže je 82,7 %, a automatska stanica RHMZ za Beograd beleži 100 % u 07:40 po UTC. To su različita mesta i različiti časovi. Zato ovu razliku čitam kao razliku mreža, a ne kao grešku.\n\nGranice su jasne. Presek nije potvrđen čas svakog senzora, a paket nema prognozu ni sedmodnevnu seriju. Zato ne mogu da kažem da li će se vazduh u Rakovici popraviti tokom dana. Za najavljena isključenja vremenska zona nije navedena. Prikaz od 168 slobodnih mesta u garaži „Baba Višnjina“ nema potvrđen čas merenja i ne obećava mesto pri dolasku.",
+      "text_en": null,
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "puls:pm25",
+        "puls:pm10",
+        "puls:no2",
+        "puls:o3",
+        "puls:meteo",
+        "izvor:S146:pm25",
+        "izvor:S146:pm10",
+        "izvor:S01:humidity",
+        "istorija:vazduh-mesec-12",
+        "izvor:078efc5a19cc605c",
+        "izvor:dcc28b6733d96f81",
+        "izvor:2167495dfda27f08",
+        "izvor:S10:free_spaces"
+      ],
+      "pouzdanost": "srednje — vazduh je iz referentne mreže, ali je preliminaran, a isključenja su samo najave bez navedene vremenske zone.",
+      "naslov": "Rakovica s najviše čestica, sutra najavljena isključenja struje",
+      "prompt_version": 4,
+      "status_odgovora": "nalaz",
+      "odgovor_na_pitanje": null,
+      "ekspertize": null,
+      "prozor": null,
+      "kontekst_sha256": "d9656656ffb383552ed99a29f847a2a13c2a7dc1d7f8d918c33ef9f86a5e5cbc",
+      "oslonci": [
+        {
+          "id": "puls:pm25",
+          "naslov": "PM25",
+          "tekst": "{\"mean\":33.1,\"median\":32.8,\"min\":14.4,\"max\":83.5,\"max_station\":\"Rakovica\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-25T07:57:30.760103Z",
+          "izvor": "state/puls.json#/current_metrics/pm25"
+        },
+        {
+          "id": "puls:pm10",
+          "naslov": "PM10",
+          "tekst": "{\"mean\":35,\"median\":33.7,\"min\":14.5,\"max\":84.4,\"max_station\":\"Rakovica\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+          "at": "2026-12-25T07:57:30.760103Z",
+          "izvor": "state/puls.json#/current_metrics/pm10"
+        },
+        {
+          "id": "puls:no2",
+          "naslov": "NO2",
+          "tekst": "{\"mean\":29.2,\"median\":28.1,\"min\":17.8,\"max\":48.6,\"max_station\":\"Bulevar despota Stefana\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+          "at": "2026-12-25T07:57:30.760103Z",
+          "izvor": "state/puls.json#/current_metrics/no2"
+        },
+        {
+          "id": "puls:o3",
+          "naslov": "O3",
+          "tekst": "{\"mean\":4.9,\"median\":4.4,\"min\":1.3,\"max\":11.3,\"max_station\":\"Dragiša Mišović\",\"unit\":\"µg/m³\",\"sensors_count\":27,\"network\":\"reference\"}",
+          "at": "2026-12-25T07:57:30.760103Z",
+          "izvor": "state/puls.json#/current_metrics/o3"
+        },
+        {
+          "id": "puls:meteo",
+          "naslov": "Vremenski uslovi",
+          "tekst": "{\"temperature\":7.6,\"humidity\":82.7,\"pressure\":1003.6,\"wind_speed\":3.2,\"wind_direction\":\"290.0\"}",
+          "at": "2026-12-25T07:57:30.760103Z",
+          "izvor": "state/puls.json#/current_metrics/meteo"
+        },
+        {
+          "id": "izvor:S10:free_spaces",
+          "naslov": "Slobodnih parking mesta 168 — Garaža \"Baba Višnjina\"",
+          "tekst": "{\"naslov\":\"Slobodnih parking mesta 168 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-12-25T07:47:29.789208Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
+          "at": null,
+          "izvor": "Parking servis - displayed free spaces per lot"
+        },
+        {
+          "id": "izvor:S146:pm25",
+          "naslov": "PM2.5 83,51 µg/m³ — Rakovica",
+          "tekst": "{\"naslov\":\"PM2.5 83.51 µg/m³ — Rakovica\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-25T08:00:00Z\",\"primljeno\":\"2026-12-25T07:47:26.939381Z\",\"napomena\":null}",
+          "at": "2026-12-25T08:00:00Z",
+          "izvor": "SEPA air quality HVD API - hourly preliminary means"
+        },
+        {
+          "id": "izvor:2167495dfda27f08",
+          "naslov": "BEOGRAD DANAS BEZ STRUJE: Detaljan spisak isključenja po naseljima i ulicama",
+          "tekst": "{\"naslov\":\"BEOGRAD DANAS BEZ STRUJE: Detaljan spisak isključenja po naseljima i ulicama\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-25T06:43:00Z\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-25T06:43:00Z",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:S146:pm10",
+          "naslov": "PM10 84,36 µg/m³ — Rakovica",
+          "tekst": "{\"naslov\":\"PM10 84.36 µg/m³ — Rakovica\",\"stanje\":\"estimated\",\"vreme_merenja_ili_objave\":\"2026-12-25T08:00:00Z\",\"primljeno\":\"2026-12-25T07:47:26.939381Z\",\"napomena\":null}",
+          "at": "2026-12-25T08:00:00Z",
+          "izvor": "SEPA air quality HVD API - hourly preliminary means"
+        },
+        {
+          "id": "izvor:S01:humidity",
+          "naslov": "Vlažnost 100 % — Beograd",
+          "tekst": "{\"naslov\":\"Vlažnost 100 % — Beograd\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-25T07:40:00Z\",\"primljeno\":\"2026-12-25T07:48:03.675829Z\",\"napomena\":null}",
+          "at": "2026-12-25T07:40:00Z",
+          "izvor": "RHMZ automatic stations - Belgrade (Beograd, Košutnjak)"
+        },
+        {
+          "id": "izvor:078efc5a19cc605c",
+          "naslov": "Планирано искључење струје 2026-12-26 · Вождовац · 09:00 - 17:00 · ЈОВЕ ИЛИЋА: 102, КОСТЕ ЈОВАНОВИЋА: 82,87, ПРИЛУЧКА: 4",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-26 · Вождовац · 09:00 - 17:00 · ЈОВЕ ИЛИЋА: 102, КОСТЕ ЈОВАНОВИЋА: 82,87, ПРИЛУЧКА: 4\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[\"82\",\"87\"],\"vreme_merenja_ili_objave\":\"2026-12-26\",\"primljeno\":null,\"napomena\":null}",
+          "at": "2026-12-26",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "izvor:dcc28b6733d96f81",
+          "naslov": "Планирано искључење струје 2026-12-26 · Сурчин · 09:00 - 15:00 · Насеље БОЉЕВЦИ: БРАЋЕ ГАВРАЈИЋ: 46-48,52-74,78-80,84-86,90-100,104-108,114,120,126,134,142-150,154-162,166-196,200-206,210-224,37-41,47",
+          "tekst": "{\"naslov\":\"Планирано искључење струје 2026-12-26 · Сурчин · 09:00 - 15:00 · Насеље БОЉЕВЦИ: БРАЋЕ ГАВРАЈИЋ: 46-48,52-74,78-80,84-86,90-100,104-108,114,120,126,134,142-150,154-162,166-196,200-206,210-224,37-41,47\",\"stanje\":\"najava\",\"kucni_brojevi_iz_spiskova\":[],\"vreme_merenja_ili…",
+          "at": "2026-12-26",
+          "izvor": "news-sorter"
+        },
+        {
+          "id": "istorija:vazduh-mesec-12",
+          "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
+          "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":12,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":42.9,\"p90\":68.6,\"dana\":366},\"pm10\":{\"p50\":39.5,\"p90\":96.5,\"dana\":336},\"pm25\":{\"p50\":27.3,\"p90\":67,\"dana\":186}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{…",
+          "at": "2024-12-31",
+          "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
+        }
+      ],
+      "level": null,
+      "za_gradjanina": {
+        "akcija": "Ako ste na navedenim adresama na Voždovcu, računajte s najavljenim isključenjem 26. decembra od 09:00 do 17:00 i napunite telefon pre početka. U Boljevcima proverite da li je vaš kućni broj u Braće Gavrajić obuhvaćen najavom za isti dan od 09:00 do 15:00.",
+        "vazi_do": "2026-12-26T14:00:00.000Z",
+        "lokacija": "БОЉЕВЦИ, БРАЋЕ ГАВРАЈИЋ",
+        "dokaz": "puls:pm25 · puls:pm10 · puls:no2 · puls:o3 · puls:meteo · izvor:S146:pm25 · izvor:S146:pm10 · izvor:S01:humidity · istorija:vazduh-mesec-12 · izvor:078efc5a19cc605c · izvor:dcc28b6733d96f81 · izvor:2167495dfda27f08 · izvor:S10:free_spaces"
+      },
+      "validacija": {
+        "state": "accepted",
+        "razlog": [],
+        "at": "2026-12-25T08:12:18.911Z"
+      }
+    },
     {
       "model": "gpt-6.1-sol",
       "prompt_id": null,
@@ -2397,198 +2542,6 @@
         "F9"
       ],
       "level": "veza"
-    },
-    {
-      "model": "haiku",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225044924-9",
-      "at": "2026-12-25T04:49:24.632533Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "rejected",
-      "rejection_reason": [
-        "unsupported number in questions: 60"
-      ],
-      "text_sr": "Odbijena formulacija (EN): The SEPA maxima sit at the outer stations: PM10 at Surčin reached 61 [F4] and PM2.5 57 [F8], and about 3 thousand people live within 1 km of Surčin [F46], against about 14 thousand near Beograd na vodi [F45], where the values are lowest [F4][F8]. Both maxima fell between the 04:00 and 05:00 labelled hours [F5][F9], and NO2 at Pančevo fell from 46 to 42 [F6][F7], so all three pollutants dropped at their peak stations. Sensor.Community has been silent for 161 min [F10], so no independent instrument near Surčin can test this.",
-      "text_en": "The SEPA maxima sit at the outer stations: PM10 at Surčin reached 61 [F4] and PM2.5 57 [F8], and about 3 thousand people live within 1 km of Surčin [F46], against about 14 thousand near Beograd na vodi [F45], where the values are lowest [F4][F8]. Both maxima fell between the 04:00 and 05:00 labelled hours [F5][F9], and NO2 at Pančevo fell from 46 to 42 [F6][F7], so all three pollutants dropped at their peak stations. Sensor.Community has been silent for 161 min [F10], so no independent instrument near Surčin can test this.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F4",
-        "F45",
-        "F46",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "haiku",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225044924-10",
-      "at": "2026-12-25T04:49:24.632533Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "rejected",
-      "rejection_reason": [
-        "unsupported number in questions: 60"
-      ],
-      "text_sr": "Odbijena formulacija (EN): The SEPA maxima sit at the outer stations: PM10 at Surčin reached 61 [F4] and PM2.5 57 [F8], and about 3 thousand people live within 1 km of Surčin [F46], against about 14 thousand near Beograd na vodi [F45], where the values are lowest [F4][F8]. Both maxima fell between the 04:00 and 05:00 labelled hours [F5][F9], and NO2 at Pančevo fell from 46 to 42 [F6][F7], so all three pollutants dropped at their peak stations. Sensor.Community has been silent for 161 min [F10], so no independent instrument near Surčin can test this.",
-      "text_en": "The SEPA maxima sit at the outer stations: PM10 at Surčin reached 61 [F4] and PM2.5 57 [F8], and about 3 thousand people live within 1 km of Surčin [F46], against about 14 thousand near Beograd na vodi [F45], where the values are lowest [F4][F8]. Both maxima fell between the 04:00 and 05:00 labelled hours [F5][F9], and NO2 at Pančevo fell from 46 to 42 [F6][F7], so all three pollutants dropped at their peak stations. Sensor.Community has been silent for 161 min [F10], so no independent instrument near Surčin can test this.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F4",
-        "F45",
-        "F46",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "haiku",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225044924-11",
-      "at": "2026-12-25T04:49:24.632533Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "rejected",
-      "rejection_reason": [
-        "unsupported number in questions: 60"
-      ],
-      "text_sr": "Odbijena formulacija (EN): The SEPA maxima sit at the outer stations: PM10 at Surčin reached 61 [F4] and PM2.5 57 [F8], and about 3 thousand people live within 1 km of Surčin [F46], against about 14 thousand near Beograd na vodi [F45], where the values are lowest [F4][F8]. Both maxima fell between the 04:00 and 05:00 labelled hours [F5][F9], and NO2 at Pančevo fell from 46 to 42 [F6][F7], so all three pollutants dropped at their peak stations. Sensor.Community has been silent for 161 min [F10], so no independent instrument near Surčin can test this.",
-      "text_en": "The SEPA maxima sit at the outer stations: PM10 at Surčin reached 61 [F4] and PM2.5 57 [F8], and about 3 thousand people live within 1 km of Surčin [F46], against about 14 thousand near Beograd na vodi [F45], where the values are lowest [F4][F8]. Both maxima fell between the 04:00 and 05:00 labelled hours [F5][F9], and NO2 at Pančevo fell from 46 to 42 [F6][F7], so all three pollutants dropped at their peak stations. Sensor.Community has been silent for 161 min [F10], so no independent instrument near Surčin can test this.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F4",
-        "F45",
-        "F46",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "claude-opus-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225043723-0",
-      "at": "2026-12-25T04:37:23.988035Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "rejected",
-      "rejection_reason": [
-        "unsupported number in questions: 30"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Observer's shared low end is thinner than it looks: Beograd na vodi sits at 23 for both PM10 and PM2.5 [F4][F9], and that is a single station, not a pattern. Connector reads Obrenovac Centar's 69 against a usual 25 [F5] as a lead, but that usual comes from 58 values in our record and it reaches us through a label offset of an hour [F3], so a well-matched baseline is assumed, not shown. The PM10 maximum falling from 74 to 69 [F6] and the PM2.5 maximum falling from 68 to 63 [F11] say nothing about where the rest of the 30 stations went, and the last SEPA reception is already 49 min old [F2].",
-      "text_en": "Observer's shared low end is thinner than it looks: Beograd na vodi sits at 23 for both PM10 and PM2.5 [F4][F9], and that is a single station, not a pattern. Connector reads Obrenovac Centar's 69 against a usual 25 [F5] as a lead, but that usual comes from 58 values in our record and it reaches us through a label offset of an hour [F3], so a well-matched baseline is assumed, not shown. The PM10 maximum falling from 74 to 69 [F6] and the PM2.5 maximum falling from 68 to 63 [F11] say nothing about where the rest of the 30 stations went, and the last SEPA reception is already 49 min old [F2].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F11",
-        "F2",
-        "F3",
-        "F4",
-        "F5",
-        "F6",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "claude-opus-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225043723-1",
-      "at": "2026-12-25T04:37:23.988035Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "rejected",
-      "rejection_reason": [
-        "unsupported number in questions: 30"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Observer's shared low end is thinner than it looks: Beograd na vodi sits at 23 for both PM10 and PM2.5 [F4][F9], and that is a single station, not a pattern. Connector reads Obrenovac Centar's 69 against a usual 25 [F5] as a lead, but that usual comes from 58 values in our record and it reaches us through a label offset of an hour [F3], so a well-matched baseline is assumed, not shown. The PM10 maximum falling from 74 to 69 [F6] and the PM2.5 maximum falling from 68 to 63 [F11] say nothing about where the rest of the 30 stations went, and the last SEPA reception is already 49 min old [F2].",
-      "text_en": "Observer's shared low end is thinner than it looks: Beograd na vodi sits at 23 for both PM10 and PM2.5 [F4][F9], and that is a single station, not a pattern. Connector reads Obrenovac Centar's 69 against a usual 25 [F5] as a lead, but that usual comes from 58 values in our record and it reaches us through a label offset of an hour [F3], so a well-matched baseline is assumed, not shown. The PM10 maximum falling from 74 to 69 [F6] and the PM2.5 maximum falling from 68 to 63 [F11] say nothing about where the rest of the 30 stations went, and the last SEPA reception is already 49 min old [F2].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F11",
-        "F2",
-        "F3",
-        "F4",
-        "F5",
-        "F6",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "model": "claude-opus-5-5-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225043723-2",
-      "at": "2026-12-25T04:37:23.988035Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "state": "rejected",
-      "rejection_reason": [
-        "unsupported number in questions: 30"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Observer's shared low end is thinner than it looks: Beograd na vodi sits at 23 for both PM10 and PM2.5 [F4][F9], and that is a single station, not a pattern. Connector reads Obrenovac Centar's 69 against a usual 25 [F5] as a lead, but that usual comes from 58 values in our record and it reaches us through a label offset of an hour [F3], so a well-matched baseline is assumed, not shown. The PM10 maximum falling from 74 to 69 [F6] and the PM2.5 maximum falling from 68 to 63 [F11] say nothing about where the rest of the 30 stations went, and the last SEPA reception is already 49 min old [F2].",
-      "text_en": "Observer's shared low end is thinner than it looks: Beograd na vodi sits at 23 for both PM10 and PM2.5 [F4][F9], and that is a single station, not a pattern. Connector reads Obrenovac Centar's 69 against a usual 25 [F5] as a lead, but that usual comes from 58 values in our record and it reaches us through a label offset of an hour [F3], so a well-matched baseline is assumed, not shown. The PM10 maximum falling from 74 to 69 [F6] and the PM2.5 maximum falling from 68 to 63 [F11] say nothing about where the rest of the 30 stations went, and the last SEPA reception is already 49 min old [F2].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F11",
-        "F2",
-        "F3",
-        "F4",
-        "F5",
-        "F6",
-        "F9"
-      ],
-      "level": "srednje"
     }
   ]
 }
