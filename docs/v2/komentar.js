@@ -153,7 +153,8 @@
       const d = el('details');
       d.appendChild(el('summary', null, 'Šta Beops uči o Beogradu (' + data.znanje.length + ' kandidata za pravilnost)'));
       const ul = el('ul');
-      data.znanje.slice(0, 10).forEach(z => ul.appendChild(el('li', null, z.tekst + ' — ' + z.status + ', predloženo ' + z.puta + '×')));
+      data.znanje.slice(0, 10).forEach(z => ul.appendChild(el('li', null, z.tekst + ' — ' + z.status + ', predloženo ' + z.puta + '×' +
+        (z.provera && z.provera.tekst ? ' · ' + z.provera.tekst : ''))));
       d.appendChild(ul); sec.appendChild(d);
     }
     if (k.dokazi) {
