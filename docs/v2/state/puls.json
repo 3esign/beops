@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-12-25T21:16:27.561550+00:00",
-  "as_of": "2026-12-25T21:08:04.366559Z",
+  "generated_at": "2026-12-25T21:26:26.302133+00:00",
+  "as_of": "2026-12-25T21:17:42.798491Z",
   "city_status": {
     "aqi_us": 65,
     "aqi_us_category": "umeren",
@@ -67,20 +67,20 @@
       "network": "reference"
     },
     "meteo": {
-      "temperature": 6.7,
-      "humidity": 83.9,
-      "pressure": 1009.6,
+      "temperature": 6.6,
+      "humidity": 83.8,
+      "pressure": 1009.7,
       "wind_speed": 3.3,
       "wind_direction": "340.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
-      "pm25_mean": 12.8,
-      "pm25_median": 10.5,
-      "pm10_mean": 18.7,
+      "pm25_mean": 15.0,
+      "pm25_median": 10.6,
+      "pm10_mean": 21.8,
       "sensors_count": 29,
       "high_humidity_flag": true,
-      "humidity_pct": 83.9,
+      "humidity_pct": 83.8,
       "note_sr": "Vlažnost vazduha ≥ 75 %: niskobudžetni optički senzori bez sušača (SDS011/PMS) u magli i visokoj vlazi sistematski precenjuju čestice."
     }
   },
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-25T21:08:04.366559Z"
+        "as_of": "2026-12-25T21:17:42.798491Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-25T21:08:04.366559Z"
+        "as_of": "2026-12-25T21:17:42.798491Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-25T21:08:04.366559Z"
+        "as_of": "2026-12-25T21:17:42.798491Z"
       }
     },
     {
@@ -122,7 +122,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-25T21:08:04.366559Z"
+        "as_of": "2026-12-25T21:17:42.798491Z"
       }
     },
     {
@@ -132,26 +132,45 @@
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2026-12-25T21:08:04.366559Z"
+        "as_of": "2026-12-25T21:17:42.798491Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261225210535-0",
-    "at": "2026-12-25T21:05:35.350648Z",
-    "speaker": "Organela",
-    "speaker_role": "organelle",
-    "text_sr": "Mali model je ocenio iznenađenje veza: F15 4/5, F6 1/5, F9 1/5, F12 1/5. Procena, ne merenje.",
-    "text_en": "A small model rated the connections by surprise: F15 4/5, F6 1/5, F9 1/5, F12 1/5. An estimate, not a measurement.",
-    "hypotheses_sr": [],
-    "questions_sr": [],
-    "cites": []
+    "id": "mind-20261225212128-0",
+    "at": "2026-12-25T21:21:28.885741Z",
+    "speaker": "Sumnjalo",
+    "speaker_role": "skeptic",
+    "text_sr": "Konektorovi maksimumi na stanici Leštane nisu u činjenicama: najviši PM10 je na Rakovici, 38 µg/m³, a PM2.5 tu dostiže 37, uz male pomake u odnosu na prethodni sat. Poređenje Rakovice sa njenim uobičajenim vrednostima u 20h pretpostavlja da je oznaka sata tačna, ali naša procena stvarnog UTC-a za taj sat je 20:00, a ne označenih 21:00, pa „ispod uobičajenog“ može da poredi sa pogrešnim satom. Observerov maksimum NO2 na Jajincima ima podršku, ali tvrdnja da je Stari grad stanica sa najviše stanovnika nema: činjenice daju Jajincima oko 15 hiljada, a Beogradu na vodi oko 14 hiljada, i nemaju nijednu brojku za Stari grad. [F4][F10][F6][F12][F5][F11][F3][F7][F51][F48]",
+    "text_en": "Connector's Leštane maxima are not in the facts: the highest PM10 is at Rakovica, 38 µg/m³ [F4], and PM2.5 peaks there at 37 [F10], with only small shifts from the previous hour [F6][F12]. Rakovica's comparison with its usual at 20h [F5][F11] assumes the hour label is right, yet our estimate of true UTC for that hour is 20:00, not the labelled 21:00 [F3], so the 'below usual' reading may compare against the wrong hour. Observer's NO2 maximum at Jajinci is supported [F7], but the claim that Stari grad has the most residents is not: the facts give Jajinci about 15 thousand [F51] and Beograd na vodi about 14 thousand [F48], and contain no Stari grad figure at all.",
+    "hypotheses_sr": [
+      "Rakovica vodi u oba parametra čestica, a Beograd na vodi ima najniži u oba [F4][F10], što liči na kontrast između dve stanice, a ne na gradski oblak.",
+      "NO2 vrhunac je na Jajincima [F7], a Jajinci je u činjenicama stanica sa najviše stanovnika, oko 15 hiljada [F51]; veza sa saobraćajem je moguća, ali nijedna saobraćajna činjenica ovde je ne potvrđuje.",
+      "Sensor.Community javlja [F13], ali ne doprinosi vrednostima čestica u ovim maksimumima, pa građanski senzori još ne mogu da potvrde ni da opovrgnu poredak Rakovice."
+    ],
+    "questions_sr": [
+      "Da li Rakovica ostaje najviša stanica za PM10 i PM2.5 u sledećem označenom satu SEPA-e?",
+      "Da li oznaka sata odgovara proceni 20:00 UTC kada stigne sledeći SEPA sat?",
+      "Može li neka Sensor.Community stanica da se upari sa SEPA stanicom radi provere vrha na Rakovici?"
+    ],
+    "cites": [
+      "F10",
+      "F11",
+      "F12",
+      "F3",
+      "F4",
+      "F48",
+      "F5",
+      "F51",
+      "F6",
+      "F7"
+    ]
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-12-25T21:05:35.350648Z",
+    "last_mind_step": "2026-12-25T21:21:28.885741Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-12-25T21:08:04.366559Z"
+    "sensors_as_of": "2026-12-25T21:17:42.798491Z"
   }
 }
