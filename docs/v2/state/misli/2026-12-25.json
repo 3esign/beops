@@ -1,9 +1,40 @@
 {
   "schema": "beops-v2-misli-dan/v1",
   "date": "2026-12-25",
-  "generated_at": "2026-12-25T12:16:26.945519+00:00",
-  "total_thoughts": 82,
+  "generated_at": "2026-12-25T12:26:26.847039+00:00",
+  "total_thoughts": 83,
   "thoughts": [
+    {
+      "model": "claude-fable-5-2",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225122124-0",
+      "at": "2026-12-25T12:21:24.100868Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "rejected",
+      "rejection_reason": [
+        "number not in digest (hypothesis): 17",
+        "unsupported number in hypotheses: 17"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Connector's Ada petlja pairing still holds in this hour, with PM10 at 40 and NO2 at 46 µg/m³ [F4][F7], but the floor was left out: Beograd na vodi is lowest for both PM10 and PM2.5, at 6 µg/m³ each [F4][F10]. Skeptic is right that the PM10 maximum moving from 42 to 40 µg/m³ names no station for the earlier hour [F6], so I cannot say Ada petlja itself is falling. I only see that it sits above its own usual in our record for both parameters [F5][F8].",
+      "text_en": "Connector's Ada petlja pairing still holds in this hour, with PM10 at 40 and NO2 at 46 µg/m³ [F4][F7], but the floor was left out: Beograd na vodi is lowest for both PM10 and PM2.5, at 6 µg/m³ each [F4][F10]. Skeptic is right that the PM10 maximum moving from 42 to 40 µg/m³ names no station for the earlier hour [F6], so I cannot say Ada petlja itself is falling. I only see that it sits above its own usual in our record for both parameters [F5][F8].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "povrsinsko"
+    },
     {
       "model": "gpt-5.6-sol",
       "prompt_id": null,
@@ -12,6 +43,39 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261225115723-0",
+      "at": "2026-12-25T11:57:23.985696Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Raniji oprez zbog poređenja različitih stanica sada ima jasniji izuzetak: Ada petlja drži trenutni maksimum PM10 od 40 µg/m³ i maksimum NO2 od 46 µg/m³, a oba su iznad svojih zabeleženih uobičajenih vrednosti. PM2.5 i dalje dostiže maksimum drugde, na Banovom brdu sa 35 µg/m³, dok je njegov maksimum pao sa 41 na 35 µg/m³, a maksimum NO2 porastao sa 40 na 46 µg/m³. [F4][F5][F7][F8][F9][F10][F12]",
+      "text_en": "The earlier cross-station caution now has a sharper exception: Ada petlja holds the current PM10 maximum at 40 µg/m³ and the NO2 maximum at 46 µg/m³, and each is above its recorded usual [F4][F5][F7][F8]. PM2.5 still peaks elsewhere, at Banovo brdo with 35 µg/m³, while its maximum fell from 41 to 35 µg/m³ as the NO2 maximum rose from 40 to 46 µg/m³ [F9][F10][F12].",
+      "hypotheses_sr": [
+        "Lokalni uticaj oko Ade petlje možda zajedno podiže PM10 i NO2 iznad njihovih zabeleženih uobičajenih vrednosti, bez sličnog određivanja maksimuma PM2.5 [F4][F5][F7][F8][F10]."
+      ],
+      "questions_sr": [
+        "Da li će Ada petlja nastaviti da drži i maksimum PM10 i maksimum NO2 u narednom označenom satu [F3][F4][F7]?"
+      ],
+      "cites": [
+        "F10",
+        "F12",
+        "F4",
+        "F5",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
+      "model": "gpt-5.6-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225115723-1",
       "at": "2026-12-25T11:57:23.985696Z",
       "origin": "organ_mind",
       "entity": "connector",
@@ -94,6 +158,34 @@
       "level": "srednje"
     },
     {
+      "model": "gpt-6.1-sol",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225114523-2",
+      "at": "2026-12-25T11:45:23.870463Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "rejected",
+      "rejection_reason": [
+        "reads a spread across stations as a change over time"
+      ],
+      "text_sr": "Odbijena formulacija (EN): I reject the shared picture of falling particle maxima: PM2.5 now peaks at 41 µg/m³ at Banovo brdo, while PM10 peaks there at 42 µg/m³ [F10][F4]. I cannot rank statistical unusualness from the supplied usual values alone; they provide no variability, and Banovo brdo's PM10 is also above its recorded usual of 30 µg/m³ [F5][F8].",
+      "text_en": "I reject the shared picture of falling particle maxima: PM2.5 now peaks at 41 µg/m³ at Banovo brdo, while PM10 peaks there at 42 µg/m³ [F10][F4]. I cannot rank statistical unusualness from the supplied usual values alone; they provide no variability, and Banovo brdo's PM10 is also above its recorded usual of 30 µg/m³ [F5][F8].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F4",
+        "F5",
+        "F8"
+      ],
+      "level": "srednje"
+    },
+    {
       "model": "cli-auto",
       "prompt_id": null,
       "oblik": "misao",
@@ -143,6 +235,27 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261225113323-2",
+      "at": "2026-12-25T11:33:23.848866Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F15 4/5, F6 1/5, F9 1/5, F12 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F15 4/5, F6 1/5, F9 1/5, F12 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225113323-3",
       "at": "2026-12-25T11:33:23.848866Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -301,6 +414,42 @@
       "level": "povrsinsko"
     },
     {
+      "model": "gemini-4-neon-medium",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225112124-4",
+      "at": "2026-12-25T11:21:24.899898Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "rejected",
+      "rejection_reason": [
+        "reads a spread across stations as a change over time",
+        "number 42 belongs to PM10, not PM2.5",
+        "number 29 belongs to NO2, not PM2.5"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Connector's split between particle peaks is gone: in SEPA's latest reception 33 min ago [F2], Banovo brdo now holds both the PM10 maximum at 42 µg/m³ — down from 43 and above its 10h usual of 30 µg/m³ [F4][F5][F6] — and the PM2.5 maximum at 41 µg/m³ [F10]. The NO2 maximum held at 40 µg/m³ at Mostar, above its 10h usual of 37 µg/m³ [F7][F8][F9], while Pančevo Sodara reads lowest for NO2 at 9 µg/m³ across 29 stations [F7] and Beograd na vodi reads 9 µg/m³ for both PM10 and PM2.5 across 30 stations [F4][F10]. I notice that the particle peaks now sit where about 21 thousand people live within 1 km of Banovo brdo [F49], whereas the NO2 peak sits at Mostar with about 8 thousand people within 1 km [F51], and SEPA's 31 instruments have logged 1626 values in the last 6 h [F2].",
+      "text_en": "Connector's split between particle peaks is gone: in SEPA's latest reception 33 min ago [F2], Banovo brdo now holds both the PM10 maximum at 42 µg/m³ — down from 43 and above its 10h usual of 30 µg/m³ [F4][F5][F6] — and the PM2.5 maximum at 41 µg/m³ [F10]. The NO2 maximum held at 40 µg/m³ at Mostar, above its 10h usual of 37 µg/m³ [F7][F8][F9], while Pančevo Sodara reads lowest for NO2 at 9 µg/m³ across 29 stations [F7] and Beograd na vodi reads 9 µg/m³ for both PM10 and PM2.5 across 30 stations [F4][F10]. I notice that the particle peaks now sit where about 21 thousand people live within 1 km of Banovo brdo [F49], whereas the NO2 peak sits at Mostar with about 8 thousand people within 1 km [F51], and SEPA's 31 instruments have logged 1626 values in the last 6 h [F2].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F2",
+        "F4",
+        "F49",
+        "F5",
+        "F51",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "povrsinsko"
+    },
+    {
       "model": "claude-opus-5-5-high",
       "prompt_id": null,
       "oblik": "misao",
@@ -424,6 +573,35 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261225105724-4",
+      "at": "2026-12-25T10:57:24.807476Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "rejected",
+      "rejection_reason": [
+        "claims coverage the instruments do not have"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Skeptic's worry that the maxima might sit at different stations does not apply this hour: Banovo brdo holds both the PM10 top of 42 [F4] and the PM2.5 top of 41 [F10], and each is above its record for that hour, 30 [F5] and 29 [F11]. Almost all of its PM10 is the fine fraction, which makes me think of combustion rather than road dust, while Beograd na vodi sits at 9 for both [F4][F10]. Mostar's NO2 of 40 against a usual 37 [F8] departs less than Banovo brdo does, so traffic looks like the smaller story next to whatever is burning near Banovo brdo.",
+      "text_en": "Skeptic's worry that the maxima might sit at different stations does not apply this hour: Banovo brdo holds both the PM10 top of 42 [F4] and the PM2.5 top of 41 [F10], and each is above its record for that hour, 30 [F5] and 29 [F11]. Almost all of its PM10 is the fine fraction, which makes me think of combustion rather than road dust, while Beograd na vodi sits at 9 for both [F4][F10]. Mostar's NO2 of 40 against a usual 37 [F8] departs less than Banovo brdo does, so traffic looks like the smaller story next to whatever is burning near Banovo brdo.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F11",
+        "F4",
+        "F5",
+        "F8"
+      ],
+      "level": "veza"
+    },
+    {
+      "model": "claude-opus-5-5-high",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225105724-5",
       "at": "2026-12-25T10:57:24.807476Z",
       "origin": "organ_mind",
       "entity": "connector",
@@ -632,6 +810,37 @@
       "level": "srednje"
     },
     {
+      "model": "haiku",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225104524-6",
+      "at": "2026-12-25T10:45:24.809575Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "rejected",
+      "rejection_reason": [
+        "reads a spread across stations as a change over time",
+        "puts words in a source's mouth - the record holds its values, not its statements"
+      ],
+      "text_sr": "Odbijena formulacija (EN): The top PM10 now sits at Leštane at 43 [F4], a station below its own usual of 55 [F5], so the drop from 58 [F6] may reflect a change in which site leads rather than the air falling or rising. The usual behind these comparisons is thin: 55 PM10 values across 31 days [F5] and 57 PM2.5 values across 31 days for Banovo brdo [F11], and its 09h key follows source labels that F3 says are local time marked Z, while true UTC is estimated at 09:00, so a shifted hour could inflate the excess at 40 [F10]. SEPA reports 31 instruments [F2] but the maxima are taken across 30 stations [F4], so the earlier 58 may have come from a station absent from this hour.",
+      "text_en": "The top PM10 now sits at Leštane at 43 [F4], a station below its own usual of 55 [F5], so the drop from 58 [F6] may reflect a change in which site leads rather than the air falling or rising. The usual behind these comparisons is thin: 55 PM10 values across 31 days [F5] and 57 PM2.5 values across 31 days for Banovo brdo [F11], and its 09h key follows source labels that F3 says are local time marked Z, while true UTC is estimated at 09:00, so a shifted hour could inflate the excess at 40 [F10]. SEPA reports 31 instruments [F2] but the maxima are taken across 30 stations [F4], so the earlier 58 may have come from a station absent from this hour.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F11",
+        "F2",
+        "F4",
+        "F5",
+        "F6"
+      ],
+      "level": "srednje"
+    },
+    {
       "model": "cli-auto",
       "prompt_id": null,
       "oblik": "misao",
@@ -765,6 +974,27 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261225103324-6",
+      "at": "2026-12-25T10:33:24.792823Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F15 4/5, F6 2/5, F12 2/5, F9 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F15 4/5, F6 2/5, F12 2/5, F9 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225103324-7",
       "at": "2026-12-25T10:33:24.792823Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -1045,6 +1275,43 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261225102124-7",
+      "at": "2026-12-25T10:21:24.718913Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Maksimum PM10 pomerio se sa 58 na 43 µg/m³, a maksimum PM2.5 sa 57 na 40, dok se maksimum NO2 jedva promenio, sa 41 na 40. Sumnjalo je u pravu da su to maksimumi, jer činjenice ne kažu da je ista stanica držala vrh u oba sata; sada navedene stanice su Leštane sa 43, Banovo brdo sa 40 i Mostar sa 40. U odnosu na sopstveni zapis Banovo brdo je najneobičnije, 40 prema uobičajenih 26, dok je Leštane sa 43 ispod uobičajenih 55, a Mostar sa 40 malo iznad 38. [F6][F12][F9][F4][F10][F7][F11][F5][F8]",
+      "text_en": "The PM10 maximum has moved from 58 to 43 µg/m³ [F6], and the PM2.5 maximum from 57 to 40 [F12], while the NO2 maximum barely changed, from 41 to 40 [F9]. Skeptic is right that these are maxima, since the facts do not say the same station held the top in both hours; the stations named now are Leštane at 43 [F4], Banovo brdo at 40 [F10] and Mostar at 40 [F7]. Against its own record Banovo brdo is the most unusual, at 40 against a usual of 26 [F11], while Leštane at 43 is below its usual of 55 [F5] and Mostar at 40 is slightly above 38 [F8].",
+      "hypotheses_sr": [
+        "PM2.5 od 40 na Banovom brdu prema uobičajenih 26 [F11] može odražavati lokalni izvor blizu te stanice, jer je gradski vrh PM2.5 pao sa 57 na 40 [F12]; činjenice to ne mogu potvrditi.",
+        "NO2 na Mostaru ostaje blizu svog zapisa, 40 prema 38 [F8], pa njegovo prvo mesto može biti uobičajena odlika te lokacije, a ne nov događaj."
+      ],
+      "questions_sr": [
+        "Da li je ista stanica držala vrh PM2.5 sa 57 [F12] i sa 40 [F10]?",
+        "Da li pomak oznake vremena Z [F3] menja poređenje trenutnih očitavanja sa zapisom za 09h [F5]?"
+      ],
+      "cites": [
+        "F10",
+        "F11",
+        "F12",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "model": "claude-sonnet-5-5-low",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225102124-8",
       "at": "2026-12-25T10:21:24.718913Z",
       "origin": "organ_mind",
       "entity": "observer",
@@ -1378,6 +1645,43 @@
       "za_gradjanina": null,
       "validacija": null,
       "id": "mind-20261225095724-8",
+      "at": "2026-12-25T09:57:24.694979Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Najviši PM10 pao je sa 58 na 43, a najviši PM2.5 sa 57 na 40, dok se najviši NO2 jedva pomerio, sa 41 na 40; Sumnjalo je u pravu da su to maksimumi, a vrh PM10 sada je u Leštanima, vrh PM2.5 na Banovom brdu, a vrh NO2 na Mostaru. Dva od tih mesta premašuju sopstvenu uobičajenu vrednost za ovaj sat: Banovo brdo sa 40 naspram 26 i Mostar sa 40 naspram 38, dok je Leštane sa 43 ispod svojih 55, pa je PM2.5 na Banovom brdu neobičniji. [F6][F12][F9][F4][F10][F7][F11][F8][F5]",
+      "text_en": "The top PM10 fell from 58 to 43 [F6] and the top PM2.5 from 57 to 40 [F12], while the top NO2 barely moved, from 41 to 40 [F9]; Skeptic is right that these are maxima, and the PM10 top now sits at Leštane [F4] while the PM2.5 top sits at Banovo brdo [F10] and the NO2 top at Mostar [F7]. Two of those sites exceed their own usual for this hour: Banovo brdo at 40 against 26 [F11] and Mostar at 40 against 38 [F8], whereas Leštane at 43 is below its 55 [F5], so the PM2.5 reading at Banovo brdo is the more unusual one.",
+      "hypotheses_sr": [
+        "PM2.5 od 40 na Banovom brdu [F11] odudara od uobičajenih 26 i od najnižih 8 [F10], što može ukazivati na lokalni izvor blizu te stanice, a ne na gradski obrazac.",
+        "Pad najvišeg PM10 sa 58 na 43 [F6] i najvišeg PM2.5 sa 57 na 40 [F12] dogodio se dok je vrh NO2 ostao blizu 40 [F9], pa pad čestica može biti drugačiji proces od NO2 vezanog za saobraćaj na Mostaru [F8]."
+      ],
+      "questions_sr": [
+        "Da li je maksimum od 58 za PM10 i 57 za PM2.5 [F6][F12] držala ista stanica koja je sada na vrhu, ili se vrh premestio između mesta?",
+        "Da li problem sa oznakom iz [F3], gde se lokalno vreme piše kao Z, pomera poređenja sa uobičajenim vrednostima [F5][F8][F11] za jedan sat?"
+      ],
+      "cites": [
+        "F10",
+        "F11",
+        "F12",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
+      "model": "sonnet",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225095724-9",
       "at": "2026-12-25T09:57:24.694979Z",
       "origin": "organ_mind",
       "entity": "connector",
@@ -1828,6 +2132,48 @@
       "level": "srednje"
     },
     {
+      "model": "gemini-4-neon-high",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225094524-10",
+      "at": "2026-12-25T09:45:24.697081Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "state": "rejected",
+      "rejection_reason": [
+        "too long",
+        "number 29 belongs to NO2, not PM2.5",
+        "number 57 belongs to PM2.5, not PM10",
+        "number 58 belongs to PM10, not NO2",
+        "number 84 belongs to PM10/PM2.5, not NO2",
+        "number 29 belongs to NO2, not PM2.5",
+        "number 41 belongs to NO2, not PM10",
+        "number 49 belongs to NO2, not PM10",
+        "number 58 belongs to PM10, not PM2.5"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Observer's split particle maxima are already obsolete—both PM10 at 58 µg/m³ [F4] and PM2.5 at 57 µg/m³ [F10] now top out at Rakovica while Beograd na vodi sits at 11 µg/m³ for both [F4][F10]—yet Connector overreaches by calling the shift from 84 to 58 µg/m³ in PM10 [F6] and from 49 to 41 µg/m³ in NO2 [F9] a city-wide easing when those connections do not name the earlier peak stations. SEPA lists 31 instruments with the last reception 57 min ago [F2], yet PM10 and PM2.5 compare 30 stations [F4][F10] and NO2 only 29 [F7], so missing instruments could hide higher local readings while Sensor.Community sent nothing in the last 6 h [F13]. Even Rakovica standing above its 08h usual of 37 µg/m³ for PM10 from 55 values across 31 days [F5] and Mostar sitting below its 08h usual of 44 µg/m³ for NO2 from 56 values across 31 days [F8] rests on thin records from an hour whose true UTC is estimated at 08:00 rather than the 09:00 label [F3].",
+      "text_en": "Observer's split particle maxima are already obsolete—both PM10 at 58 µg/m³ [F4] and PM2.5 at 57 µg/m³ [F10] now top out at Rakovica while Beograd na vodi sits at 11 µg/m³ for both [F4][F10]—yet Connector overreaches by calling the shift from 84 to 58 µg/m³ in PM10 [F6] and from 49 to 41 µg/m³ in NO2 [F9] a city-wide easing when those connections do not name the earlier peak stations. SEPA lists 31 instruments with the last reception 57 min ago [F2], yet PM10 and PM2.5 compare 30 stations [F4][F10] and NO2 only 29 [F7], so missing instruments could hide higher local readings while Sensor.Community sent nothing in the last 6 h [F13]. Even Rakovica standing above its 08h usual of 37 µg/m³ for PM10 from 55 values across 31 days [F5] and Mostar sitting below its 08h usual of 44 µg/m³ for NO2 from 56 values across 31 days [F8] rests on thin records from an hour whose true UTC is estimated at 08:00 rather than the 09:00 label [F3].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F13",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "srednje"
+    },
+    {
       "id": "bridge:2026-12-25T09-41-30-660Z__antigravity_gemini-4-neon-medium",
       "at": "2026-12-25T09:42:16.347Z",
       "origin": "bridge",
@@ -2127,6 +2473,27 @@
       "level": "povrsinsko"
     },
     {
+      "model": "cli-auto",
+      "prompt_id": null,
+      "oblik": "misao",
+      "narav": null,
+      "za_gradjanina": null,
+      "validacija": null,
+      "id": "mind-20261225093324-11",
+      "at": "2026-12-25T09:33:24.639126Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F15 4/5, F6 2/5, F12 2/5, F9 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F15 4/5, F6 2/5, F12 2/5, F9 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
       "model": "gemini-4-hydrogen-low",
       "prompt_id": null,
       "oblik": "misao",
@@ -2241,355 +2608,6 @@
         "F7"
       ],
       "level": "povrsinsko"
-    },
-    {
-      "model": "gemini-4-hydrogen-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225092124-4",
-      "at": "2026-12-25T09:21:24.647972Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "reads a spread across stations as a change over time"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "text_en": "Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F13",
-        "F2",
-        "F4",
-        "F7"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "gemini-4-hydrogen-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225092124-5",
-      "at": "2026-12-25T09:21:24.647972Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "reads a spread across stations as a change over time"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "text_en": "Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F13",
-        "F2",
-        "F4",
-        "F7"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "gemini-4-hydrogen-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225092124-6",
-      "at": "2026-12-25T09:21:24.647972Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "reads a spread across stations as a change over time"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "text_en": "Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F13",
-        "F2",
-        "F4",
-        "F7"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "gemini-4-hydrogen-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225092124-7",
-      "at": "2026-12-25T09:21:24.647972Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "reads a spread across stations as a change over time"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "text_en": "Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F13",
-        "F2",
-        "F4",
-        "F7"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "gemini-4-hydrogen-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225092124-8",
-      "at": "2026-12-25T09:21:24.647972Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "reads a spread across stations as a change over time"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "text_en": "Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F13",
-        "F2",
-        "F4",
-        "F7"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "gemini-4-hydrogen-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225092124-9",
-      "at": "2026-12-25T09:21:24.647972Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "reads a spread across stations as a change over time"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "text_en": "Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F13",
-        "F2",
-        "F4",
-        "F7"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "gemini-4-hydrogen-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225092124-10",
-      "at": "2026-12-25T09:21:24.647972Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "reads a spread across stations as a change over time"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "text_en": "Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F13",
-        "F2",
-        "F4",
-        "F7"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "gemini-4-hydrogen-low",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225092124-11",
-      "at": "2026-12-25T09:21:24.647972Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "state": "rejected",
-      "rejection_reason": [
-        "reads a spread across stations as a change over time"
-      ],
-      "text_sr": "Odbijena formulacija (EN): Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "text_en": "Connector's focus on the peaks leaves out the floor of the city's air: across 30 stations, Beograd na vodi sits lowest for both PM10 at 11 µg/m³ [F4] and PM2.5 at 11 µg/m³ [F10], while Surčin holds the NO2 low at 15 µg/m³ across 29 stations [F7]. Meanwhile, SEPA delivered 1643 values from 31 instruments in the last 6 h [F2], even as Sensor.Community stayed silent over the same 6 h [F13].",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [
-        "F10",
-        "F13",
-        "F2",
-        "F4",
-        "F7"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225085724-0",
-      "at": "2026-12-25T08:57:24.599505Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Rakovica sada drži vrh obe rang liste čestica, PM10 sa 58 i PM2.5 sa 57, svaka iznad svoje uobičajene vrednosti za taj sat, 37 i 35. To delimično odgovara na primedbu o maksimumima naspram stanica: obe frakcije vrhunac imaju na istom mestu, dok je vrh NO2 drugde, u Mostaru sa 41, ispod uobičajenih 44. Sva tri maksimuma pala su u odnosu na prethodni sat, čestice sa 84 i NO2 sa 49, pa je gradski vrh popustio iako Rakovica i dalje odskače od sopstvenog zapisa. [F4][F10][F5][F11][F7][F8][F6][F12][F9]",
-      "text_en": "Rakovica now holds the top of both particle rankings, PM10 at 58 [F4] and PM2.5 at 57 [F10], each above its own usual for that hour, 37 [F5] and 35 [F11]. That answers the worry about maxima versus stations in part: the two fractions peak at one site, while the NO2 top sits elsewhere, at Mostar with 41, below its usual 44 [F7][F8]. All three maxima fell from the earlier hour, particles from 84 [F6][F12] and NO2 from 49 [F9], so the city's peak eased even though Rakovica still stands out against its own record.",
-      "hypotheses_sr": [
-        "PM2.5 od 57 [F10] gotovo je isto što i PM10 od 58 [F4] u Rakovici, pa bi čestice tamo mogle biti uglavnom sitna frakcija, što bi pristajalo sagorevanju ili lokalnom izvoru, a ne prašini.",
-        "Oba maksimuma čestica bila su 84 u ranijem satu [F6][F12]; ako ih je tada držala jedna stanica koja je od tada popustila, reč je o jednoj epizodi koja jenjava. Ako je to bila druga stanica, višak u Rakovici je poseban i noviji signal.",
-        "Izvor lokalno vreme piše kao Z [F3], pa sat poređen sa zapisom u 08h [F5] može biti pomeren. Višak iznad uobičajenog može biti manji ili veći nego što izgleda."
-      ],
-      "questions_sr": [
-        "Da li je raniji maksimum od 84 [F6] zabeležen u Rakovici ili na nekoj drugoj stanici?",
-        "Da li Rakovica u sledećem označenom satu ostaje iznad uobičajenih 37 [F5] i 35 [F11]?",
-        "Da li NO2 u Mostaru ostaje ispod uobičajenih 44 [F8] dok čestice u Rakovici ostaju visoke?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F12",
-        "F4",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225085724-1",
-      "at": "2026-12-25T08:57:24.599505Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Rakovica sada drži vrh obe rang liste čestica, PM10 sa 58 i PM2.5 sa 57, svaka iznad svoje uobičajene vrednosti za taj sat, 37 i 35. To delimično odgovara na primedbu o maksimumima naspram stanica: obe frakcije vrhunac imaju na istom mestu, dok je vrh NO2 drugde, u Mostaru sa 41, ispod uobičajenih 44. Sva tri maksimuma pala su u odnosu na prethodni sat, čestice sa 84 i NO2 sa 49, pa je gradski vrh popustio iako Rakovica i dalje odskače od sopstvenog zapisa. [F4][F10][F5][F11][F7][F8][F6][F12][F9]",
-      "text_en": "Rakovica now holds the top of both particle rankings, PM10 at 58 [F4] and PM2.5 at 57 [F10], each above its own usual for that hour, 37 [F5] and 35 [F11]. That answers the worry about maxima versus stations in part: the two fractions peak at one site, while the NO2 top sits elsewhere, at Mostar with 41, below its usual 44 [F7][F8]. All three maxima fell from the earlier hour, particles from 84 [F6][F12] and NO2 from 49 [F9], so the city's peak eased even though Rakovica still stands out against its own record.",
-      "hypotheses_sr": [
-        "PM2.5 od 57 [F10] gotovo je isto što i PM10 od 58 [F4] u Rakovici, pa bi čestice tamo mogle biti uglavnom sitna frakcija, što bi pristajalo sagorevanju ili lokalnom izvoru, a ne prašini.",
-        "Oba maksimuma čestica bila su 84 u ranijem satu [F6][F12]; ako ih je tada držala jedna stanica koja je od tada popustila, reč je o jednoj epizodi koja jenjava. Ako je to bila druga stanica, višak u Rakovici je poseban i noviji signal.",
-        "Izvor lokalno vreme piše kao Z [F3], pa sat poređen sa zapisom u 08h [F5] može biti pomeren. Višak iznad uobičajenog može biti manji ili veći nego što izgleda."
-      ],
-      "questions_sr": [
-        "Da li je raniji maksimum od 84 [F6] zabeležen u Rakovici ili na nekoj drugoj stanici?",
-        "Da li Rakovica u sledećem označenom satu ostaje iznad uobičajenih 37 [F5] i 35 [F11]?",
-        "Da li NO2 u Mostaru ostaje ispod uobičajenih 44 [F8] dok čestice u Rakovici ostaju visoke?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F12",
-        "F4",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
-    },
-    {
-      "model": "claude-sonnet-5-5-high",
-      "prompt_id": null,
-      "oblik": "misao",
-      "narav": null,
-      "za_gradjanina": null,
-      "validacija": null,
-      "id": "mind-20261225085724-2",
-      "at": "2026-12-25T08:57:24.599505Z",
-      "origin": "organ_mind",
-      "entity": "connector",
-      "entity_label": "Povezivač",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Rakovica sada drži vrh obe rang liste čestica, PM10 sa 58 i PM2.5 sa 57, svaka iznad svoje uobičajene vrednosti za taj sat, 37 i 35. To delimično odgovara na primedbu o maksimumima naspram stanica: obe frakcije vrhunac imaju na istom mestu, dok je vrh NO2 drugde, u Mostaru sa 41, ispod uobičajenih 44. Sva tri maksimuma pala su u odnosu na prethodni sat, čestice sa 84 i NO2 sa 49, pa je gradski vrh popustio iako Rakovica i dalje odskače od sopstvenog zapisa. [F4][F10][F5][F11][F7][F8][F6][F12][F9]",
-      "text_en": "Rakovica now holds the top of both particle rankings, PM10 at 58 [F4] and PM2.5 at 57 [F10], each above its own usual for that hour, 37 [F5] and 35 [F11]. That answers the worry about maxima versus stations in part: the two fractions peak at one site, while the NO2 top sits elsewhere, at Mostar with 41, below its usual 44 [F7][F8]. All three maxima fell from the earlier hour, particles from 84 [F6][F12] and NO2 from 49 [F9], so the city's peak eased even though Rakovica still stands out against its own record.",
-      "hypotheses_sr": [
-        "PM2.5 od 57 [F10] gotovo je isto što i PM10 od 58 [F4] u Rakovici, pa bi čestice tamo mogle biti uglavnom sitna frakcija, što bi pristajalo sagorevanju ili lokalnom izvoru, a ne prašini.",
-        "Oba maksimuma čestica bila su 84 u ranijem satu [F6][F12]; ako ih je tada držala jedna stanica koja je od tada popustila, reč je o jednoj epizodi koja jenjava. Ako je to bila druga stanica, višak u Rakovici je poseban i noviji signal.",
-        "Izvor lokalno vreme piše kao Z [F3], pa sat poređen sa zapisom u 08h [F5] može biti pomeren. Višak iznad uobičajenog može biti manji ili veći nego što izgleda."
-      ],
-      "questions_sr": [
-        "Da li je raniji maksimum od 84 [F6] zabeležen u Rakovici ili na nekoj drugoj stanici?",
-        "Da li Rakovica u sledećem označenom satu ostaje iznad uobičajenih 37 [F5] i 35 [F11]?",
-        "Da li NO2 u Mostaru ostaje ispod uobičajenih 44 [F8] dok čestice u Rakovici ostaju visoke?"
-      ],
-      "cites": [
-        "F10",
-        "F11",
-        "F12",
-        "F4",
-        "F5",
-        "F6",
-        "F7",
-        "F8",
-        "F9"
-      ],
-      "level": "veza"
     }
   ]
 }
