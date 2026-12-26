@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-12-26T15:06:27.778584+00:00",
-  "as_of": "2026-12-26T14:57:36.192838Z",
+  "generated_at": "2026-12-26T15:16:27.062118+00:00",
+  "as_of": "2026-12-26T15:07:53.180022Z",
   "city_status": {
     "aqi_us": 61,
     "aqi_us_category": "umeren",
@@ -67,21 +67,21 @@
       "network": "reference"
     },
     "meteo": {
-      "temperature": 8.0,
-      "humidity": 74.4,
+      "temperature": 7.9,
+      "humidity": 75.1,
       "pressure": 1014.3,
       "wind_speed": 3.8,
       "wind_direction": "320.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
-      "pm25_mean": 15.4,
-      "pm25_median": 10.6,
-      "pm10_mean": 22.9,
+      "pm25_mean": 14.2,
+      "pm25_median": 11.2,
+      "pm10_mean": 20.2,
       "sensors_count": 29,
-      "high_humidity_flag": false,
-      "humidity_pct": 74.4,
-      "note_sr": "Građanski optički senzori (5 min) prikazani su odvojeno od referentne državne mreže SEPA (1 h)."
+      "high_humidity_flag": true,
+      "humidity_pct": 75.1,
+      "note_sr": "Vlažnost vazduha ≥ 75 %: niskobudžetni optički senzori bez sušača (SDS011/PMS) u magli i visokoj vlazi sistematski precenjuju čestice."
     }
   },
   "danas_saveti": [
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-26T14:57:36.192838Z"
+        "as_of": "2026-12-26T15:07:53.180022Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-26T14:57:36.192838Z"
+        "as_of": "2026-12-26T15:07:53.180022Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-26T14:57:36.192838Z"
+        "as_of": "2026-12-26T15:07:53.180022Z"
       }
     },
     {
@@ -122,36 +122,43 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-26T14:57:36.192838Z"
+        "as_of": "2026-12-26T15:07:53.180022Z"
       }
     },
     {
       "aktivnost": "ves_na_terasi",
-      "odluka": "DA",
-      "razlog_sr": "Vazduh je čist i meteo je povoljan za sušenje.",
+      "odluka": "OPREZ",
+      "razlog_sr": "Vlaga je 75 % — veš se teško suši napolju.",
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2026-12-26T14:57:36.192838Z"
+        "as_of": "2026-12-26T15:07:53.180022Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261226144524-1",
-    "at": "2026-12-26T14:45:24.847295Z",
-    "speaker": "Organela",
-    "speaker_role": "organelle",
-    "text_sr": "Mali model je ocenio iznenađenje veza: F15 4/5, F12 3/5, F6 2/5, F9 1/5. Procena, ne merenje.",
-    "text_en": "A small model rated the connections by surprise: F15 4/5, F12 3/5, F6 2/5, F9 1/5. An estimate, not a measurement.",
-    "hypotheses_sr": [],
+    "id": "mind-20261226151324-0",
+    "at": "2026-12-26T15:13:24.419648Z",
+    "speaker": "Povezivač",
+    "speaker_role": "connector",
+    "text_sr": "Sada nalazim maksimume čestica na različitim stanicama: Omladinskih brigada prednjači za PM10 sa 53 µg/m³, dok Mirijevo prednjači za PM2.5 sa 32 µg/m³. Obe vrednosti premašuju zabeležene uobičajene vrednosti za 14h—39 µg/m³ i 27 µg/m³ redom—pa bih proverio da li se ova odvojena lokalna povećanja održavaju. [F4][F9][F5][F10]",
+    "text_en": "I now find the particle maxima separated: Omladinskih brigada leads PM10 at 53 µg/m³ [F4], while Mirijevo leads PM2.5 at 32 µg/m³ [F9]. Both exceed their recorded usual values for 14h—39 µg/m³ and 27 µg/m³ respectively—so I would check whether these distinct local elevations persist [F5][F10].",
+    "hypotheses_sr": [
+      "Razdvojeni maksimumi čestica možda odražavaju različite lokalne obrasce, a ne ravnomerno povećanje širom grada [F4][F9]."
+    ],
     "questions_sr": [],
-    "cites": []
+    "cites": [
+      "F10",
+      "F4",
+      "F5",
+      "F9"
+    ]
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-12-26T14:45:24.847295Z",
+    "last_mind_step": "2026-12-26T15:13:24.419648Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-12-26T14:57:36.192838Z"
+    "sensors_as_of": "2026-12-26T15:07:53.180022Z"
   }
 }
