@@ -25,7 +25,8 @@ const KRAJ_KEY = 'beops-kraj';
 const KRAJ_NASELJE_KEY = 'beops-kraj-naselje';
 /* 27.12.2026: Moj kraj po naselju iz grafa odluka (tools/graf_odluka.py --javno). Fajl je prazan (javno:false)
    dok Semir ne zapiše odluku o objavi (research/KARTE_KRAJA_JAVNO.json, D-011); tada se izbor naselja i ne vidi. */
-const loadKarteKraja = cachedLoad('karteKraja', 'state/karte-kraja.json');
+// Lenjo: mojkraj.js se učitava i van app.js (ugovorni testovi u vm peskovniku), a keš je ionako u STATE.
+const loadKarteKraja = () => cachedLoad('karteKraja', 'state/karte-kraja.json')();
 let DANAS_SERIJA = 'pm25';
 
 function krajNorm(s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
