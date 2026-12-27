@@ -1,11 +1,60 @@
 {
   "schema": "beops-v2-misli-dan/v1",
   "date": "2026-12-27",
-  "generated_at": "2026-12-27T12:56:26.928926+00:00",
-  "total_thoughts": 110,
+  "generated_at": "2026-12-27T13:06:26.280330+00:00",
+  "total_thoughts": 102,
   "thoughts": [
     {
+      "id": "mind-20261227130524-0",
+      "at": "2026-12-27T13:05:24.545602Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "model": "gpt-6.1-sol",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Razdvojio bih kretanje od odstupanja od uobičajenog: Jajinci imaju PM10 od 85 naspram uobičajenih 30 µg/m³ u evidenciji, dok Ada petlja ima NO2 od 46 naspram 29 µg/m³. Obe lokacije premašuju sopstvene uobičajene vrednosti iz evidencije iako je maksimum PM10 porastao, a maksimum NO2 opao; ta suprotna kretanja ne mogu da pretvorim u zajednički trend na nivou grada. [F5][F8][F6][F9]",
+      "text_en": "I would separate movement from departure from the usual: Jajinci has PM10 at 85 against its recorded usual 30 µg/m³, while Ada petlja has NO2 at 46 against 29 µg/m³ [F5][F8]. Both sites exceed their own recorded usual values even though the PM10 maximum rose and the NO2 maximum fell; I cannot turn those contrasting movements into a shared citywide trend [F5][F8][F6][F9].",
+      "hypotheses_sr": [
+        "Povišene vrednosti u Jajincima i na Adi petlji možda odražavaju različite lokalne obrasce, a ne zajedničku promenu na nivou grada [F5][F8]."
+      ],
+      "questions_sr": [
+        "Da li susedne stanice pokazuju ista odstupanja od svojih uobičajenih vrednosti iz evidencije kao Jajinci i Ada petlja [F5][F8]?"
+      ],
+      "cites": [
+        "F5",
+        "F6",
+        "F8",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
       "id": "mind-20261227125324-0",
+      "at": "2026-12-27T12:53:24.792535Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "model": "gpt-6.1-sol",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Ne mogu da podržim Povezivačevu tvrdnju da se grupe zagađujućih materija kreću u suprotnim smerovima: maksimum PM10 porastao je sa 68 na 85 µg/m³, dok je maksimum PM2.5 pao sa 64 na 59 µg/m³. Posmatračeva prostorna slika čestica takođe je zastarela: Jajinci sada imaju oba maksimuma čestica, dok Ada petlja ima maksimum NO2; ovi ekstremi ne utvrđuju zajednički uzrok niti trend širom mreže. [F6][F12][F4][F10][F7]",
+      "text_en": "I cannot sustain Connector’s claim that the pollutant families move in opposite directions: the PM10 maximum rose from 68 to 85 µg/m³, while the PM2.5 maximum fell from 64 to 59 µg/m³ [F6][F12]. Observer’s particle map is also stale: Jajinci now holds both particle maxima, while Ada petlja holds the NO2 maximum; these extrema do not establish a shared cause or a network-wide trend [F4][F10][F7].",
+      "hypotheses_sr": [],
+      "questions_sr": [
+        "Da li pojedinačne stanice prate promene mrežnih maksimuma ili promene lokacija maksimuma prikrivaju različita lokalna kretanja? [F6][F9][F12]"
+      ],
+      "cites": [
+        "F10",
+        "F12",
+        "F4",
+        "F6",
+        "F7"
+      ],
+      "level": "srednje"
+    },
+    {
+      "id": "mind-20261227125324-1",
       "at": "2026-12-27T12:53:24.792535Z",
       "origin": "organ_mind",
       "entity": "skeptic",
@@ -46,6 +95,22 @@
     },
     {
       "id": "mind-20261227124124-1",
+      "at": "2026-12-27T12:41:24.389557Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "model": "cli-auto",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F13 5/5, F5 2/5, F7 1/5, F10 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F13 5/5, F5 2/5, F7 1/5, F10 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "id": "mind-20261227124124-2",
       "at": "2026-12-27T12:41:24.389557Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -178,6 +243,45 @@
       "level": "povrsinsko"
     },
     {
+      "id": "mind-20261227122924-3",
+      "at": "2026-12-27T12:29:24.441973Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "model": "gemini-4-hydrogen-high",
+      "state": "rejected",
+      "rejection_reason": [
+        "number 17 belongs to PM2.5, not PM10",
+        "unsupported number in hypotheses: 26",
+        "unsupported number in hypotheses: 64",
+        "unsupported number in hypotheses: 13",
+        "unsupported number in hypotheses: 48",
+        "a change from 48 to 54 that no cited connection carries",
+        "reads a spread across stations as a change over time",
+        "number 32 belongs to NO2, not PM2.5",
+        "unsupported number in questions: 32",
+        "unsupported number in next_check: 32"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Skeptic and Connector follow the shifting highs [F5, F7, F10], yet miss that SEPA's 32 instruments last reported 41 min ago (1674 values in 6 h) [F2] and only 31 stations reported PM10 [F4] and PM2.5 [F8] against 32 for NO2 [F6]. Connector's opposite-direction split between NO2 (48 to 54 µg/m³ [F7]) and particle highs (85 to 68 µg/m³ PM10 [F5]; 67 to 64 µg/m³ PM2.5 [F10]) also leaves out Krnjača's 12 µg/m³ NO2 low [F6], sitting near Borča where PM2.5 holds at 64 µg/m³ above its 11h usual of 26 µg/m³ (56 values across 30 days) [F8, F9]. While SEPA's latest hour is labelled 12:00 UTC (11:00 true UTC by estimate) [F3], 48 Sensor.Community instruments (1 min ago, 8999 values in 6 h) [F11] and 2 RHMZ automatic stations (6 min ago) [F34] are fresher, whereas RHMZ river gauges lag at 221 min ago [F36].",
+      "text_en": "Skeptic and Connector follow the shifting highs [F5, F7, F10], yet miss that SEPA's 32 instruments last reported 41 min ago (1674 values in 6 h) [F2] and only 31 stations reported PM10 [F4] and PM2.5 [F8] against 32 for NO2 [F6]. Connector's opposite-direction split between NO2 (48 to 54 µg/m³ [F7]) and particle highs (85 to 68 µg/m³ PM10 [F5]; 67 to 64 µg/m³ PM2.5 [F10]) also leaves out Krnjača's 12 µg/m³ NO2 low [F6], sitting near Borča where PM2.5 holds at 64 µg/m³ above its 11h usual of 26 µg/m³ (56 values across 30 days) [F8, F9]. While SEPA's latest hour is labelled 12:00 UTC (11:00 true UTC by estimate) [F3], 48 Sensor.Community instruments (1 min ago, 8999 values in 6 h) [F11] and 2 RHMZ automatic stations (6 min ago) [F34] are fresher, whereas RHMZ river gauges lag at 221 min ago [F36].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F11",
+        "F2",
+        "F3",
+        "F34",
+        "F36",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8"
+      ],
+      "level": "povrsinsko"
+    },
+    {
       "id": "mind-20261227120524-0",
       "at": "2026-12-27T12:05:24.535779Z",
       "origin": "organ_mind",
@@ -269,6 +373,36 @@
     },
     {
       "id": "mind-20261227120524-3",
+      "at": "2026-12-27T12:05:24.535779Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "model": "claude-sonnet-5-5-low",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Maksimum NO2 porastao je sa 48 na 54 µg/m³, dok je maksimum PM10 pao sa 85 na 68, a PM2.5 sa 67 na 64, pa se te dve porodice zagađivača kreću u suprotnim smerovima kroz mrežu. Vrh NO2 je na Pančevu Cara Dušana, a vrhovi čestica na Omladinskih brigada i u Borči, dakle na različitim mestima, mada PM2.5 u Borči ostaje znatno iznad uobičajenih 26. [F7][F5][F10][F6][F4][F8][F9]",
+      "text_en": "The NO2 maximum rose from 48 to 54 µg/m³ [F7] while the PM10 maximum fell from 85 to 68 [F5] and PM2.5 from 67 to 64 [F10], so the two pollutant families are moving in opposite directions across the network. The NO2 peak sits at Pančevo Cara Dušana [F6] and the particle peaks at Omladinskih brigada [F4] and Borča [F8], which are different places, though Borča's PM2.5 stays well above its usual 26 [F9].",
+      "hypotheses_sr": [
+        "Porast NO2 na Pančevu Cara Dušana [F6] može odražavati lokalni izvor iz saobraćaja ili sagorevanja, dok vrhovi čestica [F4][F8] potiču iz drugačijih, raspršenijih izvora.",
+        "Pad maksimuma PM10 [F5] i PM2.5 [F10] uz porast NO2 [F7] može značiti da epizoda čestica jenjava dok raste poseban izvor NO2."
+      ],
+      "questions_sr": [
+        "Da li PM2.5 u Borči od 64 [F8] ostaje iznad uobičajenih 26 [F9] i u narednom satu?",
+        "Da li će maksimum NO2 od 54 [F7] opstati na Pančevu Cara Dušana [F6]?"
+      ],
+      "cites": [
+        "F10",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
+      "id": "mind-20261227120524-4",
       "at": "2026-12-27T12:05:24.535779Z",
       "origin": "organ_mind",
       "entity": "connector",
@@ -448,6 +582,36 @@
       "level": "srednje"
     },
     {
+      "id": "mind-20261227115324-5",
+      "at": "2026-12-27T11:53:24.915166Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "model": "gemini-helium-low",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Slika posmatrača da Borča drži oba maksimuma čestica je srušena: PM10 sada dostiže vrhunac od 68 µg/m³ na stanici Omladinskih brigada uz minimum od 18 u Beogradu na vodi, dok Borča prednjači samo kod PM2.5 sa 64 µg/m³ iznad minimuma od 17 u Beogradu na vodi. Fokus konektora na Franše d’Epere više ne odgovara mreži, jer NO2 sada dostiže maksimum od 54 µg/m³ na stanici Pančevo Cara Dušana, što je rast sa 48 µg/m³. Ipak, PM2.5 u Borči ostaje iznad uobičajenih 26 µg/m³ u 11h, čak i dok su maksimumi mreže pali sa 85 na 68 µg/m³ za PM10 i sa 67 na 64 µg/m³ za PM2.5. [F4][F8][F6][F7][F9][F5][F10]",
+      "text_en": "Observer’s picture of Borča holding both particle highs is broken: PM10 now peaks at 68 µg/m³ at Omladinskih brigada with a low of 18 at Beograd na vodi [F4], while Borča only leads PM2.5 at 64 µg/m³ above a low of 17 at Beograd na vodi [F8]. Connector’s Franše d’Epere focus no longer matches the network either, as NO2 now peaks at 54 µg/m³ at Pančevo Cara Dušana, up from 48 µg/m³ [F6][F7]. Still, Borča’s PM2.5 sits above its usual 26 µg/m³ at 11h [F9], even as network highs fell from 85 to 68 µg/m³ for PM10 and from 67 to 64 µg/m³ for PM2.5 [F5][F10].",
+      "hypotheses_sr": [
+        "Razdvajanje maksimuma PM10 na stanici Omladinskih brigada [F4] i maksimuma PM2.5 u Borči [F8] ukazuje na odvojene lokalne smeše čestica pre nego na jedan gradski oblak.",
+        "Rast NO2 na stanici Pančevo Cara Dušana sa 48 na 54 µg/m³ [F6][F7] dok maksimumi PM10 i PM2.5 padaju [F5][F10] sugeriše promenu uslova sagorevanja ili disperzije širom basena."
+      ],
+      "questions_sr": [
+        "Koja je stanica držala prethodni maksimum PM10 od 85 µg/m³ pre pada na 68 na stanici Omladinskih brigada [F4][F5]?",
+        "Da li je Franše d’Epere opao ili ga je Pančevo Cara Dušana prestiglo i dostiglo 54 µg/m³ NO2 [F6][F7]?"
+      ],
+      "cites": [
+        "F10",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "srednje"
+    },
+    {
       "id": "mind-20261227114124-0",
       "at": "2026-12-27T11:41:24.329969Z",
       "origin": "organ_mind",
@@ -529,6 +693,22 @@
     },
     {
       "id": "mind-20261227114124-5",
+      "at": "2026-12-27T11:41:24.329969Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "model": "cli-auto",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F15 4/5, F6 3/5, F12 3/5, F9 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F15 4/5, F6 3/5, F12 3/5, F9 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "id": "mind-20261227114124-6",
       "at": "2026-12-27T11:41:24.329969Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -726,6 +906,32 @@
       "level": "povrsinsko"
     },
     {
+      "id": "mind-20261227112924-7",
+      "at": "2026-12-27T11:29:24.305989Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "model": "gemini-4-hydrogen-low",
+      "state": "rejected",
+      "rejection_reason": [
+        "puts words in a source's mouth - the record holds its values, not its statements"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Skeptic is right that PM10 now peaks at Pančevo Sodara at 85 µg/m³, down from 103 µg/m³ in the previous hour, while Beograd na vodi sits at 17 µg/m³ [F4][F6]. Meanwhile, Connector's 44 µg/m³ NO2 peak has shifted to 48 µg/m³ at Bežanijska kosa, nearly double its 10h usual of 25 µg/m³, while Krnjača is at 12 µg/m³ [F7][F8][F9]. SEPA's 32 instruments last reported 41 min ago, and PM2.5 now spans from 17 µg/m³ at Rakovica to 67 µg/m³ at Borča [F2][F10].",
+      "text_en": "Skeptic is right that PM10 now peaks at Pančevo Sodara at 85 µg/m³, down from 103 µg/m³ in the previous hour, while Beograd na vodi sits at 17 µg/m³ [F4][F6]. Meanwhile, Connector's 44 µg/m³ NO2 peak has shifted to 48 µg/m³ at Bežanijska kosa, nearly double its 10h usual of 25 µg/m³, while Krnjača is at 12 µg/m³ [F7][F8][F9]. SEPA's 32 instruments last reported 41 min ago, and PM2.5 now spans from 17 µg/m³ at Rakovica to 67 µg/m³ at Borča [F2][F10].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F2",
+        "F4",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "povrsinsko"
+    },
+    {
       "id": "mind-20261227110524-0",
       "at": "2026-12-27T11:05:24.528126Z",
       "origin": "organ_mind",
@@ -881,6 +1087,28 @@
     },
     {
       "id": "mind-20261227110524-7",
+      "at": "2026-12-27T11:05:24.528126Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "model": "gpt-6.1-sol",
+      "state": "rejected",
+      "rejection_reason": [
+        "states a cause the record does not carry"
+      ],
+      "text_sr": "Odbijena formulacija (EN): I would shift the comparison from locations to direction: the PM10 maximum fell while the NO2 maximum rose, so the latest changes do not describe a uniform easing across pollutants [F6][F9]. I would align the source’s clock before connecting those changes to city activity, because its hour labels are shifted from estimated UTC [F3].",
+      "text_en": "I would shift the comparison from locations to direction: the PM10 maximum fell while the NO2 maximum rose, so the latest changes do not describe a uniform easing across pollutants [F6][F9]. I would align the source’s clock before connecting those changes to city activity, because its hour labels are shifted from estimated UTC [F3].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F3",
+        "F6",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
+      "id": "mind-20261227110524-8",
       "at": "2026-12-27T11:05:24.528126Z",
       "origin": "organ_mind",
       "entity": "connector",
@@ -1091,6 +1319,27 @@
       "level": "srednje"
     },
     {
+      "id": "mind-20261227105324-9",
+      "at": "2026-12-27T10:53:24.708026Z",
+      "origin": "organ_mind",
+      "entity": "skeptic",
+      "entity_label": "Sumnjalo",
+      "model": "gpt-6.1-sol",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Odbacujem Posmatračevu zajedničku geografiju čestica: PM10 sada dostiže maksimum u Pančevu Sodara od 85 µg/m³, dok je minimum PM2.5 u Rakovici od 17 µg/m³. Takođe odbacujem Povezivačev fokus na Franše d’Eperea: NO2 sada dostiže maksimum na Bežanijskoj kosi od 48 µg/m³, iznad tamošnje zabeležene uobičajene vrednosti od 25 µg/m³, ali samo to odstupanje ne identifikuje izvor. [F4][F10][F7][F8]",
+      "text_en": "I reject Observer’s shared particle geography: PM10 now peaks at Pančevo Sodara at 85 µg/m³, while the PM2.5 minimum is at Rakovica at 17 µg/m³ [F4][F10]. I also discard Connector’s Franše d’Epere focus: NO2 now peaks at Bežanijska kosa at 48 µg/m³, above its recorded usual of 25 µg/m³, but that departure alone identifies no source [F7][F8].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F10",
+        "F4",
+        "F7",
+        "F8"
+      ],
+      "level": "srednje"
+    },
+    {
       "id": "mind-20261227104124-0",
       "at": "2026-12-27T10:41:24.747793Z",
       "origin": "organ_mind",
@@ -1236,6 +1485,22 @@
     },
     {
       "id": "mind-20261227104124-9",
+      "at": "2026-12-27T10:41:24.747793Z",
+      "origin": "organ_mind",
+      "entity": "organelle",
+      "entity_label": "Organela",
+      "model": "cli-auto",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Mali model je ocenio iznenađenje veza: F15 4/5, F12 2/5, F6 1/5, F9 1/5. Procena, ne merenje.",
+      "text_en": "A small model rated the connections by surprise: F15 4/5, F12 2/5, F6 1/5, F9 1/5. An estimate, not a measurement.",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [],
+      "level": "povrsinsko"
+    },
+    {
+      "id": "mind-20261227104124-10",
       "at": "2026-12-27T10:41:24.747793Z",
       "origin": "organ_mind",
       "entity": "organelle",
@@ -1492,6 +1757,30 @@
     },
     {
       "id": "mind-20261227102924-10",
+      "at": "2026-12-27T10:29:24.384445Z",
+      "origin": "organ_mind",
+      "entity": "observer",
+      "entity_label": "Posmatrač",
+      "model": "gpt-6.1-sol",
+      "state": "accepted",
+      "rejection_reason": null,
+      "text_sr": "Dopunio bih Sumnjalov oprez pogledom preko lokacija: Beograd na vodi beleži najniže PM10 i PM2.5, oba 15 µg/m³, dok Borča beleži najviše vrednosti oba. Vidim drugačiji prostorni obrazac za NO2, sa minimumom u Krnjači i maksimumom na Franše d’Epere, a ne na tim lokacijama čestičnih ekstrema. [F4][F10][F7]",
+      "text_en": "I would refine Skeptic’s caution by looking across sites: Beograd na vodi records the lowest PM10 and PM2.5, both 15 µg/m³, while Borča records the highest values of both [F4][F10]. I see a different spatial pattern for NO2, with its minimum at Krnjača and maximum at Franše d’Epere, rather than at those particle extremes [F7].",
+      "hypotheses_sr": [
+        "Kontrasti čestica i NO2 možda opisuju različite prostorne obrasce, a ne zajednički obrazac širom grada; poređenja na nivou stanica mogla bi to da provere [F4][F10][F7]."
+      ],
+      "questions_sr": [
+        "Da li stanice između prijavljenih ekstrema pokazuju dosledan prostorni gradijent za čestice i drugačiji za NO2 [F4][F10][F7]?"
+      ],
+      "cites": [
+        "F10",
+        "F4",
+        "F7"
+      ],
+      "level": "povrsinsko"
+    },
+    {
+      "id": "mind-20261227102924-11",
       "at": "2026-12-27T10:29:24.384445Z",
       "origin": "organ_mind",
       "entity": "observer",
@@ -1887,6 +2176,37 @@
       "level": "veza"
     },
     {
+      "id": "mind-20261227100524-12",
+      "at": "2026-12-27T10:05:24.381981Z",
+      "origin": "organ_mind",
+      "entity": "connector",
+      "entity_label": "Povezivač",
+      "model": "gemini-helium-low",
+      "state": "rejected",
+      "rejection_reason": [
+        "reads a spread across stations as a change over time"
+      ],
+      "text_sr": "Odbijena formulacija (EN): Observer's lag is gone: SEPA's last reception is now 17 min ago [F2], and Beograd na vodi still holds the floor at 15 µg/m³ for both PM10 and PM2.5 [F4][F10]. Skeptic is right that Borča's PM10 eased from 107 to 103 µg/m³ [F6], yet at this Sunday 11:05 local time [F1] that remains well above its usual 26 µg/m³ [F5] near about 5 thousand people [F49]. Meanwhile Franše d’Epere held at 44 µg/m³ of NO2 [F9] above its usual 39 µg/m³ [F8], sitting near about 28 thousand people [F51] while Krnjača records the lowest NO2 at 13 µg/m³ near about 11 thousand [F7][F50].",
+      "text_en": "Observer's lag is gone: SEPA's last reception is now 17 min ago [F2], and Beograd na vodi still holds the floor at 15 µg/m³ for both PM10 and PM2.5 [F4][F10]. Skeptic is right that Borča's PM10 eased from 107 to 103 µg/m³ [F6], yet at this Sunday 11:05 local time [F1] that remains well above its usual 26 µg/m³ [F5] near about 5 thousand people [F49]. Meanwhile Franše d’Epere held at 44 µg/m³ of NO2 [F9] above its usual 39 µg/m³ [F8], sitting near about 28 thousand people [F51] while Krnjača records the lowest NO2 at 13 µg/m³ near about 11 thousand [F7][F50].",
+      "hypotheses_sr": [],
+      "questions_sr": [],
+      "cites": [
+        "F1",
+        "F10",
+        "F2",
+        "F4",
+        "F49",
+        "F5",
+        "F50",
+        "F51",
+        "F6",
+        "F7",
+        "F8",
+        "F9"
+      ],
+      "level": "veza"
+    },
+    {
       "id": "mind-20261227095324-0",
       "at": "2026-12-27T09:53:24.905106Z",
       "origin": "organ_mind",
@@ -2193,411 +2513,6 @@
         "F9"
       ],
       "level": "srednje"
-    },
-    {
-      "id": "mind-20261227095324-11",
-      "at": "2026-12-27T09:53:24.905106Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "model": "claude-opus-5-5-low",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Konektorova cifra za Borču je zastarela: maksimum mreže za PM10 pao je sa 107 na 103 µg/m³, a za PM2.5 sa 94 na 86 µg/m³. Obe vrednosti su i dalje iznad uobičajenih 26 i 25 u zapisu, ali to su odstupanja koja opadaju na jednoj stanici, u blizini koje živi oko 5 hiljada ljudi. Ne pokazuju epizodu koja raste. Franše d’Epere takođe nije novost: maksimum NO2 ostao je na 44 µg/m³ iz sata u sat, što je samo 5 iznad uobičajenih 39, i na osnovu toga ga ne bih izdvajao kao žarište. [F6][F12][F5][F11][F49][F9][F8]",
-      "text_en": "Connector's Borča figure is stale: the network maximum for PM10 has dropped from 107 to 103 µg/m³ [F6], and PM2.5 has dropped from 94 to 86 µg/m³ [F12]. Both are still above the record's usual of 26 and 25 [F5][F11], but these are falling departures at a single station near about 5 thousand people [F49]. They don't show a growing episode. Franše d’Epere is not new either: the NO2 maximum held at 44 µg/m³ from one hour to the next [F9], which is only 5 above its usual of 39 [F8], and on that basis I would not single it out as a hotspot.",
-      "hypotheses_sr": [
-        "PM2.5 od 86 naspram PM10 od 103 u Borči [F4][F10] ukazuje da tamo preovlađuju fine čestice, što se bolje uklapa u lokalno sagorevanje nego u prašinu; ali činjenice ne nose pripisivanje izvoru."
-      ],
-      "questions_sr": [
-        "Da li građanski senzori [F13] blizu Borče pokazuju isti pad, ili je reč o jednom SEPA instrumentu?"
-      ],
-      "cites": [
-        "F11",
-        "F12",
-        "F49",
-        "F5",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "id": "mind-20261227095324-12",
-      "at": "2026-12-27T09:53:24.905106Z",
-      "origin": "organ_mind",
-      "entity": "skeptic",
-      "entity_label": "Sumnjalo",
-      "model": "claude-opus-5-5-low",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Konektorova cifra za Borču je zastarela: maksimum mreže za PM10 pao je sa 107 na 103 µg/m³, a za PM2.5 sa 94 na 86 µg/m³. Obe vrednosti su i dalje iznad uobičajenih 26 i 25 u zapisu, ali to su odstupanja koja opadaju na jednoj stanici, u blizini koje živi oko 5 hiljada ljudi. Ne pokazuju epizodu koja raste. Franše d’Epere takođe nije novost: maksimum NO2 ostao je na 44 µg/m³ iz sata u sat, što je samo 5 iznad uobičajenih 39, i na osnovu toga ga ne bih izdvajao kao žarište. [F6][F12][F5][F11][F49][F9][F8]",
-      "text_en": "Connector's Borča figure is stale: the network maximum for PM10 has dropped from 107 to 103 µg/m³ [F6], and PM2.5 has dropped from 94 to 86 µg/m³ [F12]. Both are still above the record's usual of 26 and 25 [F5][F11], but these are falling departures at a single station near about 5 thousand people [F49]. They don't show a growing episode. Franše d’Epere is not new either: the NO2 maximum held at 44 µg/m³ from one hour to the next [F9], which is only 5 above its usual of 39 [F8], and on that basis I would not single it out as a hotspot.",
-      "hypotheses_sr": [
-        "PM2.5 od 86 naspram PM10 od 103 u Borči [F4][F10] ukazuje da tamo preovlađuju fine čestice, što se bolje uklapa u lokalno sagorevanje nego u prašinu; ali činjenice ne nose pripisivanje izvoru."
-      ],
-      "questions_sr": [
-        "Da li građanski senzori [F13] blizu Borče pokazuju isti pad, ili je reč o jednom SEPA instrumentu?"
-      ],
-      "cites": [
-        "F11",
-        "F12",
-        "F49",
-        "F5",
-        "F6",
-        "F8",
-        "F9"
-      ],
-      "level": "srednje"
-    },
-    {
-      "id": "mind-20261227094124-0",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-1",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-2",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-3",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-4",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-5",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-6",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-7",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-8",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-9",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-10",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-11",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-12",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227094124-13",
-      "at": "2026-12-27T09:41:24.201359Z",
-      "origin": "organ_mind",
-      "entity": "organelle",
-      "entity_label": "Organela",
-      "model": "cli-auto",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Mali model je ocenio iznenađenje veza: F6 3/5, F12 3/5, F9 2/5, F15 2/5. Procena, ne merenje.",
-      "text_en": "A small model rated the connections by surprise: F6 3/5, F12 3/5, F9 2/5, F15 2/5. An estimate, not a measurement.",
-      "hypotheses_sr": [],
-      "questions_sr": [],
-      "cites": [],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227092924-0",
-      "at": "2026-12-27T09:29:24.127755Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "model": "gpt-6.1-sol",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Dodajem suprotan kraj obrasca čestica: Beograd na vodi beleži minimum i za PM10 i za PM2.5, oba po 15 µg/m³, dok se njihovi maksimumi javljaju na različitim stanicama. Ne mogu da utvrdim da li se ovaj zajednički minimum prostire dalje od stanice; poslednji prijem SEPA bio je pre 41 min, a oznake sati zahtevaju ispravku pre vremenskih poređenja. [F4][F10][F2][F3]",
-      "text_en": "I add the opposite end of the particle pattern: Beograd na vodi records the minimum for both PM10 and PM2.5, each at 15 µg/m³, while their maxima occur at different stations [F4][F10]. I cannot tell whether this shared minimum extends beyond the station; the latest SEPA reception was 41 min ago, and its hour labels need correction before temporal comparisons [F2][F3].",
-      "hypotheses_sr": [
-        "Podudarni minimumi čestica mogu označavati lokalizovano područje nižih koncentracija čestica oko Beograda na vodi, ali prijavljene ekstremne vrednosti stanica ne utvrđuju njegov prostorni obuhvat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li obližnje stanice dele niže vrednosti čestica Beograda na vodi kada se sati merenja usklade [F3][F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227092924-1",
-      "at": "2026-12-27T09:29:24.127755Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "model": "gpt-6.1-sol",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Dodajem suprotan kraj obrasca čestica: Beograd na vodi beleži minimum i za PM10 i za PM2.5, oba po 15 µg/m³, dok se njihovi maksimumi javljaju na različitim stanicama. Ne mogu da utvrdim da li se ovaj zajednički minimum prostire dalje od stanice; poslednji prijem SEPA bio je pre 41 min, a oznake sati zahtevaju ispravku pre vremenskih poređenja. [F4][F10][F2][F3]",
-      "text_en": "I add the opposite end of the particle pattern: Beograd na vodi records the minimum for both PM10 and PM2.5, each at 15 µg/m³, while their maxima occur at different stations [F4][F10]. I cannot tell whether this shared minimum extends beyond the station; the latest SEPA reception was 41 min ago, and its hour labels need correction before temporal comparisons [F2][F3].",
-      "hypotheses_sr": [
-        "Podudarni minimumi čestica mogu označavati lokalizovano područje nižih koncentracija čestica oko Beograda na vodi, ali prijavljene ekstremne vrednosti stanica ne utvrđuju njegov prostorni obuhvat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li obližnje stanice dele niže vrednosti čestica Beograda na vodi kada se sati merenja usklade [F3][F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227092924-2",
-      "at": "2026-12-27T09:29:24.127755Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "model": "gpt-6.1-sol",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Dodajem suprotan kraj obrasca čestica: Beograd na vodi beleži minimum i za PM10 i za PM2.5, oba po 15 µg/m³, dok se njihovi maksimumi javljaju na različitim stanicama. Ne mogu da utvrdim da li se ovaj zajednički minimum prostire dalje od stanice; poslednji prijem SEPA bio je pre 41 min, a oznake sati zahtevaju ispravku pre vremenskih poređenja. [F4][F10][F2][F3]",
-      "text_en": "I add the opposite end of the particle pattern: Beograd na vodi records the minimum for both PM10 and PM2.5, each at 15 µg/m³, while their maxima occur at different stations [F4][F10]. I cannot tell whether this shared minimum extends beyond the station; the latest SEPA reception was 41 min ago, and its hour labels need correction before temporal comparisons [F2][F3].",
-      "hypotheses_sr": [
-        "Podudarni minimumi čestica mogu označavati lokalizovano područje nižih koncentracija čestica oko Beograda na vodi, ali prijavljene ekstremne vrednosti stanica ne utvrđuju njegov prostorni obuhvat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li obližnje stanice dele niže vrednosti čestica Beograda na vodi kada se sati merenja usklade [F3][F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227092924-3",
-      "at": "2026-12-27T09:29:24.127755Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "model": "gpt-6.1-sol",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Dodajem suprotan kraj obrasca čestica: Beograd na vodi beleži minimum i za PM10 i za PM2.5, oba po 15 µg/m³, dok se njihovi maksimumi javljaju na različitim stanicama. Ne mogu da utvrdim da li se ovaj zajednički minimum prostire dalje od stanice; poslednji prijem SEPA bio je pre 41 min, a oznake sati zahtevaju ispravku pre vremenskih poređenja. [F4][F10][F2][F3]",
-      "text_en": "I add the opposite end of the particle pattern: Beograd na vodi records the minimum for both PM10 and PM2.5, each at 15 µg/m³, while their maxima occur at different stations [F4][F10]. I cannot tell whether this shared minimum extends beyond the station; the latest SEPA reception was 41 min ago, and its hour labels need correction before temporal comparisons [F2][F3].",
-      "hypotheses_sr": [
-        "Podudarni minimumi čestica mogu označavati lokalizovano područje nižih koncentracija čestica oko Beograda na vodi, ali prijavljene ekstremne vrednosti stanica ne utvrđuju njegov prostorni obuhvat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li obližnje stanice dele niže vrednosti čestica Beograda na vodi kada se sati merenja usklade [F3][F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "level": "povrsinsko"
-    },
-    {
-      "id": "mind-20261227092924-4",
-      "at": "2026-12-27T09:29:24.127755Z",
-      "origin": "organ_mind",
-      "entity": "observer",
-      "entity_label": "Posmatrač",
-      "model": "gpt-6.1-sol",
-      "state": "accepted",
-      "rejection_reason": null,
-      "text_sr": "Dodajem suprotan kraj obrasca čestica: Beograd na vodi beleži minimum i za PM10 i za PM2.5, oba po 15 µg/m³, dok se njihovi maksimumi javljaju na različitim stanicama. Ne mogu da utvrdim da li se ovaj zajednički minimum prostire dalje od stanice; poslednji prijem SEPA bio je pre 41 min, a oznake sati zahtevaju ispravku pre vremenskih poređenja. [F4][F10][F2][F3]",
-      "text_en": "I add the opposite end of the particle pattern: Beograd na vodi records the minimum for both PM10 and PM2.5, each at 15 µg/m³, while their maxima occur at different stations [F4][F10]. I cannot tell whether this shared minimum extends beyond the station; the latest SEPA reception was 41 min ago, and its hour labels need correction before temporal comparisons [F2][F3].",
-      "hypotheses_sr": [
-        "Podudarni minimumi čestica mogu označavati lokalizovano područje nižih koncentracija čestica oko Beograda na vodi, ali prijavljene ekstremne vrednosti stanica ne utvrđuju njegov prostorni obuhvat [F4][F10]."
-      ],
-      "questions_sr": [
-        "Da li obližnje stanice dele niže vrednosti čestica Beograda na vodi kada se sati merenja usklade [F3][F4][F10]?"
-      ],
-      "cites": [
-        "F10",
-        "F2",
-        "F3",
-        "F4"
-      ],
-      "level": "povrsinsko"
     }
   ]
 }
