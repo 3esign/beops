@@ -22,6 +22,10 @@ const KRAJ_OPSTINE = [
   ['Čukarica', 'Чукарица', 44.783, 20.412],
 ];
 const KRAJ_KEY = 'beops-kraj';
+const KRAJ_NASELJE_KEY = 'beops-kraj-naselje';
+/* 27.12.2026: Moj kraj po naselju iz grafa odluka (tools/graf_odluka.py --javno). Fajl je prazan (javno:false)
+   dok Semir ne zapiše odluku o objavi (research/KARTE_KRAJA_JAVNO.json, D-011); tada se izbor naselja i ne vidi. */
+const loadKarteKraja = cachedLoad('karteKraja', 'state/karte-kraja.json');
 let DANAS_SERIJA = 'pm25';
 
 function krajNorm(s) { return (s || '').toLowerCase().replace(/\s+/g, ' ').trim(); }
@@ -86,8 +90,9 @@ function krajSadrzaj(koren) {
     koren.appendChild(telo);
     return;
   }
-  Promise.all([loadMapa(), loadMapaNews()]).then(() => {
+  Promise.all([loadMapa(), loadMapaNews(), loadKarteKraja()]).then(() => {
     telo.textContent = '';
+    if (typeof krajNaseljeIzbor === 'function') { krajNaseljeIzbor(koren, opEntry[0]); krajNaseljeBlok(telo, opEntry[0]); }
     krajStaniceBlok(telo, opEntry);
     const mn = STATE.mapaNews;
     const isklj = (mn && mn.slojevi && mn.slojevi.iskljucenja) || null;
@@ -161,6 +166,7 @@ function viewKraj(koren) {
   sel.addEventListener('change', () => {
     if (sel.value) localStorage.setItem(KRAJ_KEY, sel.value);
     else localStorage.removeItem(KRAJ_KEY);
+    localStorage.removeItem(KRAJ_NASELJE_KEY);
     const stara = koren.querySelector('.kraj-telo');
     if (stara) stara.remove();
     krajSadrzaj(koren);
