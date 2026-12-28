@@ -156,8 +156,8 @@
     const chips = el('div', 'pz-box'); const clock = el('p', 'sub', ''); const breath = el('canvas'); breath.style.cssText = 'width:100%;height:46px';
     side.appendChild(chips);
     const bBox = el('div', 'pz-box'); bBox.appendChild(el('h3', null, T.disanje)); bBox.appendChild(breath); bBox.appendChild(clock); side.appendChild(bBox);
-    const eu = el('div', 'pz-box'), ro = el('div', 'pz-box'), mi = el('div', 'pz-box'), vr = el('div', 'pz-box'), gr = el('div', 'pz-box'), nz = el('div', 'pz-box pz-nz');
-    side.append(nz, eu, ro, mi, vr, gr); for (const b of [bBox, ro, vr, gr]) b.classList.add('pz-nonproj');
+    const eu = el('div', 'pz-box'), ro = el('div', 'pz-box'), mi = el('div', 'pz-box'), vr = el('div', 'pz-box'), gr = el('div', 'pz-box'), nz = el('div', 'pz-box pz-nz'), plBox = el('div', 'pz-box pz-nz'); plBox.hidden = true;
+    side.append(plBox, nz, eu, ro, mi, vr, gr); for (const b of [bBox, ro, vr, gr]) b.classList.add('pz-nonproj');
 
     const ctx = canvas.getContext('2d');
     let izvan = 0, byId = new Map(), tuS = new Set(), W = 0, H = 0, proj = null, dpr = 1, ev = [], evIdx = 0, started = 0, fired = 0, pulses = [], lastFetchOk = true, dirty = true, pj = false, tema0 = null, mapa = null, rekePut = [];
@@ -192,7 +192,7 @@
         const c = el('span', 'pz-chip pz-' + (s.stanje === 'nema_prijema' ? 'nema' : s.stanje), s.sid + ' · ' + s.stanje);
         c.title = s.ime + (s.poslednji_rx ? ' · ' + s.poslednji_rx : ''); chips.appendChild(c);
       }
-      if (window.BEOPS_PULS_PANELI) window.BEOPS_PULS_PANELI.fill(eu, ro, nz, D, extra, pj); /* puls-paneli.js: EU 2030, rizik po opstini, sta BEOPS ne zna */
+      if (window.BEOPS_PULS_PANELI) { window.BEOPS_PULS_PANELI.fill(eu, ro, nz, D, extra, pj); window.BEOPS_PULS_PANELI.fillPlanovi(plBox, extra.planovi, layers.planovi && !pj); }
       mi.textContent = ''; mi.appendChild(el('h3', null, L().misli));
       if (pj) {
         const c = extra.misli7 && extra.misli7.tok_7d && extra.misli7.tok_7d.counts;
@@ -246,8 +246,10 @@
         ctx.fillStyle = pj ? '#111' : '#52301a'; ctx.font = Math.round(11 * K()) + 'px sans-serif'; ctx.fillText('+' + dv.toFixed(1) + ' °C', x + 8, y - 8);
       }
       if (layers.planovi && extra.planovi) for (const p of extra.planovi.planovi) {
-        const g = p.geo; if (!g || g.lat == null) continue; const [x, y] = proj(g.lat, g.lon);
-        ctx.fillStyle = p.aktivan_uvid ? '#6b2fa0' : '#9a9a9a'; const r = K(); ctx.beginPath(); ctx.moveTo(x, y - 7 * r); ctx.lineTo(x + 6 * r, y); ctx.lineTo(x, y + 7 * r); ctx.lineTo(x - 6 * r, y); ctx.fill();
+        const g = p.geo; if (!g || g.lat == null) continue; const [x, y] = proj(g.lat, g.lon), r = K();
+        const sp = p.primedbe_do_sporno || (p.neslaganja && p.neslaganja.length);
+        ctx.fillStyle = sp ? '#b5521f' : (p.aktivan_uvid ? '#6b2fa0' : '#9a9a9a'); ctx.beginPath(); ctx.moveTo(x, y - 7 * r); ctx.lineTo(x + 6 * r, y); ctx.lineTo(x, y + 7 * r); ctx.lineTo(x - 6 * r, y); ctx.fill();
+        if (sp) { ctx.strokeStyle = '#b5521f'; ctx.lineWidth = 1.5 * r; ctx.beginPath(); ctx.arc(x, y, 10 * r, 0, 6.3); ctx.stroke(); }
       }
     }
 
@@ -295,7 +297,8 @@
     }
     function toggleLayer(k, b) {
       layers[k] = !layers[k]; b.setAttribute('aria-pressed', String(layers[k]));
-      if (layers[k] && !extra[k]) jf(k === 'planovi' ? 'state/planovi.json' : 'state/toplota_blokovi.json').then(x => { extra[k] = x; }).catch(() => { layers[k] = false; b.setAttribute('aria-pressed', 'false'); });
+      if (layers[k] && !extra[k]) jf(k === 'planovi' ? 'state/planovi.json' : 'state/toplota_blokovi.json').then(x => { extra[k] = x; sideFill(); }).catch(() => { layers[k] = false; b.setAttribute('aria-pressed', 'false'); sideFill(); });
+      else sideFill();
     }
     function setProj(on) {
       pj = !!on; root.classList.toggle('pz-proj', pj); document.documentElement.style.overflow = pj ? 'hidden' : ''; bX.setAttribute('aria-pressed', String(pj));

@@ -5,8 +5,8 @@
 'use strict';
 (function () {
   const STR = {
-    sr: { nzUz: 'Građanski senzori (S04): vidimo deo merenja', nzUzMin: 'minuta bez ijedne tačke u poslednjem satu', nzUzCit: 'BEOPS čita izvor na', nzUzProz: 'izvor daje samo poslednjih', nzUzVid: 'najviše vidljivo', nzUzTv: 'Prazan minut je naš ritam čitanja, ne tišina grada', euK: 'EU 2030: dani iznad praga PM2.5 (granica 18)', eu: 'EU 2030: dani iznad dnevnog praga PM2.5 (granica 18 godišnje)', dana: 'dana', stanje: 'stanje na dan', do0: 'do', nzBr: 'Brojač EU 2030', nzBrPre: 'dana godine pre prvog podatka', nzBrTxt: 'dana sa podacima od', nzGran: 'Opštine sa graničnom stanicom (opština je procena)', nzNaslov: 'Šta BEOPS ne zna', nzNepoz: 'nepoznato: izvor nije dostupan', nzProg: 'Prognoza vazduha: kapija je zatvorena', nzProgOtv: 'Prognoza vazduha: kapija otvorena', nzStan: 'Opštine bez stanice (nepoznato, ne čisto)', nzVan: 'Van Beograda', nzZadr: 'zadržano', od0: 'od', op: 'Rizik po opštini: EU 2030 prag (PM2.5 / PM10 dana od 18)', opBez: 'bez stanice (nepoznato, ne čisto)', opNote: 'Nivo opštine je njena najgora stanica. Brojke su donja granica godine; toplota je zaseban podatak, ne ulazi u nivo.' },
-    en: { nzUz: 'Citizen sensors (S04): we see part of the measurements', nzUzMin: 'minutes without a single point in the last hour', nzUzCit: 'BEOPS reads the source every', nzUzProz: 'the source only returns the last', nzUzVid: 'at most visible', nzUzTv: 'An empty minute is our reading rhythm, not a quiet city', euK: 'EU 2030: days above PM2.5 threshold (limit 18)', eu: 'EU 2030: days above the daily PM2.5 threshold (limit 18 a year)', dana: 'days', stanje: 'as of', do0: 'to', nzBr: 'EU 2030 counter', nzBrPre: 'days of the year before the first data', nzBrTxt: 'days with data since', nzGran: 'Municipalities with a borderline station (municipality is an estimate)', nzNaslov: 'What BEOPS does not know', nzNepoz: 'unknown: source unavailable', nzProg: 'Air forecast: gate is closed', nzProgOtv: 'Air forecast: gate open', nzStan: 'Municipalities without a station (unknown, not clean)', nzVan: 'Outside Belgrade', nzZadr: 'withheld', od0: 'since', op: 'Risk by municipality: EU 2030 limit (PM2.5 / PM10 days of 18)', opBez: 'no station (unknown, not clean)', opNote: 'A municipality is as bad as its worst station. Counts are a lower bound for the year; heat is a separate figure, not part of the level.' },
+    sr: { nzUz: 'Građanski senzori (S04): vidimo deo merenja', nzUzMin: 'minuta bez ijedne tačke u poslednjem satu', nzUzCit: 'BEOPS čita izvor na', nzUzProz: 'izvor daje samo poslednjih', nzUzVid: 'najviše vidljivo', nzUzTv: 'Prazan minut je naš ritam čitanja, ne tišina grada', euK: 'EU 2030: dani iznad praga PM2.5 (granica 18)', eu: 'EU 2030: dani iznad dnevnog praga PM2.5 (granica 18 godišnje)', dana: 'dana', stanje: 'stanje na dan', do0: 'do', nzBr: 'Brojač EU 2030', nzBrPre: 'dana godine pre prvog podatka', nzBrTxt: 'dana sa podacima od', nzGran: 'Opštine sa graničnom stanicom (opština je procena)', nzNaslov: 'Šta BEOPS ne zna', nzNepoz: 'nepoznato: izvor nije dostupan', nzProg: 'Prognoza vazduha: kapija je zatvorena', nzProgOtv: 'Prognoza vazduha: kapija otvorena', nzStan: 'Opštine bez stanice (nepoznato, ne čisto)', nzVan: 'Van Beograda', nzZadr: 'zadržano', od0: 'od', op: 'Rizik po opštini: EU 2030 prag (PM2.5 / PM10 dana od 18)', opBez: 'bez stanice (nepoznato, ne čisto)', opNote: 'Nivo opštine je njena najgora stanica. Brojke su donja granica godine; toplota je zaseban podatak, ne ulazi u nivo.', plNaslov: 'Planovi: sporni rokovi izvora', plNema: 'Nema neslaganja rokova među aktivnim uvidima.', plSpor: 'Sporan rok', plGrad: 'Grad (S31)', plZavod: 'Zavod (S82)', plProv: 'provereno', plNap: 'BEOPS ne bira tačan datum; proverite kod Sekretarijata pre ranijeg roka.' },
+    en: { nzUz: 'Citizen sensors (S04): we see part of the measurements', nzUzMin: 'minutes without a single point in the last hour', nzUzCit: 'BEOPS reads the source every', nzUzProz: 'the source only returns the last', nzUzVid: 'at most visible', nzUzTv: 'An empty minute is our reading rhythm, not a quiet city', euK: 'EU 2030: days above PM2.5 threshold (limit 18)', eu: 'EU 2030: days above the daily PM2.5 threshold (limit 18 a year)', dana: 'days', stanje: 'as of', do0: 'to', nzBr: 'EU 2030 counter', nzBrPre: 'days of the year before the first data', nzBrTxt: 'days with data since', nzGran: 'Municipalities with a borderline station (municipality is an estimate)', nzNaslov: 'What BEOPS does not know', nzNepoz: 'unknown: source unavailable', nzProg: 'Air forecast: gate is closed', nzProgOtv: 'Air forecast: gate open', nzStan: 'Municipalities without a station (unknown, not clean)', nzVan: 'Outside Belgrade', nzZadr: 'withheld', od0: 'since', op: 'Risk by municipality: EU 2030 limit (PM2.5 / PM10 days of 18)', opBez: 'no station (unknown, not clean)', opNote: 'A municipality is as bad as its worst station. Counts are a lower bound for the year; heat is a separate figure, not part of the level.', plNaslov: 'Plans: disputed source deadlines', plNema: 'No deadline disputes among active consultations.', plSpor: 'Disputed deadline', plGrad: 'City (S31)', plZavod: 'Institute (S82)', plProv: 'checked', plNap: 'BEOPS never picks one date; verify with the Secretariat before the earlier deadline.' },
   };
   const L = () => STR[(typeof LANG !== 'undefined' && LANG === 'en') ? 'en' : 'sr'];
   function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -77,5 +77,26 @@
   '.pz-proj .pz-eu{grid-template-columns:minmax(0,1fr) 30% 3.4em;font-size:1em;gap:.5em}.pz-proj .pz-eu span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pz-proj .pz-eu i{height:.7em}',
   '.pz-m7{font-size:2em;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.pz-proj .pz-th{margin:.3em 0}'
   ].join('');
-  window.BEOPS_PULS_PANELI = { fill, STR, css: CSS, rekaIme: (n) => (typeof LANG !== 'undefined' && LANG === 'en') ? (n === 'Timiş' ? 'Tamiš' : n) : (n === 'Danube' ? 'Dunav' : n === 'Timiş' ? 'Tamiš' : n) };
+  function fillPlanovi(box, planovi, on) {
+    box.textContent = '';
+    if (!on || !planovi || !Array.isArray(planovi.planovi)) { box.hidden = true; return; }
+    const sporni = planovi.planovi.filter(p => p.aktivan_uvid && (p.primedbe_do_sporno || (Array.isArray(p.neslaganja) && p.neslaganja.length)));
+    box.hidden = false;
+    box.appendChild(el('h3', null, L().plNaslov));
+    if (!sporni.length) { box.appendChild(el('p', 'sub', L().plNema)); return; }
+    for (const p of sporni) {
+      const op = (p.geo && p.geo.opstina) ? ' (' + p.geo.opstina + ')' : '';
+      box.appendChild(el('p', 'pz-nz-h', (p.naslov || p.plan_id) + op));
+      for (const n of (p.neslaganja || [])) {
+        const v = n.vrednosti || {};
+        const delovi = [];
+        if (v.S31) delovi.push(L().plGrad + ': ' + fmtDan(v.S31));
+        if (v.S82) delovi.push(L().plZavod + ': ' + fmtDan(v.S82));
+        for (const k of Object.keys(v)) if (k !== 'S31' && k !== 'S82') delovi.push(k + ': ' + fmtDan(v[k]));
+        box.appendChild(el('p', null, L().plSpor + ' (' + (n.polje || '') + '): ' + delovi.join(' · ')));
+      }
+    }
+    if (planovi.generated_at) box.appendChild(el('p', 'sub', L().plProv + ': ' + fmtUtc(planovi.generated_at) + ' · ' + L().plNap));
+  }
+  window.BEOPS_PULS_PANELI = { fill, fillPlanovi, STR, css: CSS, rekaIme: (n) => (typeof LANG !== 'undefined' && LANG === 'en') ? (n === 'Timiş' ? 'Tamiš' : n) : (n === 'Danube' ? 'Dunav' : n === 'Timiş' ? 'Tamiš' : n) };
 })();

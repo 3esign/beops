@@ -20,8 +20,28 @@
   const zapamti = m => { try { localStorage.setItem(KLJUC_GLASOVA, JSON.stringify(m)); } catch {} };
   const sk = () => (document.documentElement.lang || 'sr').startsWith('en') ? 'en' : 'sr';
   const POR = {
-    sr: { pitanje: 'Da li ti je ovo pomoglo?', korisno: 'Korisno', nekorisno: 'Nekorisno', hvala: 'Hvala — glas je zabeležen.', hvalaL: 'Hvala — zabeleženo kod tebe;', posalji: 'pošalji glas mejlom', poslato: 'već si glasao', min: 'najmanje 8 znakova', M: 'Glas' },
-    en: { pitanje: 'Did this help you?', korisno: 'Helpful', nekorisno: 'Not helpful', hvala: 'Thanks — your vote is recorded.', hvalaL: 'Thanks — recorded on your device;', posalji: 'send the vote by mail', poslato: 'already voted', min: 'at least 8 characters', M: 'Vote' }
+    sr: {
+      pitanje: 'Da li ti je ovo pomoglo?',
+      pitanjeL: 'Da li ti je ovo pomoglo? (čuva se kod tebe; mejl za slanje)',
+      korisno: 'Korisno', nekorisno: 'Nekorisno',
+      hvala: 'Hvala — glas je zabeležen na prijemniku.',
+      hvalaL: 'Zabeleženo kod tebe (prijemnik nije uključen);',
+      posalji: 'pošalji glas mejlom',
+      poslatoP: 'zabeleženo na prijemniku',
+      poslatoL: 'sačuvano samo kod tebe ·',
+      min: 'najmanje 8 znakova', M: 'Glas'
+    },
+    en: {
+      pitanje: 'Did this help you?',
+      pitanjeL: 'Did this help you? (saved on your device; send by mail)',
+      korisno: 'Helpful', nekorisno: 'Not helpful',
+      hvala: 'Thanks — your vote is recorded on the receiver.',
+      hvalaL: 'Saved on your device (receiver not connected);',
+      posalji: 'send the vote by mail',
+      poslatoP: 'recorded on receiver',
+      poslatoL: 'saved only on your device ·',
+      min: 'at least 8 characters', M: 'Vote'
+    }
   };
   const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; };
 
@@ -56,7 +76,8 @@
     const g = mojiGlasovi();
     if (!id || g[id] || art.querySelector('.glas-red')) return; // jedan glas po misli u ovom brauzeru — bez ponavljanja
     const P = POR[sk()], red = el('div', 'glas-red');
-    const p = el('span', 'glas-pitanje', P.pitanje);
+    if (!URL_PRIJEMNIKA) red.classList.add('glas-lokalno');
+    const p = el('span', 'glas-pitanje', URL_PRIJEMNIKA ? P.pitanje : P.pitanjeL);
     const poruka = el('span', 'glas-poruka');
     const mk = o => {
       const d = el('button', 'glas-dugme', P[o]);
@@ -75,11 +96,19 @@
       if (!id || art.querySelector('.glas-red')) continue;
       if (!g[id]) { redGlasa(art, id); continue; }
       const red = el('div', 'glas-red glasano'), P = POR[sk()];
-      red.append(el('span', 'glas-pitanje', P.M + ' · ' + (g[id].odluka === 'korisno' ? P.korisno : P.nekorisno)), el('span', 'glas-poruka', P.poslato));
+      const zapis = g[id];
+      const poruka = el('span', 'glas-poruka', zapis.transport === 'prijemnik' ? P.poslatoP : P.poslatoL);
+      if (zapis.transport !== 'prijemnik') {
+        const a = el('a', 'glas-mailto', P.posalji);
+        a.href = oblikujMejl(zapis);
+        poruka.appendChild(document.createTextNode(' '));
+        poruka.appendChild(a);
+      }
+      red.append(el('span', 'glas-pitanje', P.M + ' · ' + (zapis.odluka === 'korisno' ? P.korisno : P.nekorisno)), poruka);
       art.appendChild(red);
     }
   }
   new MutationObserver(oboji).observe(document.body, { childList: true, subtree: true });
   document.addEventListener('beops:misli', oboji);
-  window.BEOPS_GLAS = { oboji };
+  window.BEOPS_GLAS = { oboji, rezim: () => (URL_PRIJEMNIKA ? 'prijemnik' : 'lokalno'), oblikujMejl };
 })();

@@ -70,7 +70,12 @@ function renderO(root) {
   body.appendChild(el('p', 'sub', T().belaSub));
   const bel = STATE.belaznica;
   if (!bel) body.appendChild(el('p', null, '—'));
-  else if (!bel.prihvacenih_glasova) body.appendChild(el('p', null, T().belaEmpty));
+  else if (!bel.prihvacenih_glasova) {
+    body.appendChild(el('p', null, T().belaEmpty));
+    if (!window.BEOPS_GLAS || window.BEOPS_GLAS.rezim() !== 'prijemnik') {
+      body.appendChild(el('p', 'meta', T().belaLokalno));
+    }
+  }
   else {
     const bt = el('table', 'kv');
     const th = el('thead'); const trh = el('tr');

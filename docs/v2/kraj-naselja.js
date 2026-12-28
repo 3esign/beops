@@ -61,19 +61,33 @@ function krajNaseljeBlok(telo, op) {
   telo.appendChild(box);
 }
 
-// Jedan postupak: rok za primedbe iz oglasa (pr; bez njega kraj uvida), najava, neslaganje Grada i Zavoda (I-004),
-// javna sednica i kratki navodi iz oglasa gde i kako se učestvuje. Beops ne presuđuje sporan rok.
+// Jedan postupak: rok za primedbe iz oglasa (pr; bez njega kraj uvida), najava, neslaganje Grada i Zavoda (I-004, J01),
+// javna sednica i kratki navodi iz oglasa gde i kako se učestvuje. Beops nikada ne bira jedan datum kao tačan.
+function krajVremeProvere(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(iso || '');
+  return m ? (LANG === 'sr' ? m[3] + '.' + m[2] + '.' + m[1] + '. ' + m[4] + ' UTC' : m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] + ' UTC') : (iso || '');
+}
 function krajUvidRed(box, u) {
   const p = el('p', 'kraj-uvid');
   const a = el('a', null, u.t); a.href = u.url; a.rel = 'noopener'; a.target = '_blank';
   p.appendChild(a);
-  const iso = u.pr || u.do;
-  const dana = krajDanaDo(iso);
-  let rok = iso ? krajTpl(T().krajRokDo, { d: krajDatum(iso) }) + ' · ' + (dana >= 0 ? krajTpl(T().krajJosDana, { n: dana }) : T().krajIstekao) : '';
-  if (u.vs === 'najava' && u.od) rok = krajTpl(T().krajPocinje, { d: krajDatum(u.od) }) + ' · ' + rok;
-  p.appendChild(el('span', dana !== null && dana >= 0 && dana <= 7 ? 'kraj-rok hitno' : 'kraj-rok', ' — ' + rok));
-  box.appendChild(p);
-  if (u.ns) box.appendChild(el('p', 'razlog', krajTpl(T().krajNeslaganje, { g: krajDatum(u.ns.grad), z: krajDatum(u.ns.zavod) })));
+  if (u.ns && (u.ns.grad || u.ns.zavod)) {
+    const g = krajDatum(u.ns.grad), z = krajDatum(u.ns.zavod);
+    let rok = krajTpl(T().krajSporanRok, { g, z });
+    if (u.vs === 'najava' && u.od) rok = krajTpl(T().krajPocinje, { d: krajDatum(u.od) }) + ' · ' + rok;
+    p.appendChild(el('span', 'kraj-rok hitno', ' — ' + rok));
+    box.appendChild(p);
+    const prov = u.ns.provereno || (STATE.karteKraja && (STATE.karteKraja.izvor_planovi || STATE.karteKraja.napravljeno)) || '';
+    const raz = krajTpl(T().krajNeslaganje, { g, z }) + (prov ? ' (' + krajTpl(T().krajProvereno, { t: krajVremeProvere(prov) }) + ')' : '');
+    box.appendChild(el('p', 'razlog', raz));
+  } else {
+    const iso = u.pr || u.do;
+    const dana = krajDanaDo(iso);
+    let rok = iso ? krajTpl(T().krajRokDo, { d: krajDatum(iso) }) + ' · ' + (dana >= 0 ? krajTpl(T().krajJosDana, { n: dana }) : T().krajIstekao) : '';
+    if (u.vs === 'najava' && u.od) rok = krajTpl(T().krajPocinje, { d: krajDatum(u.od) }) + ' · ' + rok;
+    p.appendChild(el('span', dana !== null && dana >= 0 && dana <= 7 ? 'kraj-rok hitno' : 'kraj-rok', ' — ' + rok));
+    box.appendChild(p);
+  }
   if (u.sed) box.appendChild(el('p', 'meta', krajTpl(T().krajSednica, { d: krajDatum(u.sed) }) + (u.cas ? ' ' + krajTpl(T().krajCas, { c: u.cas }) : '')));
   if (u.k) {
     const d = el('details', 'kraj-kako');
