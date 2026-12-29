@@ -88,6 +88,7 @@ function krajUvidRed(box, u) {
     p.appendChild(el('span', dana !== null && dana >= 0 && dana <= 7 ? 'kraj-rok hitno' : 'kraj-rok', ' — ' + rok));
     box.appendChild(p);
   }
+  if (u.po) box.appendChild(el('p', 'meta', krajTpl(T().krajPlanDrugeOpstine, { o: u.po })));
   if (u.sed) box.appendChild(el('p', 'meta', krajTpl(T().krajSednica, { d: krajDatum(u.sed) }) + (u.cas ? ' ' + krajTpl(T().krajCas, { c: u.cas }) : '')));
   if (u.k) {
     const d = el('details', 'kraj-kako');
