@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2026-12-30T03:26:26.153665+00:00",
-  "as_of": "2026-12-30T03:22:29.286468Z",
+  "generated_at": "2026-12-30T03:36:26.103903+00:00",
+  "as_of": "2026-12-30T03:32:26.015336Z",
   "city_status": {
     "aqi_us": 77,
     "aqi_us_category": "umeren",
@@ -67,20 +67,20 @@
       "network": "reference"
     },
     "meteo": {
-      "temperature": 7.1,
-      "humidity": 68.9,
+      "temperature": 7.0,
+      "humidity": 69.5,
       "pressure": 1007.3,
       "wind_speed": 2.7,
       "wind_direction": "270.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
-      "pm25_mean": 19.1,
-      "pm25_median": 9.0,
-      "pm10_mean": 26.7,
+      "pm25_mean": 20.3,
+      "pm25_median": 11.6,
+      "pm10_mean": 28.9,
       "sensors_count": 29,
       "high_humidity_flag": false,
-      "humidity_pct": 68.9,
+      "humidity_pct": 69.5,
       "note_sr": "Građanski optički senzori (5 min) prikazani su odvojeno od referentne državne mreže SEPA (1 h)."
     }
   },
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-30T03:22:29.286468Z"
+        "as_of": "2026-12-30T03:32:26.015336Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-30T03:22:29.286468Z"
+        "as_of": "2026-12-30T03:32:26.015336Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-30T03:22:29.286468Z"
+        "as_of": "2026-12-30T03:32:26.015336Z"
       }
     },
     {
@@ -122,7 +122,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2026-12-30T03:22:29.286468Z"
+        "as_of": "2026-12-30T03:32:26.015336Z"
       }
     },
     {
@@ -132,25 +132,34 @@
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2026-12-30T03:22:29.286468Z"
+        "as_of": "2026-12-30T03:32:26.015336Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20261230032124-0",
-    "at": "2026-12-30T03:21:24.396413Z",
-    "speaker": "Sumnjalo",
-    "speaker_role": "skeptic",
-    "text_sr": "Odbacujem obe ranije lokacije maksimuma čestica: sadašnji maksimumi su u Zemunu Ugrinovačkoj, PM10 od 84 i PM2.5 od 77 µg/m³. Connectorova tvrdnja o opadanju maksimuma čestica više ne stoji: maksimumi čestica povećali su se između sati označenih u izvoru, dok se maksimum NO2 smanjio; ovi ekstremi ne dokazuju trend na nivou grada niti odstupanje od uobičajenih uslova. [F4][F8][F5][F9][F7][F49]",
-    "text_en": "I reject both earlier particle-maximum locations: the current maxima are at Zemun Ugrinovačka, PM10 at 84 and PM2.5 at 77 µg/m³ [F4][F8]. Connector's falling-particle account no longer holds: the particle maxima increased between source-labelled hours, while the NO2 maximum decreased; these extrema do not establish a citywide trend or a departure from usual conditions [F5][F9][F7][F49].",
-    "hypotheses_sr": [],
+    "id": "mind-20261230033323-0",
+    "at": "2026-12-30T03:33:23.991770Z",
+    "speaker": "Povezivač",
+    "speaker_role": "connector",
+    "text_sr": "Zemun Ugrinovačka sada nosi oba maksimuma čestica, PM10 od 84 i PM2.5 od 77 µg/m³. Oba su porasla između označenih sati, dok se maksimum NO2 pomerio u Borču i opao sa 59 na 50. Pomoćni model je sve tri veze ocenio sa 1/5 po iznenađenju, a naša evidencija još ne može da kaže šta je uobičajeno u ovo doba. Zato to čitam kao promenu mesta maksimuma, a ne kao gradski trend. [F4][F8][F5][F9][F6][F7][F50][F49]",
+    "text_en": "Zemun Ugrinovačka now carries both particle maxima, PM10 at 84 and PM2.5 at 77 µg/m³ [F4][F8]. Both rose between the labelled hours [F5][F9], while the NO2 maximum moved to Borča and eased from 59 to 50 [F6][F7]. The helper rated all three connections 1/5 for surprise [F50], and the record cannot yet say what is usual at this hour [F49]. I therefore read this as the maxima changing place, not as a citywide trend.",
+    "hypotheses_sr": [
+      "Maksimumi čestica su na Zemun Ugrinovačkoj [F4][F8], a maksimum NO2 u Borču [F6]. To bi moglo značiti da čestice i NO2 potiču iz različitih lokalnih izvora, a ne iz jednog gradskog oblaka.",
+      "Oba maksimuma čestica su porasla [F5][F9], dok je maksimum NO2 opao [F7]. Porast čestica može biti lokalan za jednu stanicu i nepovezan sa signalom sagorevanja koji NO2 obično nosi.",
+      "Izvor oznaku lokalnog vremena vodi kao Z, pa je njegov označeni sat 03:00 verovatno raniji pravi sat [F3]. Promena između označenih sati tada možda opisuje drugi deo noći nego što oznaka sugeriše.",
+      "Oko 13 hiljada ljudi živi u krugu od 1 km od Zemun Ugrinovačke, a oko 5 hiljada od Borče [F46][F48]. Dva maksimuma su dakle na mestima sa različitom izloženošću, ali to ništa ne govori o uzroku."
+    ],
     "questions_sr": [
-      "Da li su koncentracije čestica porasle na istim stanicama ili je promena lokacija maksimuma odredila poređenje [F5][F9]?"
+      "Da li građanski senzori u blizini Zemun Ugrinovačke pokazuju isti maksimum čestica [F10][F4]?",
+      "Da li maksimum čestica ostaje na Zemun Ugrinovačkoj u sledećem SEPA satu ili se pomera [F4][F8]?",
+      "Da li pomak oznake Z [F3] menja kom satu pripadaju dva maksimuma?"
     ],
     "cites": [
       "F4",
       "F49",
       "F5",
+      "F50",
+      "F6",
       "F7",
       "F8",
       "F9"
@@ -158,9 +167,9 @@
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2026-12-30T03:21:24.396413Z",
+    "last_mind_step": "2026-12-30T03:33:23.991770Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2026-12-30T03:22:29.286468Z"
+    "sensors_as_of": "2026-12-30T03:32:26.015336Z"
   }
 }
