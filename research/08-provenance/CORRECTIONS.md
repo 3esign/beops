@@ -3120,7 +3120,7 @@ to a publisher, and that was the point of the record.
 ### Correction
 
 - `tools/net_fetch.js` sends one fixed identity to every source:
-  `Beops-Research-Collect/1.0 (+https://3esign.github.io/beops/; poturaksemir@gmail.com)`, with a
+  `Beops-Research-Collect/1.0 (+https://3esign.github.io/beops/; <personal-address-removed-see-C-101>)`, with a
   `From` header. It no longer loads any Svemir module. The legacy prototype (`src/store.js`) sends
   the same name.
 - Every collection receipt now carries `request_user_agent`, the identity that was actually sent.
@@ -3832,3 +3832,520 @@ This is the same failure class that rolled back C-089: a machine below one gigab
 ### Honest verdict
 
 Nothing here restores an observation. The mind and the news organ reach a model only through Ollama over HTTP; they have no CLI route at all, so while the daemon is down they stay silent whatever the feed can do. That door is not opened by this entry. What this entry changes is that the silence is now answerable in one command instead of being inferred from three logs.
+
+## 2026-10-27 — M-v4: unsupported outdoor window and lift advice
+
+**What was published.** The bridge M4 ending 10:15:47Z recommended 11–15 local
+as the preferable outdoor window and shorter exposure in one neighborhood.
+The editor essay ending 11:38:41Z called noon the best time for outdoor
+activity and airing a room. M1 record 2026-10-27T00-46-19-462Z had suggested freely using
+a lift because no outage notice appeared for that day.
+
+**Why the inference was unsupported.** Two prior snapshots and an unsourced
+ABC paragraph do not establish the best future time, a same-sensor network,
+or a local exposure recommendation. Absence of an outage notice is not
+evidence of reliable lift operation.
+
+**Correction.** Source records and original validation files remain unchanged.
+The appended editorial register identifies all three raw IDs. The adapter
+publishes their corrections and withdraws their featured action cards.
+The landing page features only v4 action records and folds the corrected
+essay's original prose. M1/M2/M4/M5 preserve exact evidence snapshots; a
+revision of a validator verdict is a new linked file.
+
+**Limit.** Citation IDs, hashes and numerical checks do not verify semantic
+entailment. M0/M3 and the historical organ output have not all been audited.
+No claim that every remaining sentence on the site is correct.
+
+## C-095 — the 2026-11-30 audit: one wrong public band, three verification defects, two mixed quantities and an unanchored ledger
+
+**Written at the commit that carries this entry.**
+
+**State at the time of writing.** Every fix below is in commit `6366bc2ca` on the branch
+`popravke-audit-2026-12-01`, in a separate working tree. That branch is **not merged and not
+published**. Merging it starts a GitHub Pages publish, so the merge waits for Semir's confirmation.
+Until then the live site still behaves as described under *What it said*. If the branch is never
+merged, this entry is a record of defects that are still live, not of defects that were fixed.
+
+All before/after figures were computed on one frozen read-only snapshot (`now = 2026-11-30T22:36Z`),
+with the old and the new code on the same data. The working notes are
+`BEOPS_POPRAVKE_2026-12-01.md` and `BEOPS_DUBOKO_ISTRAZIVANJE_2026-12-01.md` in Svemir session
+`c1796075837167guyh`.
+
+### 1. EAQI: PM10 "Extremely poor" started above 325 µg/m³; it starts above 270
+
+**What it said.** `EAQI_BANDS["PM10"]` in `tools/v2/build_state.py` was `[15, 45, 120, 195, 325]`.
+The revised European Air Quality Index (EEA; ETC HE Report 2024/17) has *Very poor* at 196–270 and
+*Extremely poor* above 270 µg/m³. An hourly PM10 value in (270, 325] was therefore shown as level
+5/6 instead of 6/6. That understates the worst category and the advice attached to it. The index is
+computed for the city headline (mean of stations) and for each station on the map (`mapa-lite.json`).
+
+**Correction.** The band is 270. The other four pollutants' bands already matched the revised table
+and are unchanged. Limit of this check: the exact band values were compared with published listings
+of the revised index (the EEA index page and secondary tables), not read from the report's own table.
+
+**How much it touched.** Counted in the stored S146 rows (2026-09 to 2026-11): **15 distinct
+station-hours** have an hourly PM10 in (270, 325], at 8 stations, from 2026-09-13 to 2026-11-27.
+Eight fall in the episode of 24–27.11, four of them at Zeleno brdo, with the highest value 323.0. At
+those hours a station-level index would have read 5/6 where the revised index gives 6/6. The city
+headline index, built from the mean of stations, was not recomputed for those hours. It was not checked which of those hours actually fell inside a published edition of
+`mapa-lite.json`, so 15 is an upper bound on what was shown wrongly, not a count of it.
+
+**A claim that was refuted, recorded so that nobody "fixes" it later.** The audit also said that the
+PM index should be computed from 24-hour running means. That is wrong for the revised index: it uses
+**hourly** concentrations for PM2.5 and PM10 as well (ETC HE 2024/17). The 1-hour input was right
+and stays.
+
+### 2. D-006: forecast skill was scored on unmatched hours, from a rounded MAE
+
+**What it said.** `skill_vs_persistence = 1 − MAE_model / MAE_persistence` took the model error over
+all 159 paired hours. It took the persistence error only over the 135 hours that also had an
+observation 24 h earlier. Model and baseline were therefore scored on different hours. The
+persistence MAE was also rounded to display precision before the division (SO2 0.96 → 1.0).
+
+**Correction.** Both errors are taken over the same 135 hours and from unrounded sums. The new
+fields are `n_pairs_skill` and `mae_upareno`. On the same snapshot:
+
+| pollutant | skill before | skill after |
+|---|---|---|
+| PM2.5 | 0.522 | 0.522 |
+| PM10 | 0.522 | 0.559 |
+| NO2 | −0.023 | **+0.060** |
+| O3 | 0.368 | 0.355 |
+| SO2 | −11.0 | −10.21 |
+| CO | −0.30 | −0.094 |
+
+NO2 changed sign, which means the old number described the choice of hours and not the forecast.
+**Nothing public moved.** The gate is still `measuring` (6 of 14 days), `prognoza_sutra` is `null`,
+and the PM2.5 skill that decides the gate is unchanged.
+
+### 3. D-006: the gate looked only at PM2.5, so an opened gate would have drawn every pollutant
+
+**What it said.** The skill condition of D-006 Amendment 3 reads PM2.5 alone. Once it opened,
+`prognoza_sutra` would have drawn all six pollutants, including SO2 (skill −10.21) and CO (−0.094).
+On the verified hours both are worse than "tomorrow like today".
+
+**Correction.** There is now a publish condition per pollutant (`javno`): skill > 0 on matched hours.
+Today SO2 and CO are withheld (`kapija.zadrzani_polutanti`). This condition never reached the public,
+because the gate has not opened. A stricter condition that also bounds bias for every pollutant is
+recorded as a decision, not as a correction: D-006 Amendment 4 in `research/DECISIONS.md`.
+
+### 4. D-006: the public "tomorrow" series was not the quantity that was verified
+
+**What it said.** Amendment 3 verifies the **mean of the CAMS values at H and H+1** against the SEPA
+hourly mean for [H, H+1). The series written into `prognoza_sutra.hourly` was the **instantaneous**
+value at H. Measured on the same 159 hours, the instantaneous value had a larger error than the one
+the page would print beside it:
+
+| | MAE instantaneous | MAE hour mean | difference |
+|---|---|---|---|
+| PM2.5 | 5.997 | 5.419 | +10.7 % |
+| PM10 | 8.058 | 7.478 | +7.8 % |
+
+**Correction.** The public series is the hour mean (H, H+1), the verified quantity, and
+`prognoza_sutra.satna_vrednost` says so. This never reached the public either.
+
+### 5. D-009: the MODIS night heat-island figure mixed two satellites, and an agreement was read as an accuracy
+
+**What it said.** `night_modis.delta_vs_kosutnjak_c` pooled every clear night from Terra (overpass
+about 22:30 local) and from Aqua (about 01:30). These are two different points in nocturnal cooling,
+and the sensors contributed different numbers of nights, so the pooled value was weighted by
+whichever sensor happened to see more clear nights. On two blocks the sign depends on the sensor:
+
+| block | Terra (nights: Δ °C) | Aqua (nights: Δ °C) | pooled, old |
+|---|---|---|---|
+| B06 Ušće | 20: −0.43 | 11: +0.48 | −0.11 |
+| B11 Mirijevo | 8: −0.89 | 11: +0.37 | −0.16 |
+
+Separately, `uncertainty_c` (±0.20 °C, ±0.25 °C on B09) is the agreement between the RTE+M2b
+reconstruction and the USGS ST product (self-check MAE 0.188 °C, n = 477). It is not the absolute
+accuracy of Landsat surface temperature. Published validations of that product report errors of
+about 1–2 K.
+
+**Correction.** The night figure is now summarised per sensor (`po_senzoru`). The headline delta is
+the equal-weight mean of the two sensors. The pooled value is kept as `delta_vs_kosutnjak_c_sve_noci`,
+and `znak_isti_po_senzorima = false` marks B06 and B11: on those blocks the sign of the night heat
+island is **not established**. A new field `toplota_blokovi.nesigurnost` states what `uncertainty_c`
+means and sets block differences below about 2 K as non-findings. The existing field is unchanged.
+None of this is on a page: `toplota_blokovi.json` has no UI by D-009. The per-sensor values enter the
+state file only after the next tick of the satellite collector. Further limits of this layer (pixel
+size, view angle, the reference's terrain) are recorded in D-009 Amendment 1, not here.
+
+### 6. Hronika: the public page measured its forecasts against a coin, not against the base rate
+
+**What it said.** `v2/public/komentar.js` printed the Brier score with the gloss "(0 je savršeno,
+0,25 je bacanje novčića)". That reference flatters the score. Of 524 judged projections, 400 came
+true (base rate 0.763), and a constant forecast of 0.763 for every projection scores
+0.763 × 0.237 = 0.181. Hronika's Brier score is 0.193, so its Brier skill against that climatology is
+**−0.068**: its stated probabilities are, so far, slightly worse than saying the base rate every
+time. Brier below 0.25 was true and was not evidence of skill.
+
+**Correction.** The score now carries `bazna_stopa`, `brier_klima`, `bss_klima` and calibration bins.
+The page compares the score with the base-rate constant and says plainly whether the stated
+probabilities beat it. The same feedback is also given to the model that writes the projections, in
+the later commit `49e0bdf4f` on the same branch: see D-010 in `research/DECISIONS.md`.
+
+### 7. The permission ledger had no anchor outside this machine
+
+This is not a wrong number. It is recorded because it changes what a stranger can check.
+`LEDGER.jsonl` (1,556 entries at the audit) is append-only by rule. Before this change, nothing held
+outside this machine could show that its earlier states were not rewritten. Now
+`v2/state/provenance-anchor.json` carries the ledger's SHA-256, byte length, entry count and the hash
+of its last line. `tools/v2/publish_state.py` copies all of `v2/state/` into every public V2 commit,
+so each publish fixes the ledger's state no later than that commit. This is weaker than an RFC 3161
+or OpenTimestamps stamp, because the time is GitHub's commit time and not a timestamp authority's.
+The file says that about itself.
+
+### Honest verdict
+
+One defect was in the public code path: the PM10 band (§1), with at most 15 station-hours affected.
+§6 was a misleading public gloss. Everything in §2–§5 was
+found before any forecast number or thermal figure reached a page. The verification is one frozen
+snapshot, not a period. The D-006 window is 6 days without a pollution episode, so the error on high
+PM hours is still not known. What would falsify the fixes: a skill that changes sign again when the
+same hours are re-scored, or a PM10 hour above 270 that is still shown as 5/6 after the merge.
+
+## C-096 — the provenance README claimed more than a capture holds, and described an identity it no longer sent
+
+**Written at the commit that carries this entry.**
+
+`research/08-provenance/README.md` is the front door to this folder, and four of its statements were
+wrong or stronger than the record. Each is corrected **in place, beside the old wording**. The old
+words are struck through, not deleted, and each correction is dated and names this entry.
+
+1. **The subtitle** said a capture is "the stored proof that we were allowed to have it". A capture
+   stores what a site's `robots.txt`, headers and terms said at one moment. `robots.txt` is a
+   crawler-exclusion convention (RFC 9309), not a legal grant, as `EDGE_CASES.md` E-002 already said.
+   C-008 corrected the same overstatement in `INDEX.md` on 2026-09-06 and left the README untouched.
+   It now reads "the stored record of the access checks we made before taking it".
+2. **A `404`** was called "the statement *no restrictions stated*" with no qualifier. The words stay,
+   with E-002's qualifier added: it is not permission granted, an absence is not a grant, and a `5xx`
+   or an unreadable file is unknown.
+3. **`robots_verdict.json`** was described as the verdict of `urllib.robotparser`. Since C-004 and
+   C-005 (2026-09-06) it has been the verdict of two engines, `urllib.robotparser` and an RFC 9309
+   longest-match matcher. Both are recorded per path, and a disagreement is unknown (`null`), never
+   the stricter or the looser answer. The README also did not say that a ban in a group naming an AI
+   crawler is applied as binding (`tools/legal_capture.py`).
+4. **Rule 3** said "the collector always sends `Beops-Research-Capture/1.0`. There is no mode that
+   disguises who is asking, and no proposal to add one will be accepted." Since 2026-09-26 the
+   permission captures send the browser persona of the shared `lib/incognito.js` boundary (via
+   `tools/network_identity.js`, `tools/transport.py`, `tools/net_fetch.js`). For example, capture
+   `S81/20261128T172621Z` sent a Linux Chrome 138 User-Agent and `S31/20261130T013651Z` a Windows
+   Edge 139 one, and each `MANIFEST.json` records the agent actually sent. A paragraph added at the
+   top of the README on 2026-09-26 said this, and rule 3 below it went on saying the opposite for two
+   months. The constant `Beops-Research-Capture/1.0` survives in the code only as a fallback label.
+   The API sources decided under D-005 (S141, S142) and D-006 (S07, S07_aq) do send the honest
+   `BEOPS-observatory/1.0` agent with a contact route, as those decisions require.
+
+### Honest verdict
+
+Nothing collected, refused or permitted changes with this entry. What changes is that the README
+no longer claims an identity the permission captures do not send. The persona itself is a
+transport policy set by the workspace instruction of 2026-09-26, and this entry neither defends nor
+reverses it. It is recorded here because "we identify honestly" was the README's own words, and a
+reader was entitled to rely on them. Residue that this entry does not fix: the docstring at the top of
+`tools/legal_capture.py` still describes the `robots_verdict.json` of the urllib-only era.
+
+## C-097 — the Barič map called non-potable water "household water" in Chinese, and 61 smaller translation faults
+
+**Written at the commit that carries this entry.** Published 2026-12-22, V2 push `b1c67252` (09:27:31Z).
+
+The en/zh/de editions of `v2/baric/mapa/` went live at 08:58Z on 2026-12-22 (C-commit `4cf77bec5`)
+with a translation no second reader had checked. A second model (GPT-6) then reviewed all 167 strings
+of `tools/baric/prevod.json`: 1 critical, 21 important, 43 style. 62 changes were applied (`2fd0cd4cf`),
+3 were declined. The Serbian edition did not change, byte for byte. The wrong wording stays here, beside
+the right one.
+
+1. **Critical, zh.** Technical water was `生活用水`, which a Chinese reader takes as household water,
+   drinking included. The page said "not for drinking" beside it, but the label itself contradicted
+   the warning. Now `非饮用水` (non-potable water) in the label, the legend, the tank card and the page
+   description. Live with the wrong word: 08:58Z to 09:27Z, about 29 minutes.
+2. **Important, en.** "Technical water" is not an English term for this; now "Non-potable water".
+3. **Important, en/de/zh.** A landmark placement said more than the announcement: "the tanker is next
+   to it" / "der Tankwagen steht daneben" / `在其旁边` for the Serbian "kod pošte" (at the post office).
+   Now "near the post office" / "in der Nähe" / `在邮局附近`. Likewise "the stand is opposite" for a church.
+4. **Important, en/de/zh.** "Streets are known, exact position is not" narrowed "položaj nepoznat"
+   (position unknown) to the exact position only. Now "The location is unknown."
+5. **Important, zh.** `集装箱` (shipping container) for the rubble container; now `建筑垃圾箱`.
+6. **Important, en.** "Registry office" for the office where damage is reported; now "Office for
+   submitting damage reports".
+7. **Important, de.** "Gehbehinderte" for people who cannot get to an aid point; the announcement means
+   the bedridden ("nepokretni"); now "Bettlägerige", zh `无法行动者`.
+
+The full before/after list is `git show 2fd0cd4cf -- tools/baric/prevod.json`.
+
+### Honest verdict
+
+The record and the points on the map did not change. What changed is that a Chinese reader of a page
+about a drinking-water emergency was, for 29 minutes, shown a label that could be read as drinkable.
+The guard that should have caught it did not exist: the publish test checked that every string had a
+translation, not that the translation meant the same thing. A test now fails if `生活用水` or
+"technical water" returns. Residue: the second reader was a model, not a native speaker of any of the
+three languages; the remaining translations are unreviewed by a human, and this entry would be
+falsified by a native reader finding a meaning-changing error the review passed.
+
+## C-098 — the 30-day history gate counted only unsealed receipts, so no source could ever pass it
+
+**Written at the commit that carries this entry, on branch `hq-pakovani-meseci`. Not merged, not run by
+the scheduler, nothing published.**
+
+`tools/history_qualification.py` decides whether a source has a serious 30-day history: receipt
+coverage of at least 0.90 over 30 complete UTC days (`research/HISTORY_QUALIFICATION_POLICY.json`).
+Its reader, `receipts_for`, listed only the live `data/live/receipts/<sid>/*.json` files. Since
+2026-10-12, `tools/seal_receipts.py` moves every closed month into `<month>.receipts.tar.gz` beside
+those files. The gate therefore measured how much of the window had not been sealed yet. It did not
+measure how much had been collected. 30-day coverage rose by about 0.032 a day and fell back to about
+0.1 after each seal (median 0.824 on 30 November, 0.123 on 4 December). In 82 daily reports since
+2026-09-11, no source passed on any day, 0 of 39 every time.
+
+Consequence: every consumer of `tools/baseline.py` had no usual since the gate was raised to 30 days
+on 2026-09-12 (`1cb53d6f7`). `l5_graph.py` produced no place–place connection in 105 periods.
+`organ_mind.py` handed the minds "our record cannot yet say what is usual" in 7,632 digests and the
+usual in none after 2026-09-12T22:54Z. That fact also says the record "has 0 days", while it holds
+about 100.
+
+The fix, policy v2: receipts are read from the live window **and** from the sealed packs that reach
+the earliest window start. A pack counts only after its sha256 and every member hash match its
+manifest (`seal_receipts.read_pack_members`). A pack that cannot prove itself makes the source
+ineligible and is named in the report's new `receipt_inputs`. It is never skipped in silence. Policy
+v1 is now refused by name; its sha256 is recorded in v2 `supersedes`.
+
+Dry run on the live record, complete day 2026-12-21, writing nothing: **33 of 39 sources pass instead
+of 0**, coverage about 0.67 → about 0.96. The six that still fail fail for real: S207 at 0.74 (gaps),
+and S231, S232, S31, S81 and S82, which are too new. Row checks were taken from that day's live
+report (row code unchanged). Test: `research/test_history_qualification.py` 10/10. The new
+sealed-month test seals November with the real sealing tool inside the window and fails on the old
+code with `3 != 30`.
+
+### Honest verdict
+
+This repairs the meter, not the usual. A source that passes still needs, per station and hour,
+values from 30 distinct days out of the last 31 and n ≥ 20 (`baseline.BUCKET_MIN_DAYS`, `MAX_DAYS`).
+That second gate has never been tested on the live record and may leave the usual partial and
+flickering. The first scheduled build reads every pack in the window cold: 13 minutes in the dry
+run, under disk contention, cached per pack afterwards. The history phase already timed out at
+1,200 s in 6 of 388 December cycles. Report schema stays `beops-history-qualification/v1`, so
+consumers are unchanged; meaning is pinned by `policy_sha256`. This entry would be falsified by a
+sealed month whose pack verifies but whose receipts disagree with what the collector recorded live.
+
+## C-099 — the rule for raw news feeds was about to erase a water utility's fault notices, and nothing else
+
+**Written at the commit that carries this entry, on branch `zadrzavanje-v3-izuzece-s11`. Not merged,
+not run by the scheduler, nothing erased. The policy it carries takes effect when the editor of
+record merges it.**
+
+### What happened
+
+`research/RETENTION.json` v2, rule R2, deletes "raw captures of news feeds" after 90 days, for the
+sources listed under R1. The reason it gives is that a raw feed may carry article summaries beyond
+the headline archive.
+
+S11 is on that list because it was the BVK press RSS. On 2026-09-17 it became the utility's page of
+unplanned network faults and water tankers (C-091). The policy says it "is reviewed whenever a rule is
+added or a source class changes". The file was last changed on 2026-09-12 and no review after C-091
+is on record.
+
+Measured on 2026-12-30:
+
+- Of the 23 sources under R1, 22 are news collectors (`rss`, `city_listing`) and all 22 have
+  `store_raw: false`. S11 is the only one that stores raw bytes, and it is not a news collector.
+- `data/live/raw/S11` holds 1,585 captures: 880 in three sealed monthly packs and 705 loose December
+  files. All 1,585 are the HTML faults page. None is an RSS response; the RSS phase stored none.
+- So everything R2 could erase on this machine was street-level public-service notices, and nothing
+  R2 was written for is held at all.
+- The first erasure fell due on 2027-01-10 at 16:31:52 UTC: the September pack and its manifest,
+  1,781,651 bytes. From that second the guard returns STOP on every pass ("retention due ... apply the
+  current policy"). Nothing calls `apply_retention.py --apply`, `data/live/retention-ledger.jsonl`
+  does not exist, and a STOP for retention hides any other STOP behind the same word.
+- The raw pages of planned power outages (S12, S54) are stored the same way and were never under R2.
+  The same kind of notice was kept indefinitely for electricity and erased after 90 days for water.
+
+### Correction
+
+Policy v3. R2 gains `except_sids`: a source of R1 that no longer reads a news feed is named there
+with the date, the class, what happens to its bytes instead, and the reason. S11 is the one entry.
+Its raw captures are kept indefinitely as local evidence, never published, and removed on the
+publisher's request under R6. S11 stays in R1 for the 40 headline rows of its RSS phase. R1 and
+R3-R6 are unchanged word for word.
+
+`tools/apply_retention.py` neither plans nor deletes the raw files of an excepted source, prints one
+line naming what it left alone (`outside R2 by exception`), and refuses an exception that has no
+written reason, so the guard then reads UNKNOWN, not OK.
+
+`research/test_retention.py` gains seven tests. Two of them hold the exception to its reason: the
+same fixture without the exception falls due, and no source whose collector is a news parser may be
+excepted. If S11 reads a news feed again while still excepted, the test fails.
+
+The record of processing has Amendment 2 (`research/07-legal/BEOPS_EVIDENCIJA_OBRADE_2026-09-09.md`),
+which also writes down what C-079 left for "a later amendment": no raw news bytes are kept at all.
+
+What the publisher says. The permission for S11 is 52 captures of `robots.txt` and response headers;
+the `terms` field is empty in every row that has it. On 2026-12-30 the site was read from its
+sitemap (`page-sitemap.xml`). `/terms-of-service/` and `/en/terms-of-service-2/` exist and say only
+"Under construction". `/zastita-podataka-o-licnosti/` is the utility's notice about its own
+customers' and employees' data. `/en/politika-privatnosti/` is the unmodified WordPress template.
+The footer says "© Copyright - ЈКП БВК". No page sets a condition on downloading, reuse, or how long
+the site's content may be kept.
+
+Trial on an isolated copy of the real S11 tree (711 files, 20,069,765 bytes), clock moved with
+`--now`, live tree untouched (same pack hashes, policy, tool and HEAD before and after):
+
+| Clock (UTC) | v2, same tool | v3 |
+|---|---|---|
+| 2027-01-10 16:31:51 | ok | ok |
+| 2027-01-10 16:31:52 | STOP, 2 raw | ok |
+| 2027-01-31 | STOP, 4 raw | ok |
+| 2027-03-03 | STOP, 54 raw | ok |
+| 2027-04-15 | STOP, 711 raw | ok |
+| 2027-12-30 | STOP, 711 raw | ok |
+
+Under v3 the guard says "nothing held can fall due". `--apply` with the clock at 2027-12-30 deleted
+nothing, changed none of 716 files and created no ledger.
+
+### Honest verdict
+
+This removes the only erasure the project was about to perform, so it must be read as a decision and
+not as a repair. Three things are weaker than they look.
+
+The reading of the publisher's site did not go through the Beops collector. It went through an
+intermediary reader and one Wayback copy, on one day, and is not in the permission ledger. The
+sitemap was read verbatim for its first 40,000 characters and from a summary for the rest. "No
+conditions" means none were found on the pages named above.
+
+The exception makes one case explicit and leaves the general gap open. `notice` and `planned_outage`
+rows and the raw pages of S12 and S54 are kept because no rule erases them, not because a rule says
+so. R4 covers rows whose kind is not `text`; these are `text`.
+
+Whether Art. 6(2) of the Copyright Act covers a public utility at all is still "a reading a lawyer
+should confirm" (E-003). That doubt is the same at 90 days and at 900.
+
+Not changed here: the erasure ledger is still written only after every deletion, so an interrupted
+`--apply` can delete a file and leave no entry. With nothing under R2 that path cannot run today.
+It will the day a news collector stores raw bytes.
+
+This entry would be falsified by a raw S11 capture that is a news feed, by a page of bvk.rs that
+limits keeping, or by the guard returning STOP for retention after 2027-01-10 with v3 in force.
+
+## C-100 — the record of processing said it was on the site and that every page carried the objection address; neither was true
+
+**Written at the commit that carries this entry, on branch `evidencija-javnost-3012`. Not merged, not
+run by the scheduler, nothing published. C-099 is on branch `zadrzavanje-v3-izuzece-s11`, also not
+merged; the two do not depend on each other.**
+
+### What happened
+
+Section 7 of `research/07-legal/BEOPS_EVIDENCIJA_OBRADE_2026-09-09.md` rests the Article 24 exception
+on three statements: the safeguards are checkable in the code and the data, the notice is published
+on the project's site and in the repository, and the objection address appears on every public page.
+Sections 1 and 8 name one personal address for objections.
+
+Measured on 2026-12-30 at 18:13 UTC, by fetching the live site and the public repository and
+comparing each body with the local mirror of the published tree (public `main` at `e78bfce5cd`, the
+same commit the remote reported):
+
+- The notice is in the public repository (HTTP 200, byte-identical to the working copy). On the site
+  its path returns 404, and no page under `/v2/` links to it. The site root only redirects to `/v2/`.
+- `/v2/` carries no address at all. The Barič page carries `beops.povratne@gmail.com` 13 times and
+  each of the four language versions of its map carries it once (the Serbian one fetched live, the
+  other three read from the mirror). `tools/baric/objava.py` forbids personal addresses on those
+  pages.
+- Six pages of the pre-`/v2/` site are still served (HTTP 200, byte-identical to the mirror) and carry
+  the earlier personal address: five in a footer line and one, `instrument.html`, 18 times, including
+  the sentence that one message to that address stops the reading of a source within 24 hours. No
+  page of the current site links to them, and none carries a robots meta tag.
+- `research/RETENTION.json`, `tools/apply_retention.py` and `data/live/retention-ledger.jsonl` are not
+  in the public tree (the first returns 404). The ledger does not exist locally either: nothing has
+  been erased to date. `research/07-legal/BEOPS_PISMA_v3_2026-09-09.md` is not public.
+
+So the document told a named person that the notice and the address were where a visitor would meet
+them. A visitor to the site meets neither the notice nor the address the notice gives.
+
+### Correction
+
+Amendment 3 to the record of processing, in Serbian and English. The three sentences and the two
+places that give the earlier address stay visible and carry a bracketed pointer, as Amendment 1 did.
+The amendment says where the notice is and is not published, where an address does and does not
+appear, names `beops.povratne@gmail.com` as the one address for questions, corrections and
+objections, keeps objections sent to the earlier address valid, and says which parts of section 5 an
+outside reader cannot check.
+
+### Honest verdict
+
+- This corrects the document, not the site. The site still has no link to the notice and no address
+  on `/v2/`, and the six old pages with the earlier address are still served. Those are public
+  changes and were not made here.
+- Nothing in the code reads the `beops.povratne` mailbox. Naming it as the one address is only
+  honest if a person reads it; that is the editor's to confirm before this is merged.
+- Whether a notice that is public only in a repository satisfies Article 24 was not decided here.
+- The live reading is one pass on one day. Search-engine copies of the old pages were not checked.
+
+### The Barič guide, in a second commit
+
+One sentence of the Barič guide (`tools/baric/presek.py`, "Šta je ovo i kako se čita") said the bar
+under the title tells "when a person last read the sources". The bar itself only says "Provereno"
+with a date and an hour. The editions are read and entered by the author or by an AI assistant on his
+instruction, and the sentence now says so. It is a separate commit on the same branch, so the
+amendment above can be taken without it. The built page under `v2/public/baric/` was not rebuilt
+here; the Barič publication builds it from the committed main line, so the new sentence becomes
+public at the first publication after a merge.
+
+## C-101 — removing the author's personal Gmail address from all thirteen public files and joining the retention and notice branches
+
+**Written at the commit that carries this entry, on branch `javnost-slaganje-3012`. Not merged, not
+pushed to the public mirror, nothing published.**
+
+### What happened
+
+The live check recorded in C-100 found the author's personal Gmail address in thirteen tracked files
+of the public mirror (`Beops-public`, 43 occurrences across 18 lines):
+
+- six archived pre-`/v2/` pages under `docs/` still served on GitHub Pages (`ai-feed.html`,
+  `kontekst.html`, `naslovi.html`, `obrasci.html` and `svedoci.html` twice each in a footer line;
+  `instrument.html` eighteen times across Serbian, English, Chinese and German, including the
+  sentence that one message stops the reading of a source within 24 hours);
+- five design study templates under `research/05-design/studies/` (`ai-feed.html`, `kontekst.html`,
+  `naslovi.html`, `obrasci.html`, `svedoci.html`, twice each);
+- `research/07-legal/BEOPS_EVIDENCIJA_OBRADE_2026-09-09.md` (four times, in sections 1 and 8, where
+  Amendment 3 in C-100 had annotated the old address rather than removing it);
+- one historical `User-Agent` quotation in `research/08-provenance/CORRECTIONS.md` (inside C-070;
+  the live transport stopped sending any personal address earlier, verified by
+  `research/test_honest_identity.py`).
+
+Cleaning the source repository alone would not clean the live site or the public repository: the
+scheduled V2 publisher (`tools/v2/publish_state.py`) owns only `docs/v2/` and refuses any mirror
+change outside it, the six `docs/*.html` pages exist only in `Beops-public`, and the `research/`
+files in `Beops-public` are static snapshots until explicitly synced. At the same time, the two
+pending branches `zadrzavanje-v3-izuzece-s11` (C-099, Amendment 2) and `evidencija-javnost-3012`
+(C-100, Amendment 3) both appended to the end of `BEOPS_EVIDENCIJA_OBRADE_2026-09-09.md` and
+`CORRECTIONS.md` and conflicted on merge.
+
+### Correction
+
+1. **Joined branch without conflict.** Branch `javnost-slaganje-3012` merges
+   `zadrzavanje-v3-izuzece-s11` and `evidencija-javnost-3012` with Amendments 2 and 3 and entries
+   C-099 and C-100 in order.
+2. **Seven source files cleaned in `Beops`.** The five `research/05-design/studies/*.html` files and
+   sections 1 and 8 of `BEOPS_EVIDENCIJA_OBRADE_2026-09-09.md` now carry `beops.povratne@gmail.com`
+   with a bracketed note that the earlier personal address was removed. The one quotation in C-070
+   carries `<personal-address-removed-see-C-101>`, the single in-place redaction of an earlier entry,
+   made solely to remove a personal contact string. No public-allowlisted file in the source tree
+   carries the personal Gmail address.
+3. **Deterministic staging tool for all thirteen public mirror files.** `tools/ocisti_javni_imejl.py`
+   (following the `tools/arhiva_starih_strana.py` pattern) reads `HEAD` of `Beops-public` without
+   modifying the mirror, replaces all 38 occurrences across the eleven HTML files with
+   `beops.povratne@gmail.com`, stages the unified `BEOPS_EVIDENCIJA_OBRADE_2026-09-09.md` and
+   `CORRECTIONS.md` ( rewriting any private-only markdown links by the same rule as
+   `tools/validate_public_tree.py`), checks archive banners and required markers on
+   `docs/instrument.html`, and writes a SHA-256 manifest into `--izlaz`.
+
+### Honest verdict
+
+- Nothing has been published yet: `Beops-public` and GitHub Pages still serve the thirteen uncleaned
+  files until Semir approves merging this branch and applying the staged thirteen files to
+  `Beops-public` under the shared publication locks.
+- Replacing the address in the head commit removes it from live pages and current files on GitHub,
+  not from earlier Git commits (`PUBLIC_ALLOWLIST.txt`), not from the canonical Git commit author
+  metadata, and not from external search-engine or archive caches.
+- On `docs/instrument.html`, replacing the personal Gmail with `beops.povratne@gmail.com` moves the
+  24-hour publisher opt-out promise onto `beops.povratne@gmail.com`; honouring both that 24-hour
+  promise and the 30-day ZZPL period still depends on a person reading or forwarding that mailbox.
