@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2027-01-01T04:36:26.512788+00:00",
-  "as_of": "2027-01-01T04:27:57.431369Z",
+  "generated_at": "2027-01-01T04:46:26.483661+00:00",
+  "as_of": "2027-01-01T04:37:26.221994Z",
   "city_status": {
     "aqi_us": 39,
     "aqi_us_category": "dobar",
@@ -67,21 +67,21 @@
       "network": "reference"
     },
     "meteo": {
-      "temperature": 12.1,
-      "humidity": 72.5,
-      "pressure": 992.4,
+      "temperature": 11.7,
+      "humidity": 75.4,
+      "pressure": 992.8,
       "wind_speed": 5.9,
       "wind_direction": "290.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
-      "pm25_mean": 5.4,
+      "pm25_mean": 5.3,
       "pm25_median": 4.0,
-      "pm10_mean": 7.4,
+      "pm10_mean": 7.6,
       "sensors_count": 29,
-      "high_humidity_flag": false,
-      "humidity_pct": 72.5,
-      "note_sr": "Građanski optički senzori (5 min) prikazani su odvojeno od referentne državne mreže SEPA (1 h)."
+      "high_humidity_flag": true,
+      "humidity_pct": 75.4,
+      "note_sr": "Vlažnost vazduha ≥ 75 %: niskobudžetni optički senzori bez sušača (SDS011/PMS) u magli i visokoj vlazi sistematski precenjuju čestice."
     }
   },
   "danas_saveti": [
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2027-01-01T04:27:57.431369Z"
+        "as_of": "2027-01-01T04:37:26.221994Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2027-01-01T04:27:57.431369Z"
+        "as_of": "2027-01-01T04:37:26.221994Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2027-01-01T04:27:57.431369Z"
+        "as_of": "2027-01-01T04:37:26.221994Z"
       }
     },
     {
@@ -122,36 +122,49 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2027-01-01T04:27:57.431369Z"
+        "as_of": "2027-01-01T04:37:26.221994Z"
       }
     },
     {
       "aktivnost": "ves_na_terasi",
-      "odluka": "DA",
-      "razlog_sr": "Vazduh je čist i meteo je povoljan za sušenje.",
+      "odluka": "OPREZ",
+      "razlog_sr": "Vlaga je 75 % — veš se teško suši napolju.",
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2027-01-01T04:27:57.431369Z"
+        "as_of": "2027-01-01T04:37:26.221994Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20270101042131-0",
-    "at": "2027-01-01T04:21:31.688723Z",
-    "speaker": "Organela",
-    "speaker_role": "organelle",
-    "text_sr": "Mali model je ocenio iznenađenje veza: F15 5/5, F12 2/5, F6 1/5, F9 1/5. Procena, ne merenje.",
-    "text_en": "A small model rated the connections by surprise: F15 5/5, F12 2/5, F6 1/5, F9 1/5. An estimate, not a measurement.",
-    "hypotheses_sr": [],
-    "questions_sr": [],
-    "cites": []
+    "id": "mind-20270101044124-0",
+    "at": "2027-01-01T04:41:24.510367Z",
+    "speaker": "Sumnjalo",
+    "speaker_role": "skeptic",
+    "text_sr": "Connector i Observer su svoj kontrast gradili na Leštanima i Borči, ali ga činjenice više ne nose: maksimum PM10 je sada na Mostaru sa 13 µg/m³, ispod svog zabeleženog uobičajenog nivoa od 28, a maksimum NO2 je na stanici Franše d’Epere sa 46 µg/m³. „Veza“ za PM10 od 13 do 13 µg/m³ uopšte nije pomeranje, a NO2 od 45 do 46 µg/m³ poredi maksimume mreže, što ne pokazuje da je ijedna pojedinačna stanica porasla. Ostaje to da je Franše d’Epere iznad svog uobičajenog nivoa od 22 µg/m³, a ništa što vidim ne imenuje uzrok. [F4][F5][F7][F6][F9][F8]",
+    "text_en": "Connector and Observer built their contrast on Leštane and Borča, but the facts no longer carry it: the PM10 maximum is now at Mostar with 13 µg/m³ [F4], below its recorded usual 28 [F5], and the NO2 maximum is at Franše d’Epere with 46 µg/m³ [F7]. The PM10 'connection' from 13 to 13 µg/m³ [F6] is no movement at all, and NO2 going from 45 to 46 µg/m³ [F9] compares network maxima, which does not show that any single station rose. What remains is that Franše d’Epere stands above its usual 22 µg/m³ [F8], and nothing I see names a cause.",
+    "hypotheses_sr": [
+      "Odstupanje NO2 na stanici Franše d’Epere možda je lokalno, a ne gradsko: tamo je 46 µg/m³ naspram 4 na Adi petlji [F7], dok su maksimumi PM10 i PM2.5 oba ispod svojih uobičajenih vrednosti [F5][F11]. Opšte nagomilavanje ustajalog vazduha verovatnije bi podiglo i čestice.",
+      "Beograd na vodi ima najnižu vrednost i za PM10 i za PM2.5, po 1 µg/m³ [F4][F10]; to može da odražava instrument ili njegov položaj jednako kao i čistiji vazduh, pa podatak o stanovništvu oko njega [F48] ne govori ništa o tome šta ljudi tamo udišu."
+    ],
+    "questions_sr": [
+      "Da li je sama stanica Franše d’Epere porasla između dva označena sata, ili je maksimum NO2 samo prešao na nju sa druge stanice [F9]?",
+      "Da li i građanski senzori blizu Beograda na vodi pokazuju čestice tako niske kao što ih SEPA tamo pokazuje [F10][F13]?"
+    ],
+    "cites": [
+      "F4",
+      "F5",
+      "F6",
+      "F7",
+      "F8",
+      "F9"
+    ]
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2027-01-01T04:21:31.688723Z",
+    "last_mind_step": "2027-01-01T04:41:24.510367Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2027-01-01T04:27:57.431369Z"
+    "sensors_as_of": "2027-01-01T04:37:26.221994Z"
   }
 }

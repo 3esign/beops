@@ -1,10 +1,33 @@
 {
   "schema": "beops-v2-oslonci/v1",
-  "generated_at": "2027-01-01T04:36:27.059Z",
-  "as_of": "2027-01-01T04:21:31.688723Z",
+  "generated_at": "2027-01-01T04:46:26.920Z",
+  "as_of": "2027-01-01T04:42:34.040Z",
   "zakon": "pun tekst dokaza; ugovor misli nosi samo prozor teksta (280 znakova + …)",
-  "ukupno": 37,
+  "ukupno": 36,
   "oslonci": {
+    "bridge:2027-01-01T04-41-58-758Z__antigravity_gemini-4-neon-medium": [
+      {
+        "id": "puls:pm10",
+        "naslov": "PM10",
+        "tekst": "{\"mean\":8.2,\"median\":8.4,\"min\":1.4,\"max\":12.6,\"max_station\":\"Mostar\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
+        "at": "2027-01-01T04:27:57.431369Z",
+        "izvor": "state/puls.json#/current_metrics/pm10"
+      },
+      {
+        "id": "puls:no2",
+        "naslov": "NO2",
+        "tekst": "{\"mean\":13.1,\"median\":7.9,\"min\":3.8,\"max\":46,\"max_station\":\"Franše d’Epere\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+        "at": "2027-01-01T04:27:57.431369Z",
+        "izvor": "state/puls.json#/current_metrics/no2"
+      },
+      {
+        "id": "istorija:vazduh-mesec-1",
+        "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
+        "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":1,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":42.4,\"p90\":66.3,\"dana\":390},\"pm10\":{\"p50\":43.7,\"p90\":88.5,\"dana\":340},\"pm25\":{\"p50\":31.2,\"p90\":62.9,\"dana\":180}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{\"p50\":29.1,\"p90\":46.5,\"dana\":370},\"pm10\":{\"p50\":44.5,\"p90\":95.7,\"dana\":338},\"pm25\":{\"p50\":32.4,\"p90\":61,\"dana\":167}},\"obrenovac-centar\":{\"s146_id\":\"16\",\"no2\":{\"p50\":27.7,\"p90\":46.6,\"dana\":257},\"pm10\":{\"p50\":39.3,\"p90\":107.7,\"dana\":247},\"pm25\":{\"p50\":24.3,\"p90\":60.7,\"dana\":126}},\"obrenovac-deponija-pepela\":{\"s146_id\":null,\"no2\":{\"p50\":15.9,\"p90\":32.2,\"dana\":62}},\"pancevo-sodara\":{\"s146_id\":\"6\",\"no2\":{\"p50\":19.8,\"p90\":31,\"dana\":181}},\"stari-grad\":{\"s146_id\":\"7\",\"no2\":{\"p50\":31.7,\"p90\":56.8,\"dana\":368},\"pm10\":{\"p50\":41.7,\"p90\":98.2,\"dana\":337},\"pm25\":{\"p50\":32.4,\"p90\":63.8,\"dana\":207}},\"vracar\":{\"s146_id\":\"11\",\"no2\":{\"p50\":31.7,\"p90\":76,\"dana\":408},\"pm10\":{\"p50\":43.4,\"p90\":95.3,\"dana\":239},\"pm25\":{\"p50\":27,\"p90\":50.8,\"dana\":127}},\"vracar-gradska-mreza\":{\"s146_id\":null,\"pm10\":{\"p50\":36.7,\"p90\":66.7,\"dana\":62}},\"zeleno-brdo\":{\"s146_id\":\"12\",\"no2\":{\"p50\":26.9,\"p90\":45.6,\"dana\":370},\"pm10\":{\"p50\":44.6,\"p90\":91.7,\"dana\":181},\"pm25\":{\"p50\":31.5,\"p90\":52.4,\"dana\":93}}}}",
+        "at": "2024-12-31",
+        "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
+      }
+    ],
     "bridge:2026-12-31T21-41-58-559Z__codex_gpt-6_1-sol": [
       {
         "id": "izvor:S10:free_spaces",
@@ -597,45 +620,6 @@
         "tekst": "{\"naslov\":\"PM2.5 47.55 µg/m³ — 97343\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-28T00:37:00Z\",\"primljeno\":\"2026-12-28T00:37:26.832651Z\",\"napomena\":null}",
         "at": "2026-12-28T00:37:00Z",
         "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-      }
-    ],
-    "bridge:2026-12-28T00-41-33-391Z__codex_gpt-6_1-sol": [
-      {
-        "id": "izvor:S10:free_spaces",
-        "naslov": "Slobodnih parking mesta 198 — Garaža \"Baba Višnjina\"",
-        "tekst": "{\"naslov\":\"Slobodnih parking mesta 198 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-12-28T00:27:26.563730Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
-        "at": null,
-        "izvor": "Parking servis - displayed free spaces per lot"
-      }
-    ],
-    "bridge:2026-12-28T00-11-33-684Z__claude_auto": [
-      {
-        "id": "puls:pm25",
-        "naslov": "PM25",
-        "tekst": "{\"mean\":43.8,\"median\":41,\"min\":14.8,\"max\":95.3,\"max_station\":\"Danijelova\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-        "at": "2026-12-27T23:57:55.643455Z",
-        "izvor": "state/puls.json#/current_metrics/pm25"
-      },
-      {
-        "id": "puls:no2",
-        "naslov": "NO2",
-        "tekst": "{\"mean\":31.6,\"median\":31.4,\"min\":10.6,\"max\":50.5,\"max_station\":\"Vračar\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
-        "at": "2026-12-27T23:57:55.643455Z",
-        "izvor": "state/puls.json#/current_metrics/no2"
-      },
-      {
-        "id": "izvor:S04:pm25",
-        "naslov": "PM2.5 128.8 µg/m³ — 100727",
-        "tekst": "{\"naslov\":\"PM2.5 128.8 µg/m³ — 100727\",\"stanje\":\"observed\",\"vreme_merenja_ili_objave\":\"2026-12-27T23:53:36Z\",\"primljeno\":\"2026-12-27T23:57:27.099618Z\",\"napomena\":null}",
-        "at": "2026-12-27T23:53:36Z",
-        "izvor": "Sensor.Community citizen sensors within 25 km of Belgrade centre"
-      },
-      {
-        "id": "istorija:vazduh-mesec-12",
-        "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
-        "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":12,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":42.9,\"p90\":68.6,\"dana\":366},\"pm10\":{\"p50\":39.5,\"p90\":96.5,\"dana\":336},\"pm25\":{\"p50\":27.3,\"p90\":67,\"dana\":186}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{\"p50\":31.3,\"p90\":54.4,\"dana\":365},\"pm10\":{\"p50\":38,\"p90\":87,\"dana\":291},\"pm25\":{\"p50\":31,\"p90\":77.8,\"dana\":173}},\"obrenovac-centar\":{\"s146_id\":\"16\",\"no2\":{\"p50\":28.8,\"p90\":56.4,\"dana\":277},\"pm10\":{\"p50\":43,\"p90\":111.4,\"dana\":248},\"pm25\":{\"p50\":32.6,\"p90\":93.9,\"dana\":153}},\"pancevo-sodara\":{\"s146_id\":\"6\",\"no2\":{\"p50\":22.1,\"p90\":36.7,\"dana\":181}},\"stari-grad\":{\"s146_id\":\"7\",\"no2\":{\"p50\":33.8,\"p90\":71.1,\"dana\":363},\"pm10\":{\"p50\":40.2,\"p90\":98.7,\"dana\":334},\"pm25\":{\"p50\":32,\"p90\":79.3,\"dana\":184}},\"vracar\":{\"s146_id\":\"11\",\"no2\":{\"p50\":31.8,\"p90\":71.1,\"dana\":391},\"pm10\":{\"p50\":45.2,\"p90\":102.1,\"dana\":275},\"pm25\":{\"p50\":30.6,\"p90\":62.4,\"dana\":153}},\"zeleno-brdo\":{\"s146_id\":\"12\",\"no2\":{\"p50\":27.2,\"p90\":42.9,\"dana\":354},\"pm10\":{\"p50\":46,\"p90\":96,\"dana\":217},\"pm25\":{\"p50\":30.7,\"p90\":54.8,\"dana\":93}}}}",
-        "at": "2024-12-31",
-        "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
       }
     ],
     "bridge:2026-12-27T00-11-30-593Z__antigravity_gemini-4-neon-medium": [
