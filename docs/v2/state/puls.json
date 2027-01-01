@@ -1,7 +1,7 @@
 {
   "schema": "beops-v2-puls/v1",
-  "generated_at": "2027-01-01T05:26:26.524572+00:00",
-  "as_of": "2027-01-01T05:17:27.595449Z",
+  "generated_at": "2027-01-01T05:36:26.418840+00:00",
+  "as_of": "2027-01-01T05:27:37.697890Z",
   "city_status": {
     "aqi_us": 36,
     "aqi_us_category": "dobar",
@@ -67,20 +67,20 @@
       "network": "reference"
     },
     "meteo": {
-      "temperature": 10.8,
-      "humidity": 81.6,
-      "pressure": 993.2,
+      "temperature": 10.6,
+      "humidity": 82.4,
+      "pressure": 993.4,
       "wind_speed": 5.1,
       "wind_direction": "310.0"
     },
     "low_cost": {
       "network": "citizen low-cost (Sensor.Community)",
-      "pm25_mean": 4.4,
-      "pm25_median": 3.5,
-      "pm10_mean": 6.3,
+      "pm25_mean": 5.8,
+      "pm25_median": 5.6,
+      "pm10_mean": 8.3,
       "sensors_count": 29,
       "high_humidity_flag": true,
-      "humidity_pct": 81.6,
+      "humidity_pct": 82.4,
       "note_sr": "Vlažnost vazduha ≥ 75 %: niskobudžetni optički senzori bez sušača (SDS011/PMS) u magli i visokoj vlazi sistematski precenjuju čestice."
     }
   },
@@ -92,7 +92,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2027-01-01T05:17:27.595449Z"
+        "as_of": "2027-01-01T05:27:37.697890Z"
       }
     },
     {
@@ -102,7 +102,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2027-01-01T05:17:27.595449Z"
+        "as_of": "2027-01-01T05:27:37.697890Z"
       }
     },
     {
@@ -112,7 +112,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2027-01-01T05:17:27.595449Z"
+        "as_of": "2027-01-01T05:27:37.697890Z"
       }
     },
     {
@@ -122,7 +122,7 @@
       "dokaz": {
         "sid": "S146",
         "param": "PM2.5",
-        "as_of": "2027-01-01T05:17:27.595449Z"
+        "as_of": "2027-01-01T05:27:37.697890Z"
       }
     },
     {
@@ -132,36 +132,39 @@
       "dokaz": {
         "sid": "S146+S01,S03,S04",
         "param": "PM2.5+vlaga",
-        "as_of": "2027-01-01T05:17:27.595449Z"
+        "as_of": "2027-01-01T05:27:37.697890Z"
       }
     }
   ],
   "superintelligence_monologue": {
-    "id": "mind-20270101050924-0",
-    "at": "2027-01-01T05:09:24.302340Z",
-    "speaker": "Povezivač",
-    "speaker_role": "connector",
-    "text_sr": "SEPA i dalje prima podatke široko, sa 32 instrumenta i 1699 vrednosti u poslednjih 6 h, dok se njegov poslednji označeni sat završava u 05:00 UTC, iako je procenjeni stvarni UTC 04:00. Nepromenjeni maksimumi — 13 za PM10, 46 za NO2 i 10 za PM2.5 — ukazuju na postojanost mrežnih ekstrema, a ne na jasan pomak cele mreže. [F2][F3][F5][F7][F9]",
-    "text_en": "SEPA is still receiving broadly, with 32 instruments and 1699 values in the last 6 h [F2], while its latest labelled hour ends at 05:00 UTC even though the estimated true UTC is 04:00 [F3]. The unchanged maxima—13 for PM10, 46 for NO2, and 10 for PM2.5—suggest persistence in network extremes rather than a clear network-wide shift [F5][F7][F9].",
+    "id": "mind-20270101053324-0",
+    "at": "2027-01-01T05:33:24.208200Z",
+    "speaker": "Posmatrač",
+    "speaker_role": "observer",
+    "text_sr": "Najnoviji označeni sat postavlja maksimum PM10 na Omladinskih brigada, maksimum NO2 u Borči, a maksimum PM2.5 na Pančevo Sodara. U dva upoređena sata svaki mrežni maksimum je nepromenjen, pa prostorni obrazac ostaje prisutan na ekstremima, bez pokazatelja zajedničkog pomeranja stanice. [F4][F6][F8][F5][F7][F9]",
+    "text_en": "The latest labelled hour places the PM10 maximum at Omladinskih brigada [F4], the NO2 maximum at Borča [F6], and the PM2.5 maximum at Pančevo Sodara [F8]. Across the paired hours, each network maximum is unchanged [F5][F7][F9], so the spatial pattern is persistent at the extrema without showing a common station shift.",
     "hypotheses_sr": [
-      "Postojanost tri maksimuma kroz označene sate može odražavati ponavljajuće lokalne izvore ili stabilnu noćnu disperziju, ali su za razlikovanje tih mogućnosti potrebne putanje po stanicama."
+      "Različite lokacije maksimuma PM10, NO2 i PM2.5 ukazuju na koncentracije specifične za zagađivač, a ne na jednu zajedničku lokaciju maksimuma [F4][F6][F8].",
+      "Nepromijenjeni maksimumi u dva upoređena sata mogu ukazivati na postojanost mrežnih ekstrema, ali činjenice ne pokazuju da li su iste stanice imale te maksimume u oba sata [F5][F7][F9]."
     ],
     "questions_sr": [
-      "Da li iste stanice imaju maksimume PM10, NO2 i PM2.5 u oba označena sata?"
+      "Da li su Omladinskih brigada, Borča i Pančevo Sodara zadržali svoje maksimume u prethodnom satu, ili su nepromenjene ostale samo mrežne vrednosti?",
+      "Da li će naredni označeni sati zadržati razdvojenost tri lokacije maksimuma?"
     ],
     "cites": [
-      "F2",
-      "F3",
+      "F4",
       "F5",
+      "F6",
       "F7",
+      "F8",
       "F9"
     ]
   },
   "organism": {
     "mind_state": "active",
-    "last_mind_step": "2027-01-01T05:09:24.302340Z",
+    "last_mind_step": "2027-01-01T05:33:24.208200Z",
     "active_sources_count": 42,
     "scheduler_ok": true,
-    "sensors_as_of": "2027-01-01T05:17:27.595449Z"
+    "sensors_as_of": "2027-01-01T05:27:37.697890Z"
   }
 }
