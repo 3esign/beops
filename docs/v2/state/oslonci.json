@@ -1,10 +1,33 @@
 {
   "schema": "beops-v2-oslonci/v1",
-  "generated_at": "2027-01-02T02:06:27.485Z",
-  "as_of": "2027-01-02T02:05:24.339576Z",
+  "generated_at": "2027-01-02T02:16:27.026Z",
+  "as_of": "2027-01-02T02:12:18.049Z",
   "zakon": "pun tekst dokaza; ugovor misli nosi samo prozor teksta (280 znakova + …)",
   "ukupno": 22,
   "oslonci": {
+    "bridge:2027-01-02T02-12-04-713Z__claude_auto": [
+      {
+        "id": "puls:pm25",
+        "naslov": "PM25",
+        "tekst": "{\"mean\":10.3,\"median\":9.3,\"min\":4.9,\"max\":18.3,\"max_station\":\"Pančevo Sodara\",\"unit\":\"µg/m³\",\"sensors_count\":30,\"network\":\"reference\"}",
+        "at": "2027-01-02T02:02:36.530021Z",
+        "izvor": "state/puls.json#/current_metrics/pm25"
+      },
+      {
+        "id": "puls:no2",
+        "naslov": "NO2",
+        "tekst": "{\"mean\":14.1,\"median\":11.1,\"min\":4.2,\"max\":35.8,\"max_station\":\"Borča\",\"unit\":\"µg/m³\",\"sensors_count\":32,\"network\":\"reference\"}",
+        "at": "2027-01-02T02:02:36.530021Z",
+        "izvor": "state/puls.json#/current_metrics/no2"
+      },
+      {
+        "id": "istorija:vazduh-mesec-1",
+        "naslov": "Uobičajeno za ovaj mesec (SEPA verifikovano, 2011–2024)",
+        "tekst": "{\"period\":[\"2011-01-01\",\"2024-12-31\"],\"mesec\":1,\"jedinica\":\"µg/m³, dnevni prosek\",\"stanice\":{\"mostar\":{\"s146_id\":\"10\",\"no2\":{\"p50\":42.4,\"p90\":66.3,\"dana\":390},\"pm10\":{\"p50\":43.7,\"p90\":88.5,\"dana\":340},\"pm25\":{\"p50\":31.2,\"p90\":62.9,\"dana\":180}},\"novi-beograd\":{\"s146_id\":\"9\",\"no2\":{\"p50\":29.1,\"p90\":46.5,\"dana\":370},\"pm10\":{\"p50\":44.5,\"p90\":95.7,\"dana\":338},\"pm25\":{\"p50\":32.4,\"p90\":61,\"dana\":167}},\"obrenovac-centar\":{\"s146_id\":\"16\",\"no2\":{\"p50\":27.7,\"p90\":46.6,\"dana\":257},\"pm10\":{\"p50\":39.3,\"p90\":107.7,\"dana\":247},\"pm25\":{\"p50\":24.3,\"p90\":60.7,\"dana\":126}},\"obrenovac-deponija-pepela\":{\"s146_id\":null,\"no2\":{\"p50\":15.9,\"p90\":32.2,\"dana\":62}},\"pancevo-sodara\":{\"s146_id\":\"6\",\"no2\":{\"p50\":19.8,\"p90\":31,\"dana\":181}},\"stari-grad\":{\"s146_id\":\"7\",\"no2\":{\"p50\":31.7,\"p90\":56.8,\"dana\":368},\"pm10\":{\"p50\":41.7,\"p90\":98.2,\"dana\":337},\"pm25\":{\"p50\":32.4,\"p90\":63.8,\"dana\":207}},\"vracar\":{\"s146_id\":\"11\",\"no2\":{\"p50\":31.7,\"p90\":76,\"dana\":408},\"pm10\":{\"p50\":43.4,\"p90\":95.3,\"dana\":239},\"pm25\":{\"p50\":27,\"p90\":50.8,\"dana\":127}},\"vracar-gradska-mreza\":{\"s146_id\":null,\"pm10\":{\"p50\":36.7,\"p90\":66.7,\"dana\":62}},\"zeleno-brdo\":{\"s146_id\":\"12\",\"no2\":{\"p50\":26.9,\"p90\":45.6,\"dana\":370},\"pm10\":{\"p50\":44.6,\"p90\":91.7,\"dana\":181},\"pm25\":{\"p50\":31.5,\"p90\":52.4,\"dana\":93}}}}",
+        "at": "2024-12-31",
+        "izvor": "state/kontekst-vazduh-dnevno.json#/monthly_climatology"
+      }
+    ],
     "bridge:2027-01-02T01-12-16-960Z__codex_gpt-6_1-sol": [
       {
         "id": "izvor:S10:free_spaces",
@@ -326,22 +349,6 @@
         "tekst": "{\"naslov\":\"Slobodnih parking mesta 133 — Garaža \\\"Baba Višnjina\\\"\",\"stanje\":\"untimed\",\"vreme_merenja_ili_objave\":null,\"primljeno\":\"2026-12-30T19:02:30.189972Z\",\"napomena\":\"Čas merenja nije potvrđen; prijem ne određuje starost vrednosti.\"}",
         "at": null,
         "izvor": "Parking servis - displayed free spaces per lot"
-      }
-    ],
-    "bridge:2026-12-30T14-41-56-179Z__claude_auto": [
-      {
-        "id": "puls:pm25",
-        "naslov": "PM25",
-        "tekst": "{\"mean\":30.9,\"median\":27.5,\"min\":6.6,\"max\":78.8,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-        "at": "2026-12-30T14:32:35.245468Z",
-        "izvor": "state/puls.json#/current_metrics/pm25"
-      },
-      {
-        "id": "puls:pm10",
-        "naslov": "PM10",
-        "tekst": "{\"mean\":48.8,\"median\":44.2,\"min\":8.4,\"max\":169.5,\"max_station\":\"Leštane\",\"unit\":\"µg/m³\",\"sensors_count\":31,\"network\":\"reference\"}",
-        "at": "2026-12-30T14:32:35.245468Z",
-        "izvor": "state/puls.json#/current_metrics/pm10"
       }
     ],
     "bridge:2027-01-01T18-42-17-823Z__urednik__claude_auto": [
